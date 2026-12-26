@@ -4951,11 +4951,10 @@
     {
       "name": "A multimodal structural MRI and clinical dataset of adults with dizziness and ve",
       "url": "https://openneuro.org/datasets/ds009047",
-      "decision": "deferred",
-      "reason": "The OpenNeuro page returned only the site title, with no description, size, modality details or licence, so the dizziness/vertigo structural MRI dataset cannot be verified or catalogued yet.",
-      "date": "2026-11-15",
-      "by": "claude-opus-5-5 (monthly auto-triage)",
-      "until": "2027-02-13"
+      "decision": "added",
+      "reason": "same as catalog id dizziness-vertigo-mri-ds009259 (review before merge: ds009259 is the complete release of ds009047)",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (review before merge)"
     },
     {
       "name": "Chronic Brain Lesion MRI with Manual Lesion Segmentations (CCNRP, Cambridge)",
@@ -13357,10 +13356,10 @@
     {
       "name": "Synchrotron Reference Brain Template (SRB 2026a): A 50um Isotropic Template from",
       "url": "https://rdr.ucl.ac.uk/articles/dataset/Synchrotron_Reference_Brain_Template_SRB_2026a_A_50um_Isotropic_Template_from_a_Cohort_of_Ten_HiP-CT_Scans/34842685",
-      "decision": "added",
-      "reason": "catalog id srb-2026a-synchrotron-reference-brain-template (auto-added): The official UCL figshare record (CC BY 4.0, open download) provides a 50 µm MNI-space human brain template built from ten ex vivo HiP-CT synchrotron X-ray tomography scans, and the catalog has no matching entry.",
+      "decision": "rejected",
+      "reason": "removed in review before merge: Out of scope. HiP-CT is synchrotron phase-contrast X-ray micro-tomography of fixed post-mortem brains, not a clinical CT/MRI/PET/X-ray/DXA acquisition. The record distributes only one population-average template volume (50 um, with downsampled copies and a brain mask)",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)"
+      "by": "claude-opus-5-5 (review before merge)"
     },
     {
       "name": "Infectomics Imaging",
@@ -13382,11 +13381,10 @@
     {
       "name": "Dizziness / Vertigo MRI and Clinical Dataset",
       "url": "https://openneuro.org/datasets/ds009259",
-      "decision": "deferred",
-      "reason": "The OpenNeuro page returned only the site title ('OpenNeuro') with no dataset description, modalities, size or license, so there is too little evidence to decide or fill an entry.",
+      "decision": "added",
+      "reason": "same as catalog id dizziness-vertigo-mri-ds009259 (review before merge: ds009259 is the complete release of ds009047)",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)",
-      "until": "2027-03-26"
+      "by": "claude-opus-5-5 (review before merge)"
     },
     {
       "name": "Real-World Multiactivity EEG-IMU Dataset for Motion Artifact Removal and Classif",
@@ -13472,7 +13470,7 @@
       "name": "ds009047",
       "url": "https://github.com/OpenNeuroDatasets/ds009047",
       "decision": "added",
-      "reason": "catalog id dizziness-vertigo-mri-ds009047 (auto-added): The OpenNeuro GitHub mirror README describes a new BIDS dataset of T1w, T2w and FLAIR brain MRI from 477 adults with dizziness or vertigo, with clinical phenotype tables, and it is not in the catalog.",
+      "reason": "catalog id dizziness-vertigo-mri-ds009259 (auto-added): The OpenNeuro GitHub mirror README describes a new BIDS dataset of T1w, T2w and FLAIR brain MRI from 477 adults with dizziness or vertigo, with clinical phenotype tables, and it is not in the catalog.",
       "date": "2026-12-26",
       "by": "claude-opus-5-5 (monthly auto-triage)"
     },
@@ -13832,15 +13830,15 @@
       "name": "brainloc-brain-v3b-test",
       "url": "https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-test",
       "decision": "added",
-      "reason": "catalog id brainloc-brain-v3b-test (auto-added): The HF README documents a derived 2D brain MRI lesion-localisation test set (1063 PNG slices, 285 patients, 1248 boxes) built from seven catalog datasets, with per-source slice counts and CC BY-SA 4.0 licensing.",
+      "reason": "same as catalog id brainloc-brain-v3b (review before merge)",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)"
+      "by": "claude-opus-5-5 (review before merge)"
     },
     {
       "name": "brainloc-brain-v3b-train",
       "url": "https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-train",
       "decision": "added",
-      "reason": "catalog id brainloc-brain-v3b-train (auto-added): Official HF card documents a CC BY-SA 4.0 training split of 4,451 2D brain MRI PNG slices with lesion boxes, cut from catalogued public datasets (MSD, SOOP, ISLES 2022, IXI, MSLesSeg, ARC, ReMIND); it complements the already-added test split and holds different slices.",
+      "reason": "catalog id brainloc-brain-v3b (auto-added): Official HF card documents a CC BY-SA 4.0 training split of 4,451 2D brain MRI PNG slices with lesion boxes, cut from catalogued public datasets (MSD, SOOP, ISLES 2022, IXI, MSLesSeg, ARC, ReMIND); it complements the already-added test split and holds different slices.",
       "date": "2026-12-26",
       "by": "claude-opus-5-5 (monthly auto-triage)"
     },
@@ -13952,10 +13950,10 @@
     {
       "name": "ctflowv2-synthetic-ctrate-valid",
       "url": "https://huggingface.co/datasets/EnyaWoooo/ctflowv2-synthetic-ctrate-valid",
-      "decision": "added",
-      "reason": "catalog id ctflow-v2-synthetic-ct-rate-valid (auto-added): The official Hugging Face upload from the CTFlow v2 authors provides 1,516 open synthetic chest CT NIfTI volumes generated from CT-RATE validation reports; no synthetic set from this model is in the catalog.",
+      "decision": "rejected",
+      "reason": "Synthetic-only output of a VLM3D 2026 challenge submission (one CTFlow v2 sample per CT-RATE validation report) with no reuse licence, no paper and no labels beyond the reused CT-RATE reports.",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)"
+      "by": "claude-opus-5-5 (review before merge)"
     },
     {
       "name": "cystx-pancreas-nnunet-curated",
@@ -13977,15 +13975,15 @@
       "name": "DeepUS-Nav-Patients",
       "url": "https://huggingface.co/datasets/jerryplain13/DeepUS-Nav-Patients",
       "decision": "added",
-      "reason": "catalog id deepus-nav-patients (auto-added): Official Hugging Face release of a CC BY 4.0 derivative of the TotalSegmentator v2.0.1 CT dataset: 417 patients resampled to 1.5 mm, with merged labels, skin surfaces and patient-level splits. Derived radiology sets are in scope, and this one is not yet in the catalog.",
+      "reason": "same as catalog id totalsegmentator: 417 TotalSegmentator v2.0.1 CTs resampled to 1.5 mm NumPy with TotalSegmentator's own labels merged, plus computed skin maps and L1-L5 centroids for an ultrasound simulator; no new annotation.",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)"
+      "by": "claude-opus-5-5 (review before merge)"
     },
     {
       "name": "DeepUS-Nav-Transitions",
       "url": "https://huggingface.co/datasets/jerryplain13/DeepUS-Nav-Transitions",
       "decision": "rejected",
-      "reason": "The dataset contains only simulated B-mode ultrasound frames rendered from TotalSegmentator CT, with no CT, MRI, PET or X-ray images, so it is out of scope; the companion CT assets are already catalogued as deepus-nav-patients.",
+      "reason": "The dataset contains only simulated B-mode ultrasound frames rendered from TotalSegmentator CT, with no CT, MRI, PET or X-ray images, so it is out of scope; the companion CT assets are a TotalSegmentator subset (catalog id totalsegmentator).",
       "date": "2026-12-26",
       "by": "claude-opus-5-5 (monthly auto-triage)"
     },
@@ -14101,10 +14099,11 @@
     {
       "name": "fidopt-restrictive",
       "url": "https://huggingface.co/datasets/fideus-labs/fidopt-restrictive",
-      "decision": "added",
-      "reason": "catalog id fidopt-restrictive (auto-added): The Hugging Face card documents fidopt's non-commercial test and development corpus: registration, segmentation and synthesis cases taken from many public CT/MRI/CBCT datasets, re-saved as OME-Zarr with ground truth. It is an in-scope derived benchmark that is not yet in the catalog.",
+      "decision": "deferred",
+      "reason": "Data cache of the fidopt benchmark (non-commercial half); the benchmark code (github.com/fideus-labs/fidopt) is not public yet and the card is in flux. Catalog together with fidopt as one 'fidopt corpus' entry once the code or a paper is released.",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)"
+      "by": "claude-opus-5-5 (review before merge)",
+      "until": "2027-03-26"
     },
     {
       "name": "FOMO3M",
@@ -14374,9 +14373,9 @@
       "name": "mood3d-autopet",
       "url": "https://huggingface.co/datasets/dzimmerdkfz/mood3d-autopet",
       "decision": "added",
-      "reason": "catalog id mood3d-autopet (auto-added): Hugging Face card describes a CC BY 4.0 defaced, cropped FDG-PET/CT anomaly-detection benchmark derived from autoPET (Gatidis et al. 2022), with stated split counts; the derived set is not in the catalog.",
+      "reason": "same as catalog id fdg-pet-ct-lesions (review before merge)",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)"
+      "by": "claude-opus-5-5 (review before merge)"
     },
     {
       "name": "MOSXAV",
@@ -14480,9 +14479,9 @@
       "name": "open-radiograph-findings",
       "url": "https://huggingface.co/datasets/tirandazdylan/open-radiograph-findings",
       "decision": "added",
-      "reason": "catalog id open-radiograph-findings (auto-added): The HF README documents an open CC BY 4.0 benchmark subset of two catalog datasets, GRAZPEDWRI-DX and FracAtlas, with fixed splits and repackaged source annotations, so it is an in-scope derived set.",
+      "reason": "same as catalog id grazpedwri-dx (review before merge)",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)"
+      "by": "claude-opus-5-5 (review before merge)"
     },
     {
       "name": "openm3chest-labels",
@@ -14703,17 +14702,17 @@
       "name": "mood3d-lidc",
       "url": "https://huggingface.co/datasets/dzimmerdkfz/mood3d-lidc",
       "decision": "added",
-      "reason": "catalog id mood3d-lidc (auto-added): The Hugging Face README describes a CC BY 3.0 derived benchmark set of native-resolution single-lung CT crops with consensus nodule masks built from LIDC-IDRI (catalog id lidc-idri), the companion of the catalogued mood3d-autopet.",
+      "reason": "same as catalog id lidc-idri (review before merge)",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)"
+      "by": "claude-opus-5-5 (review before merge)"
     },
     {
       "name": "mood3d-picai",
       "url": "https://huggingface.co/datasets/dzimmerdkfz/mood3d-picai",
       "decision": "added",
-      "reason": "catalog id mood3d-picai (auto-added): Official HF dataset card describes native-resolution prostate bpMRI crops (T2w, ADC, HBV) with expert csPCa masks derived from PI-CAI for the anomalib-3d benchmark; PI-CAI is in the catalog and this derived crop set is not.",
+      "reason": "same as catalog id pi-cai (review before merge)",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)"
+      "by": "claude-opus-5-5 (review before merge)"
     },
     {
       "name": "mood_abdomen_test",

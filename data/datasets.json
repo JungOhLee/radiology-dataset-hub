@@ -10110,9 +10110,9 @@
       "multi-vendor",
       "clinical-linkage"
     ],
-    "license": "CC0 1.0",
-    "license_id": "CC0",
-    "commercial_use": "allowed",
+    "license": "CC BY-NC 4.0 (Zenodo public training and development dataset, record 6624726; picai_labels annotations also CC BY-NC 4.0)",
+    "license_id": "CC-BY-NC",
+    "commercial_use": "prohibited",
     "access": "open",
     "host": "Zenodo / Grand Challenge",
     "url": "https://pi-cai.grand-challenge.org/",
@@ -81804,6 +81804,12 @@
           "id": "chexpert",
           "name": "CheXpert",
           "relation": "overlaps"
+        },
+        {
+          "id": "broken-evidence",
+          "name": "Broken Evidence",
+          "relation": "subset-of",
+          "note": "Broken Evidence ships the same 2D suite (identical case ids and image files) and adds probes for the 60 credentialed chest-radiograph cases and a 3D CT suite"
         }
       ],
       "release_date": "2026-10-16",
@@ -81959,12 +81965,14 @@
           "note": "23 paired 64 mT/3 T T1W/T2W cases"
         },
         {
-          "name": "LUMC Zenodo 20281403",
+          "name": "Paired 64mT-3T Brain MRI (LUMC, Zenodo 20281403)",
           "relation": "derived-from",
           "process": [
+            "subset",
             "reformatted-resized"
           ],
-          "note": "11 paired 64 mT/3 T T1W/T2W/T2-FLAIR cases"
+          "note": "11 paired 64 mT/3 T T1W/T2W/T2-FLAIR cases",
+          "id": "paired-64mt-3t-brain-mri-healthy"
         },
         {
           "name": "UNC 3T/7T (figshare 23706033)",
@@ -90974,7 +90982,7 @@
     "segmentation": false,
     "segmentation_detail": null,
     "paired_text": false,
-    "paired_text_detail": "Clinical spreadsheets (demographic, diagnosis, molecular test, treatment, follow-up) and acquisition scan parameter tables (XLSX)",
+    "paired_text_detail": null,
     "conditions": [
       "breast cancer"
     ],
@@ -91058,11 +91066,13 @@
     "regions": [
       "Multi"
     ],
-    "anatomy": "various (2D VQA images incl. chest radiographs; 3D CT volumes with lesions and adjacent structures such as the aorta)",
+    "anatomy": "various (2D: VQA-RAD, SLAKE and ROCO images of head, chest and abdomen plus credentialed chest radiographs; 3D: Medical Segmentation Decathlon liver, lung, pancreas and colon tumour CT)",
     "organs": [
       "multi-organ",
-      "aorta",
-      "lung"
+      "liver",
+      "lung",
+      "pancreas",
+      "colon-rectum"
     ],
     "modality": [
       "CT",
@@ -91073,20 +91083,22 @@
       "CT:contrast-unspecified",
       "X-ray:radiograph"
     ],
-    "protocol_note": "2D cases drawn from VQA-RAD (120), SLAKE (60), ROCO (60) and credentialed chest radiographs (60, not redistributed), with ROI-masked, ROI-only and laterality-flip image variants; 3D: 587 CT volumes from the Medical Segmentation Decathlon with TotalSegmentator anatomy masks (3 mm mode)",
+    "protocol_note": "2D cases from VQA-RAD (120), SLAKE (60), ROCO (60) and MIMIC-CXR/CheXpert chest radiographs (60, pixels not redistributed), with ROI-masked, ROI-only and laterality-flip image variants; 3D: 587 CT volumes from Medical Segmentation Decathlon Task03 Liver, Task06 Lung, Task07 Pancreas and Task10 Colon (CTs not included) with TotalSegmentator anatomy masks (3 mm mode)",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
-      "unspecified"
+      "JPEG",
+      "PNG"
     ],
     "label_format": [
       "CSV",
-      "JSONL"
+      "JSONL",
+      "NIfTI"
     ],
     "preprocessing": [],
     "images_included": true,
     "raw_image": false,
-    "size": "2D: 300 cases, 2,556 five-option MCQ probes, 240 counterfactual triplets; 3D: 587 CT volumes, 9,484 computed probes (4,238 matched pairs; 2,262-probe audited subset); 355,062 scored probes in total",
+    "size": "2D: 300 cases (240 released source images + 540 perturbed variants; 60 credentialed chest radiographs not redistributed), 2,556 five-option MCQ probes, 240 counterfactual triplets; 3D: probes and TotalSegmentator masks for 587 MSD CT volumes (CTs not included), 9,484 computed probes (4,238 matched pairs; 2,262-probe audited subset); 355,062 scored probes in total",
     "label_types": [
       "qa-pairs",
       "bounding-box",
@@ -91115,7 +91127,7 @@
     "access": "open",
     "host": "Hugging Face",
     "url": "https://huggingface.co/datasets/jhq0709/broken-evidence",
-    "description": "Benchmark for auditing whether medical vision-language models detect failed evidence. It combines 300 radiologist-annotated 2D cases (VQA-RAD, SLAKE, ROCO, chest radiographs) with image and text perturbations, and computed lesion-growth contact probes on 587 Medical Segmentation Decathlon CT volumes.",
+    "description": "Benchmark for auditing whether medical vision-language models detect failed evidence: the MedVIGIL 2D suite of 300 radiologist-annotated VQA-RAD, SLAKE, ROCO and chest-radiograph cases with image and text perturbations, plus computed lesion-growth contact probes and TotalSegmentator masks for 587 Medical Segmentation Decathlon CT volumes (the CTs and chest radiographs are not redistributed).",
     "details": {
       "label_schema": [
         "2D probes_mcq.csv: question, five options (option E = probe-specific safe action), correct_letter",
@@ -91126,7 +91138,7 @@
         "3D probes: question, answer y = 1[g >= d] (whether a lesion grown by g mm would contact a target structure, given surface gap d), provenance (gap, growth, rule)",
         "3D cfqa_text: paraphrase / negation / specificity-drop variants"
       ],
-      "file_structure": "2d/ (manifest.csv, probes_mcq.csv, probes_open.csv, triplets.csv, grounding.csv, clinician_baseline.csv, images/, images_perturbed/, results/, CXR_ACCESS.md); 3d/ (cfqa_<task>/qa/, cfqa_<task>/seg_cache/ TotalSegmentator masks, common_subset/qa/all.jsonl, cfqa_text/, run jsonl files, results_new/, render_cache/synthetic/, figdata/, reader_study/). HF configs: probes_2d, cases_2d, probes_3d, text_perturbations_3d.",
+      "file_structure": "2d/ (manifest.csv, probes_mcq.csv, probes_open.csv, triplets.csv, grounding.csv, clinician_baseline.csv, images/ with 240 JPEG/PNG source images, images_perturbed/ with 540 variants, results/, CXR_ACCESS.md); 3d/ (cfqa_Task03_Liver, cfqa_Task06_Lung, cfqa_Task07_Pancreas, cfqa_Task10_Colon each with qa/ JSONL and seg_cache/ TotalSegmentator .nii.gz masks, common_subset/qa/all.jsonl, cfqa_text/, run jsonl files, results_new/, render_cache/synthetic/, figdata/, reader_study/). No CT volumes are included. HF configs: probes_2d, cases_2d, probes_3d, text_perturbations_3d.",
       "splits": "Evaluation-only benchmark (HF configs expose a single train split); 3D audited common subset of 2,262 probes",
       "label_source": [
         "radiologist-multi",
@@ -91142,6 +91154,12 @@
       ],
       "reference_standard": "2D: radiologist-adjudicated gold answers with construction invariants enforced. 3D: computed label y = 1[g >= d] from the lesion-to-target surface gap; matched pairs are balanced by construction (re-derived on 8,476/8,476 labels)",
       "related": [
+        {
+          "id": "medvigil",
+          "name": "MedVIGIL",
+          "relation": "superset-of",
+          "note": "The 2D suite is MedVIGIL: the same 240 source images and 540 perturbed variants (identical MVB- file names) and the same 60 credentialed chest-radiograph cases; this release adds probes for those cases and the 3D CT suite"
+        },
         {
           "id": "vqa-rad",
           "name": "VQA-RAD",
@@ -91176,14 +91194,59 @@
           "note": "60 cases re-annotated by radiologists with text and image perturbations"
         },
         {
-          "name": "Credentialed chest radiograph dataset (see 2d/CXR_ACCESS.md)",
+          "id": "mimic-cxr",
+          "name": "MIMIC-CXR",
           "relation": "derived-from",
           "process": [
             "subset",
             "relabelled",
             "text-generated"
           ],
-          "note": "60 chest radiograph cases; images are not redistributed and must be obtained under credentialed access"
+          "note": "Part of the 60 credentialed chest-radiograph cases (with CheXpert); questions, probes and ROI boxes released, pixels not redistributed (2d/CXR_ACCESS.md)"
+        },
+        {
+          "id": "chexpert",
+          "name": "CheXpert",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "relabelled",
+            "text-generated"
+          ],
+          "note": "Part of the 60 credentialed chest-radiograph cases (with MIMIC-CXR); questions, probes and ROI boxes released, pixels not redistributed (2d/CXR_ACCESS.md)"
+        },
+        {
+          "id": "msd-liver",
+          "name": "MSD Liver (Task03)",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "masks-added",
+            "text-generated"
+          ],
+          "note": "Task03 Liver CTs: TotalSegmentator anatomy masks (3 mm mode) and computed lesion-growth contact probes; the CT volumes themselves are not redistributed"
+        },
+        {
+          "id": "msd-pancreas",
+          "name": "MSD Pancreas (Task07)",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "masks-added",
+            "text-generated"
+          ],
+          "note": "Task07 Pancreas CTs: TotalSegmentator anatomy masks (3 mm mode) and computed lesion-growth contact probes; the CT volumes themselves are not redistributed"
+        },
+        {
+          "id": "msd-colon",
+          "name": "MSD Colon (Task10)",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "masks-added",
+            "text-generated"
+          ],
+          "note": "Task10 Colon CTs: TotalSegmentator anatomy masks (3 mm mode) and computed lesion-growth contact probes; the CT volumes themselves are not redistributed"
         },
         {
           "id": "msd-suite",
@@ -91194,13 +91257,13 @@
             "masks-added",
             "text-generated"
           ],
-          "note": "587 CT volumes with TotalSegmentator anatomy masks and computed lesion-growth contact probes"
+          "note": "Task06 Lung CTs (no separate catalog entry): TotalSegmentator anatomy masks (3 mm mode) and computed lesion-growth contact probes; the CT volumes themselves are not redistributed"
         }
       ],
       "release_date": "2026-09-17",
       "third_party_processing": "unclear",
       "third_party_note": "Card: 'The volumetric part is CC BY-SA 4.0 (derived from the Medical Segmentation Decathlon); the 2D annotations are CC BY-NC-SA 4.0 and source images keep their upstream terms. Credentialed chest radiographs are not redistributed.' Upstream terms vary by source.",
-      "extra": "Paper: Jiang et al. 2026, 'Medical Vision\u2013Language Models Answer Through Broken Evidence' (under review). Includes cached per-probe outputs of 13 models (3D) and aggregate metrics for 16 models (2D), plus a 104-probe reader study. HF size tag says 100K<n<1M."
+      "extra": "Paper: Jiang et al. 2026, 'Medical Vision-Language Models Answer Through Broken Evidence' (under review). The 2D suite is the MedVIGIL benchmark (same case ids and image files); this repository adds probes for the 60 credentialed chest-radiograph cases and the volumetric suite, whose CTs must be fetched from the Medical Segmentation Decathlon. Includes cached per-probe outputs of 13 models (3D) and aggregate metrics for 16 models (2D), plus a 104-probe reader study. The card's size tag says 100K<n<1M; the Hub's computed tag says 1K<n<10K. Code (MIT) on GitHub."
     },
     "aliases": [
       "Medical Vision-Language Models Answer Through Broken Evidence",
@@ -91211,7 +91274,8 @@
         "label": "Code (GitHub)",
         "url": "https://github.com/hq0709/broken-evidence"
       }
-    ]
+    ],
+    "n_images": 780
   },
   {
     "id": "lesionloc-bodyct",
@@ -91248,17 +91312,16 @@
       "NIfTI"
     ],
     "preprocessing": [
-      "registered-resampled"
+      "native"
     ],
     "images_included": true,
-    "raw_image": false,
+    "raw_image": true,
     "size": "850 chest CT scans (LIDC-IDRI part); 28,551 segmentation prompts, 8,415 VQA questions; ~75 GB (67 GB CTs)",
     "n_subjects": 850,
     "n_images": 850,
     "label_types": [
       "mask",
       "qa-pairs",
-      "caption",
       "measurement"
     ],
     "segmentation": true,
@@ -91326,24 +91389,14 @@
             "masks-added",
             "text-generated"
           ],
-          "note": "One scan per patient (850) converted from DICOM to NIfTI reoriented to RAS; nodule masks from pylidc reader consensus; TotalSegmentator region masks added; location-grounded prompts and VQA generated"
-        },
-        {
-          "id": "abdomenatlas-3-0",
-          "name": "AbdomenAtlas 3.0",
-          "relation": "derived-from",
-          "process": [
-            "text-generated",
-            "masks-added"
-          ],
-          "note": "Abdominal part of the benchmark (liver, kidney, pancreas, colon lesions) used in the paper but not released for licensing reasons; users rebuild it with LesionCompass from AbdomenAtlas 3.0"
+          "note": "One scan per patient (850) converted from DICOM to NIfTI and reoriented to closest canonical RAS (no resampling); nodule masks from pylidc reader consensus; TotalSegmentator region masks added; location-grounded prompts and VQA generated"
         }
       ],
       "release_date": "2026-12-14",
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
       "third_party_processing": "no-restriction-found",
       "third_party_note": "Images CC BY 3.0 and derived files CC BY-NC 4.0 (non-commercial); TCIA Data Usage Policy forbids using the data to identify or contact patients. No clause on external online services found.",
-      "extra": "Paper: LesionCompass (arXiv:2612.18862). Scorer at github.com/raidium-med/LesionCompass. Train/val ground truth ship in the same files as test. Not for clinical use."
+      "extra": "Paper: LesionCompass (arXiv:2612.18862). Scorer at github.com/raidium-med/LesionCompass. The benchmark's AbdomenAtlas 3.0 part (liver, kidney, pancreas and colon lesions) is not released for licensing reasons; users can rebuild it from AbdomenAtlas 3.0 (catalog id abdomenatlas-3-0, CC BY-NC-SA 4.0) with LesionCompass, but such a build lacks the 327 RSNA 2023 trauma scans AbdomenAtlas 3.0 no longer distributes and does not reproduce the paper exactly. Train/val ground truth ship in the same files as test. Not for clinical use."
     },
     "aliases": [
       "LesionCompass Benchmark",
@@ -91363,7 +91416,7 @@
   {
     "id": "slake-vreason",
     "name": "SLAKE-VReason",
-    "full_name": "VReason SLAKE: bilingual medical VQA with step-by-step visual reasoning traces derived from SLAKE",
+    "full_name": "VReason SLAKE: English medical VQA with step-by-step visual reasoning traces derived from SLAKE",
     "type": "dataset",
     "review": "llm-proposed",
     "enriched": "2026-12-26",
@@ -91372,13 +91425,20 @@
     ],
     "regions": [
       "Neuro",
+      "HeadNeck",
       "Chest",
-      "Abdomen"
+      "Abdomen",
+      "Pelvis"
     ],
-    "anatomy": "head, chest, abdomen (SLAKE images)",
+    "anatomy": "brain, face, neck, chest (lung, heart, mediastinum), abdomen and pelvic cavity (SLAKE images)",
     "organs": [
       "brain",
+      "head",
+      "neck",
       "lung",
+      "heart",
+      "mediastinum",
+      "pelvis",
       "multi-organ"
     ],
     "modality": [
@@ -91403,7 +91463,7 @@
     ],
     "preprocessing": [
       "2d-from-3d",
-      "cropped-resized"
+      "8-bit-windowed"
     ],
     "images_included": true,
     "raw_image": false,
@@ -91414,7 +91474,7 @@
     "segmentation": false,
     "segmentation_detail": null,
     "paired_text": true,
-    "paired_text_detail": "English/Chinese questions with a reasoning chain (<interpret>) and a short final answer (<answer>) per QA pair",
+    "paired_text_detail": "English questions with a reasoning chain (<interpret>) and a short final answer (<answer>) per QA pair",
     "conditions": [],
     "condition_groups": [
       "unselected-mixed"
@@ -91425,26 +91485,25 @@
       "vqa"
     ],
     "tags": [
-      "multilingual",
       "benchmark",
       "instruction-tuning"
     ],
-    "license": "CC BY 4.0",
+    "license": "CC BY 4.0 (dataset card); the source SLAKE images and QA pairs are CC BY-SA 4.0",
     "license_id": "CC-BY",
     "commercial_use": "allowed",
     "access": "open",
     "host": "Hugging Face",
     "url": "https://huggingface.co/datasets/EvidenceAIResearch/SLAKE-VReason",
-    "description": "Bilingual (English/Chinese) radiology VQA dataset derived from SLAKE in which every QA pair on CT, MRI and X-ray images is augmented with a step-by-step visual reasoning trace before the short answer.",
+    "description": "Radiology VQA dataset derived from SLAKE in which each of the 7,033 English QA pairs on SLAKE CT, MRI and X-ray images is augmented with a step-by-step visual reasoning trace before the short answer.",
     "details": {
       "label_schema": [
         "messages: user turn (<image> + question) and assistant turn (<interpret> reasoning </interpret><answer> short answer </answer>)",
         "solution: full ground-truth assistant response",
         "img_id: original SLAKE image id",
-        "q_lang: en / zh",
-        "location: anatomical location (e.g. Abdomen, Chest, Head)",
+        "q_lang: 'en' in every row (the card also lists zh, but no Chinese rows are present)",
+        "location: SLAKE location (Brain, Brain_Tissue, Brain_Face, Neck, Lung, Chest_lung, Chest_heart, Chest_mediastinal, Abdomen, Pelvic Cavity)",
         "modality: MRI / CT / X-Ray",
-        "content_type: question category (e.g. Modality, Position, Abnormality, Organ)",
+        "content_type: question category (Organ, Position, Abnormality, Modality, KG, Plane, Size, Quantity, Color, Shape)",
         "answer_type: OPEN (free text) or CLOSED (yes/no)"
       ],
       "file_structure": "Parquet files under data/default/ (train-*, validation-*, test-*); images embedded as base64 JPEG data URIs in the 'images' field.",
@@ -91459,17 +91518,18 @@
           "name": "SLAKE",
           "relation": "derived-from",
           "process": [
+            "subset",
             "text-generated",
             "reformatted-resized"
           ],
-          "note": "SLAKE QA pairs and images re-packaged as base64 JPEG in Parquet chat format, with chain-of-thought visual reasoning traces added to every QA pair"
+          "note": "The English QA pairs of SLAKE (7,033 of 14,028; split sizes match SLAKE's English train/validation/test) with images re-packaged as base64 JPEG in Parquet chat format and a reasoning trace added to every QA pair"
         }
       ],
       "release_date": "2026-03-30",
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
       "third_party_processing": "permitted",
-      "third_party_note": "Hugging Face dataset licence is CC BY 4.0 (attribution required); the licence terms of the underlying SLAKE images should also be checked.",
-      "extra": "Paper: Ye et al., 'Visual Reasoning Enables Evidence-Grounded Radiology AI' (unpublished, 2026). The HF size tag (10K<n<100K) conflicts with the README (1K<n<10K; 7,033 rows). The 'train', 'validation' and 'test' configs each expose a single split named 'train'."
+      "third_party_note": "The Hugging Face card licence is CC BY 4.0 (attribution required); the source SLAKE dataset is CC BY-SA 4.0, whose share-alike terms still apply to its images and QA pairs.",
+      "extra": "Paper: Ye et al., 'Visual Reasoning Enables Evidence-Grounded Radiology AI' (unpublished, 2026). The card calls the set bilingual, but the Hugging Face dataset-viewer statistics show q_lang = en for all 4,919 / 1,053 / 1,061 rows. The Hub's computed size tag (10K<n<100K) conflicts with the card (1K<n<10K; 7,033 rows). The 'train', 'validation' and 'test' configs each expose a single split named 'train'. How the reasoning traces were produced is not stated."
     },
     "aliases": [
       "VReason SLAKE",
@@ -91558,7 +91618,7 @@
       "mortality-outcome",
       "benchmark"
     ],
-    "license": null,
+    "license": "PhysioNet Credentialed Health Data License 1.5.0",
     "license_id": "PhysioNet-credentialed",
     "commercial_use": "unclear",
     "access": "dua",
@@ -91638,9 +91698,9 @@
       "version": "1.0.0",
       "release_date": "2026-12-15",
       "dicom_headers": "n/a",
-      "third_party_processing": "unclear",
-      "third_party_note": "Credentialed access on PhysioNet. The licence and DUA text were not shown in the evidence. Images and note text require approval for the parent MIMIC datasets, whose DUA terms apply.",
-      "extra": "Baselines use radiograph and note metadata only, not image pixels or note text. DOI 10.13026/4p6x-2689. Of the 40,384 encounters still under observation at 6 h, 9,244 had a radiograph meeting the acquisition-time rule."
+      "third_party_processing": "prohibited",
+      "third_party_note": "Credentialed access only: PhysioNet Credentialed Health Data License 1.5.0 and Credentialed Health Data Use Agreement 1.5.0, CITI 'Data or Specimens Only Research' training required. The page says users 'must not share restricted data with unauthorised recipients' (same DUA as mimic-cxr-jpg and cxr-lt, recorded there as prohibiting external online services). Images and note text require approval for the parent MIMIC datasets.",
+      "extra": "Baselines use radiograph and note metadata only, not image pixels or note text. DOI 10.13026/4p6x-2689 (v1.0.0; latest-version DOI 10.13026/y632-ka94). Of the 40,384 encounters still under observation at 6 h, 9,244 had a radiograph meeting the acquisition-time rule. Pneumonia groups are code-based and do not confirm the diagnosis."
     },
     "aliases": [
       "MIMIC-IV-Ext-Pneumonia"
@@ -91679,7 +91739,7 @@
     "protocols": [
       "CT:non-contrast"
     ],
-    "protocol_note": "Post-fracture CT of dried ex-vivo femurs, one DICOM series per femur, 0.625 mm slices, bone reconstruction kernel; pre-fracture shape as structured-light surface meshes (PLY, mm)",
+    "protocol_note": "Post-fracture CT of dried ex-vivo femurs on a GE BrightSpeed: one axial DICOM series per femur, 512 x 512, 0.625 mm slices, BONEPLUS bone kernel, 80 or 120 kV, values in HU; pre-fracture shape as Artec Eva structured-light surface meshes (PLY, mm)",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
@@ -91699,7 +91759,8 @@
     "n_studies": 8,
     "n_images": 7240,
     "label_types": [
-      "measurement"
+      "measurement",
+      "image-level-class"
     ],
     "segmentation": false,
     "segmentation_detail": null,
@@ -91712,9 +91773,7 @@
     "condition_groups": [
       "trauma"
     ],
-    "population": [
-      "adult"
-    ],
+    "population": [],
     "setting": [],
     "tasks": [
       "quantification"
@@ -91731,9 +91790,9 @@
     "description": "Post-fracture CT DICOM series (0.625 mm, bone kernel) and pre-fracture structured-light surface meshes of eight dried ex-vivo human femurs used in a controlled mechanical compression experiment reproducing hip fractures, with morphometric and fracture-area measurements.",
     "details": {
       "label_schema": [
-        "femur_measurements.csv: morphometric measurements, weight and fracture area per femur (as reported in the article) plus basic mesh statistics",
-        "ct_series.csv: CT acquisition parameters per series",
-        "Femurs 1-7 fractured by compression and scanned with their fragments; femur 8 not tested (intact)"
+        "femur_measurements.csv: greatest femur length, shaft length, superior transverse diameter, femoral head circumference and height, head-and-neck length, cervico-corporal angle, weight, fracture area (Neck / Trochanter / Distal) and mesh statistics per femur",
+        "ct_series.csv: per series image count, slice thickness, pixel spacing, kVp, tube current, kernel, patient position and state (fractured / intact)",
+        "Femurs 1-7 fractured by compression and scanned with their fragments; femur 8 not tested (too long for the fixture) and scanned intact"
       ],
       "file_structure": "femur_0X_post_fracture_CT.zip (one DICOM series per femur, X=01-08), femur_0X_pre_fracture.ply (closed triangle meshes in mm, structured-light scanner), femur_measurements.csv, ct_series.csv, ct_overview.png, README.md, SHA256SUMS.txt; README describes original folders 01_pre_fracture_scans, 02_post_fracture_ct, 03_measurements.",
       "label_source": [
@@ -91742,12 +91801,12 @@
       "label_unit": [
         "patient"
       ],
-      "reference_standard": "Fracture produced experimentally by mechanical compression under controlled conditions (7 fractured femurs, 1 intact control).",
+      "reference_standard": "Fractures produced experimentally by mechanical compression under controlled conditions: 7 femurs fractured (5 neck, 1 trochanter, 1 distal); femur 8 was not tested because it did not fit the fixture.",
       "release_date": "2026-12-24",
       "dicom_headers": "partially-anonymized",
       "third_party_processing": "permitted",
       "third_party_note": "Zenodo record licence is CC BY 4.0 (attribution required); no further restriction found.",
-      "extra": "Ex-vivo subjects: dried human femurs from municipal ossuaries kept at the University of Ja\u00e9n anatomy room; ethics approval by University of Ja\u00e9n Ethics Committee; CT de-identified. Supports P\u00e9rez-Cano et al., Computers in Biology and Medicine 164 (2023) 107249. Pre-fracture shape available only as surface meshes, not CT."
+      "extra": "Ex-vivo subjects: dried human femurs from municipal ossuaries kept at the University of Ja\u00e9n anatomy room; ethics approval by the University of Ja\u00e9n Ethics Committee. Pre-fracture meshes acquired December 2018, CT July 2020. De-identification removed institution and station names and private tags and replaced patient name/ID; pixel data and geometry tags are unchanged. Standard-kernel reconstructions, scout views and dose reports are not included. Supports P\u00e9rez-Cano et al., Computers in Biology and Medicine 164 (2023) 107249. Pre-fracture shape available only as surface meshes, not CT."
     },
     "aliases": [
       "Human femur fracture by mechanical compression: Towards the repeatability of bone fracture acquisition"
@@ -91783,7 +91842,7 @@
       "CT:CBCT",
       "CT:projection-raw"
     ],
-    "protocol_note": "C-arm cone-beam CT; projection images as DICOM cine loops plus 3D reconstructions and system projection matrices; all images stored in DICOM",
+    "protocol_note": "C-arm cone-beam CT on a Siemens AXIOM-Artis (from the DICOM headers; acquisitions 2008 and 2009): projection images as multi-frame XA DICOM cine loops (JPEG Lossless), 3D reconstructions as DICOM, plus the system's projection matrices",
     "multi_sequence": false,
     "year": 2009,
     "image_format": [
@@ -91825,8 +91884,8 @@
     "description": "Two phantom imaging studies acquired with a C-arm cone-beam CT system, each with DICOM projection cine loops and 3D reconstructions, plus the system's projection matrices and MATLAB reading code, released for spherical fiducial localization research.",
     "phantom": {
       "type": "physical",
-      "anthropomorphic": false,
-      "body_part": "none-geometric",
+      "body_part": "",
+      "model": "",
       "purpose": "Spherical fiducial localization in C-arm cone-beam CT projections and reconstructions"
     },
     "details": {
@@ -91837,7 +91896,8 @@
       "release_date": "2009-10-02",
       "third_party_processing": "permitted",
       "third_party_note": "Zenodo record licence is CC BY 4.0 (attribution required).",
-      "extra": "Associated paper: Z. Yaniv, 'Localizing spherical fiducials in C-arm based cone-beam CT', Med. Phys. 36(11):4957-4966, 2009, doi:10.1118/1.3233684. The phantom model and scanner vendor are not described on the record. Full fiducial-localization MATLAB code is hosted separately."
+      "extra": "Associated paper: Z. Yaniv, 'Localizing spherical fiducials in C-arm based cone-beam CT', Med. Phys. 36(11):4957-4966, 2009, doi:10.1118/1.3233684; its abstract reports evaluation with clinically used 4 mm spherical markers and a custom phantom with 6 mm markers that is part of a commercial navigation system. The Zenodo record does not describe the phantoms. The Zenodo deposit was created on 2021-01-17 with its publication date set to 2009-10-02. Full fiducial-localization MATLAB code is hosted separately (yanivresearch.info).",
+      "dicom_headers": "intact"
     },
     "aliases": [
       "Localizing Spherical Fiducials in C-arm Based Cone-Beam CT"
@@ -91875,7 +91935,7 @@
       "MRI:FLAIR",
       "MRI:DWI"
     ],
-    "protocol_note": "Low-field 64 mT scans (localizer, T1w, T2w, FLAIR, DWI); 11 paired 3T scans with the same sequences at standard clinical resolution and at low-field-matched resolution",
+    "protocol_note": "64 mT Hyperfine Swoop: localizer, T1w, T2w (FAST), FLAIR and DWI (b = 0/900 s/mm2, with ADC); 3T Philips Achieva dStream for 11 participants with the same sequences at standard clinical resolution and at low-field-matched resolution (DWI b = 0/1000)",
     "field_strength": [
       "low-field",
       "3T"
@@ -91883,12 +91943,14 @@
     "multi_sequence": true,
     "year": 2026,
     "image_format": [
-      "unspecified"
+      "NIfTI"
     ],
-    "preprocessing": [],
+    "preprocessing": [
+      "skull-stripped-defaced"
+    ],
     "images_included": true,
     "raw_image": false,
-    "size": "86 low-field (64 mT) brain MRI scans + 11 paired 3T scans; ~1.3 GB zip",
+    "size": "86 low-field (64 mT) sessions from 66 healthy adults + 3T scans of 11 of them (clinical and low-field-matched resolution); BIDS NIfTI, 1.4 GB zip",
     "n_studies": 97,
     "label_types": [
       "none"
@@ -91901,7 +91963,9 @@
     "condition_groups": [
       "healthy-normal"
     ],
-    "population": [],
+    "population": [
+      "adult"
+    ],
     "setting": [
       "healthy-volunteer"
     ],
@@ -91917,18 +91981,28 @@
     "access": "open",
     "host": "Zenodo",
     "url": "https://zenodo.org/records/20281403",
-    "description": "Open dataset of 86 low-field (64 mT) brain MRI scans of healthy subjects with localizer, T1-weighted, T2-weighted, FLAIR and diffusion-weighted sequences, 11 of them paired with 3T scans of the same sequences at clinical and low-field-matched resolution.",
+    "description": "Open dataset of 86 low-field (64 mT, Hyperfine Swoop) brain MRI sessions from 66 healthy adults with T1-weighted, T2-weighted, FLAIR and diffusion-weighted scans; 11 participants were also scanned at 3T with the same sequences at clinical and low-field-matched resolution. Defaced, BIDS NIfTI.",
     "details": {
-      "file_structure": "Zenodo record 20281403: one zip archive 'v5 Paired 64mT and 3T Brain MRI Scans of Healthy Subjects for Neuroimaging Research.zip' (1.3 GB) and a PDF data descriptor (481.4 KB). The image file format is not stated on the record page.",
+      "file_structure": "Zenodo record 20281403: one zip 'v5 Paired 64mT and 3T Brain MRI Scans of Healthy Subjects for Neuroimaging Research.zip' (1.4 GB) with the BIDS-organised NIfTI data (converted with dicom2nifti) and a PDF data descriptor (481 KB).",
       "version": "v5 (per zip filename)",
       "release_date": "2026-05-19",
       "third_party_processing": "permitted",
       "third_party_note": "The Zenodo record licence is the MIT License, which permits use, copying, modification and distribution without restriction, provided the copyright notice is included.",
-      "extra": "Creators: Ruben van den Broek, Beatrice Lena and Andrew Webb. Each low-field session has a localizer, T1w, T2w, FLAIR and DWI. The 3T scans include the same sequences at standard clinical resolution and at a resolution matched to the low-field acquisitions. Intended to address the lack of open-access low-field neurological MRI data."
+      "extra": "Creators: Ruben van den Broek, Beatrice Lena and Andrew Webb (Leiden University Medical Center). 66 volunteers (20 male, 46 female, 19-65 years), some scanned on several days; 3T subset 11 volunteers (23-60 years). Faces removed with Pydeface and DICOM dates/IDs stripped; raw data are not shared. Known gaps (data descriptor): sub-0018 (64 mT) has only partial brain coverage; sub-0023 lacks the b=900 and ADC scans; the DWI of sub-0047 and sub-0064 could not be converted (DICOM on request).",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "related": [
+        {
+          "id": "mri-pairedfield",
+          "name": "MRI-PairedField",
+          "relation": "overlaps",
+          "note": "MRI-PairedField redistributes the 11 paired 64 mT/3T participants (T1w, T2w, FLAIR), resampled to a 0.5 mm grid and intensity-normalised; do not treat the two as independent test sets"
+        }
+      ]
     },
     "aliases": [
       "Paired 64mT and 3T Brain MRI Scans of Healthy Subjects for Neuroimaging Research"
-    ]
+    ],
+    "n_subjects": 66
   },
   {
     "id": "t2-spring-invivo-test-retest-mese",
@@ -91968,13 +92042,14 @@
       "JSON"
     ],
     "preprocessing": [
+      "native",
       "skull-stripped-defaced"
     ],
     "images_included": true,
-    "raw_image": false,
-    "size": "1 healthy volunteer; 2 sessions (test/retest) x 4 slice orientations of MS-MESE (8 magnitude + 8 phase NIfTI) plus 1 defaced 3D MPRAGE; ~805 MB",
+    "raw_image": true,
+    "size": "1 healthy volunteer, one scanning session: 4 MS-MESE slice orientations acquired twice (test and retest, labelled ses-1/ses-2) as 16-echo 4D NIfTI (8 magnitude + 8 phase) plus 1 defaced 3D MPRAGE; ~844 MB",
     "n_subjects": 1,
-    "n_studies": 2,
+    "n_studies": null,
     "n_images": 17,
     "label_types": [
       "none"
@@ -91987,9 +92062,7 @@
     "condition_groups": [
       "healthy-normal"
     ],
-    "population": [
-      "adult"
-    ],
+    "population": [],
     "setting": [
       "healthy-volunteer"
     ],
@@ -92009,7 +92082,7 @@
     "url": "https://zenodo.org/records/25525279",
     "description": "Single healthy-volunteer 3 T brain MRI dataset with test\u2013retest multi-slice multi-echo spin-echo acquisitions at four slice orientations (magnitude and phase) plus a defaced MPRAGE, released for super-resolution T2 mapping with the T2-SPRING method.",
     "details": {
-      "file_structure": "T2-SPRING_invivo_dataset.zip (805.1 MB) plus README.md. The zip contains images/ with the MS-MESE magnitude images (sub-01_ses-{1,2}_acq-*_part-mag_MESE, 8 files), phase/ with the matching phase images (8 files) and anat/ with the defaced MPRAGE (sub-01_T1w). Files are NIfTI (.nii.gz) with JSON sidecars and BIDS-style naming. Orientation labels: acq-1tra (0\u00b0), acq-2tc45 (45\u00b0), acq-3cor (90\u00b0), acq-4tcm45 (\u221245\u00b0). Sessions ses-1 and ses-2 are test and retest.",
+      "file_structure": "T2-SPRING_invivo_dataset.zip (844.2 MB) plus README.md. The zip holds images/ with the MS-MESE magnitude images (sub-01_ses-{1,2}_acq-*_part-mag_MESE, 8 files), phase/ with the matching phase images (8 files; multiply by pi/4096 for radians) and anat/ with the defaced MPRAGE (sub-01_T1w). NIfTI (.nii.gz) with JSON sidecars, BIDS-style naming except that the 16 echoes of each MS-MESE image are stored in one 4D file (EchoTime listed in the sidecar). Orientation labels: acq-1tra (0 deg), acq-2tc45 (45 deg), acq-3cor (90 deg), acq-4tcm45 (-45 deg). ses-1 and ses-2 are test and retest, acquired in the same scanning session. Magnitude and phase are scanner reconstructions without gradient non-linearity correction; the MPRAGE was reoriented and defaced (FSL). Brain/WM/GM masks are not included.",
       "release_date": "2026-12-22",
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
       "third_party_processing": "permitted",
@@ -92053,16 +92126,19 @@
     "protocols": [
       "CT:contrast-unspecified"
     ],
-    "protocol_note": "CT images from the original IQ-OTH/NCCD dataset; acquisition parameters and contrast use not stated on the record",
+    "protocol_note": "Original IQ-OTH/NCCD acquisition (Mendeley record and bundled README): Siemens SOMATOM, 120 kV, 1 mm slice thickness, breath-hold at full inspiration, read at window width 350-1200 HU and window centre 50-600 HU; contrast use not stated. Originally DICOM; distributed as JPEG slices, and the README notes these parameters are not verified per image.",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
-      "unspecified"
+      "JPEG"
     ],
     "label_format": [
       "CSV"
     ],
-    "preprocessing": [],
+    "preprocessing": [
+      "2d-from-3d",
+      "8-bit-windowed"
+    ],
     "images_included": true,
     "raw_image": false,
     "size": "1,102 CT images / 89 patients (41 normal, 15 benign, 33 malignant); ~151 MB",
@@ -92076,8 +92152,7 @@
     "paired_text": false,
     "paired_text_detail": null,
     "conditions": [
-      "lung cancer",
-      "lung nodule"
+      "lung cancer"
     ],
     "condition_groups": [
       "neoplasm"
@@ -92103,123 +92178,44 @@
         "Dataset_Metadata.csv: image-level information",
         "Patient_Summary.csv: patient-level summaries"
       ],
-      "file_structure": "Single zip (The IQ-OTHNCCD Patient-Level Annotated Lung Cancer.zip, 150.8 MB) with one folder per patient, images named sequentially per patient, plus Dataset_Metadata.csv and Patient_Summary.csv.",
+      "file_structure": "Zenodo zip (158.2 MB) wrapping a single RAR archive: Dataset/{NORMAL,BENGIN,MALIGMNET}/<PatNOxx|PatBExx|PatMAxx>/<patient>_ImgNN.jpg (1,102 JPEG slices in 89 patient folders; class folder names spelled as in the archive), Metadata/Dataset_Metadata.csv (image level: image id, patient, class) and Metadata/Patient_Summary.csv (patient level), Data Describtion/README.md and a README PDF, and Papers/ with the two original articles as PDF.",
       "splits": "No official splits; patient-level folders are provided to allow patient-independent partitioning.",
       "label_unit": [
         "patient",
         "image"
       ],
-      "reference_standard": "Not stated on the record how normal/benign/malignant categories were confirmed.",
+      "reference_standard": "Normal / benign / malignant per case as assigned in the original IQ-OTH/NCCD dataset (marked by oncologists and radiologists); how benign and malignant were confirmed (e.g. pathology) is not stated.",
       "related": [
         {
-          "name": "IQ-OTH/NCCD lung cancer dataset",
+          "name": "The IQ-OTH/NCCD lung cancer dataset (Mendeley Data V4, doi:10.17632/bhmdr45bh2.4; 1,190 images / 110 cases)",
           "relation": "derived-from",
           "process": [
             "subset"
           ],
-          "note": "Original CT image content retained; directory structure and file naming standardised to patient level and metadata CSVs added; described as an organised subset of the original."
+          "note": "Organised subset: 89 of the 110 cases and 1,102 of the 1,190 images, image content unchanged; folders and file names reorganised per patient (PatNO/PatBE/PatMA) and image- and patient-level CSVs added."
         }
       ],
       "release_date": "2026-12-25",
       "third_party_processing": "permitted",
       "third_party_note": "Zenodo record licence is CC BY 4.0 (attribution required); no further restrictions stated.",
-      "extra": "Created by Hamdalla F. Al-Yasriy (Wasit University, Iraq), the creator of the original IQ-OTH/NCCD dataset. Image file format and acquisition details are not stated on the record."
+      "extra": "Created by Hamdalla F. Al-Yasriy (Wasit University, Iraq), creator of the original IQ-OTH/NCCD dataset, which was collected in fall 2019 at the Iraq-Oncology Teaching Hospital / National Center for Cancer Diseases. The original 110-case dataset (also widely mirrored on Kaggle) is not a separate catalog entry. Per-image acquisition parameters are not given.",
+      "label_readers": "Original dataset: CT slides marked by oncologists and radiologists at the two centres (Mendeley description); the patient-level release keeps the original classes.",
+      "version": "1.0",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)"
     },
     "aliases": [
       "IQ-OTH/NCCD Patient-Level Annotated Lung Cancer Dataset",
+      "IQ-OTH/NCCD-Enhanced",
       "IQ-OTHNCCD"
-    ]
-  },
-  {
-    "id": "srb-2026a-synchrotron-reference-brain-template",
-    "name": "SRB2026a",
-    "full_name": "Synchrotron Reference Brain Template (SRB 2026a): A 50um Isotropic Template from a Cohort of Ten HiP-CT Scans",
-    "type": "dataset",
-    "review": "llm-proposed",
-    "enriched": "2026-12-26",
-    "subjects": [
-      "ex-vivo"
-    ],
-    "regions": [
-      "Neuro"
-    ],
-    "anatomy": "whole brain (ex vivo)",
-    "organs": [
-      "brain"
-    ],
-    "modality": [
-      "CT"
-    ],
-    "protocols": [],
-    "protocol_note": "Synchrotron X-ray hierarchical phase-contrast tomography (HiP-CT) of ten ex vivo whole human brains (ESRF beamline BM18); template at 50 \u00b5m isotropic in MNI152NLin2009bAsym space, plus 100 \u00b5m, 200 \u00b5m, 400 \u00b5m and 1 mm downsampled versions",
-    "multi_sequence": false,
-    "year": 2026,
-    "image_format": [
-      "NIfTI",
-      "MAT"
-    ],
-    "preprocessing": [
-      "registered-resampled"
-    ],
-    "images_included": true,
-    "raw_image": false,
-    "size": "1 population-average template volume (3940 x 4660 x 3780 voxels at 50 \u00b5m isotropic, 8-bit) built from 10 ex vivo brains, plus downsampled versions at 100 \u00b5m, 200 \u00b5m, 400 \u00b5m and 1 mm; 26.77 GB total",
-    "n_subjects": 10,
-    "n_images": 1,
-    "label_types": [
-      "none"
-    ],
-    "segmentation": false,
-    "segmentation_detail": null,
-    "paired_text": false,
-    "paired_text_detail": null,
-    "conditions": [],
-    "condition_groups": [
-      "not-applicable"
-    ],
-    "population": [],
-    "setting": [],
-    "tasks": [
-      "registration"
-    ],
-    "tags": [
-      "atlas-template"
-    ],
-    "license": "CC BY 4.0",
-    "license_id": "CC-BY",
-    "commercial_use": "allowed",
-    "access": "open",
-    "host": "UCL Research Data Repository (figshare)",
-    "url": "https://rdr.ucl.ac.uk/articles/dataset/Synchrotron_Reference_Brain_Template_SRB_2026a_A_50um_Isotropic_Template_from_a_Cohort_of_Ten_HiP-CT_Scans/34842685",
-    "description": "Population-average whole human brain template at 50 \u00b5m isotropic resolution in MNI152NLin2009bAsym space, built from ten ex vivo brains imaged with synchrotron hierarchical phase-contrast tomography (HiP-CT).",
-    "details": {
-      "file_structure": "Single 8-bit template volume, 3940 x 4660 x 3780 voxels (x, y, z) at 0.05 mm isotropic, RAS orientation, about 12 GB at 50 \u00b5m. Formats are NIfTI (.nii.gz) and MATLAB (.mat); the .mat files hold the downsampled volumes from 100 \u00b5m. Downsampled versions at 100 \u00b5m, 200 \u00b5m, 400 \u00b5m and 1 mm on the same MNI lattice are available separately.",
-      "related": [
-        {
-          "name": "HiP-CT whole-brain scans of 10 donors (ESRF BM18; S_21_33, S_21_46, S_22_16, LADAF_2020_27, LADAF_2021_17, LADAF_2022_49, LADAF_2022_54, LADAF_2023_69, AUMC_116_24, AUMC_2025_044)",
-          "relation": "derived-from",
-          "process": [
-            "reformatted-resized",
-            "merged"
-          ],
-          "note": "Each brain was registered non-linearly to MNI152NLin2009bAsym (label-driven, using SuperSynth segmentations) and resampled once from its 50 \u00b5m HiP-CT source. Volumes were N4 bias-corrected and intensity-harmonised, then combined by iterative group-wise template building with a similarity-weighted average, per-voxel outlier rejection and cohort brain masking."
-        }
-      ],
-      "version": "2026a",
-      "release_date": "2026-12-01",
-      "dicom_headers": "n/a",
-      "third_party_processing": "permitted",
-      "third_party_note": "Licence: CC BY 4.0 (attribution required); no restriction on processing found.",
-      "extra": "Subjects are ex vivo human donor brains imaged with synchrotron hierarchical phase-contrast tomography (HiP-CT), an X-ray technique catalogued here under CT. Only the averaged template is distributed, not the individual scans; per-donor overview scans are cited separately (e.g. S-21-46 at 19.57 \u00b5m, LADAF-2021-17 at 7.72 \u00b5m, ESRF BM18). The template is in MNI152NLin2009bAsym space for use with standard MRI atlases. Authors: Keenlyside, Balbastre, Brunet, Urban, Chourrout, Muriithi, Purzycka, Tafforeau, Lee and Walsh. DOI 10.5522/04/34842685."
-    },
-    "aliases": [
-      "SRB2026a",
-      "Synchrotron Reference Brain Template"
     ],
     "links": [
       {
-        "label": "DOI",
-        "url": "https://doi.org/10.5522/04/34842685"
+        "label": "Source dataset: The IQ-OTH/NCCD lung cancer dataset (Mendeley Data V4)",
+        "url": "https://doi.org/10.17632/bhmdr45bh2.4"
+      },
+      {
+        "label": "Original dataset paper (IOP Conf. Ser. Mater. Sci. Eng. 928, 2020)",
+        "url": "https://doi.org/10.1088/1757-899X/928/2/022035"
       }
     ]
   },
@@ -92261,11 +92257,12 @@
       "JSON"
     ],
     "preprocessing": [
+      "native",
       "skull-stripped-defaced"
     ],
     "images_included": true,
-    "raw_image": false,
-    "size": "9 participants; 56 NIfTI images (9 T1w, 7 T2w, 7 FLAIR, 9 resting-state BOLD, 1 checkerboard task BOLD, 9 BOLD reverse-encoding refs, 7 DWI, 7 DWI reverse-encoding refs)",
+    "raw_image": true,
+    "size": "9 participants; 56 NIfTI images (9 T1w, 7 T2w, 7 FLAIR, 9 resting-state BOLD, 1 checkerboard task BOLD, 9 BOLD reverse-encoding refs, 7 DWI, 7 DWI reverse-encoding refs); ~14.8 GB",
     "n_subjects": 9,
     "n_images": 56,
     "label_types": [
@@ -92282,9 +92279,7 @@
     "population": [],
     "setting": [],
     "tasks": [],
-    "tags": [
-      "de-identification"
-    ],
+    "tags": [],
     "license": "CC0",
     "license_id": "CC0",
     "commercial_use": "allowed",
@@ -92304,11 +92299,12 @@
         "series"
       ],
       "reference_standard": "Task event timings follow the documented nominal acquisition design, not measured trigger timestamps",
-      "release_date": "2026-10-22",
+      "release_date": "2026-10-23",
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
       "third_party_processing": "permitted",
-      "third_party_note": "README states 'License: CC0.'",
-      "extra": "All 23 structural images were defaced with an FSL mask estimated on a temporary 1 mm T1w copy; retained voxels are bitwise unchanged. Functional, diffusion and reference images were not resampled. Acquisition dates, serial identifiers and NIfTI free-text fields were removed. The eight-participant resting-state benchmark cohort (sub-01 to sub-08) is unchanged from earlier releases. Participant health status is not stated in the README. Metadata were taken from the GitHub mirror of the OpenNeuro dataset (created 2026-10-22)."
+      "third_party_note": "dataset_description.json: \"License\": \"CC0\"; README: 'License: CC0.'",
+      "extra": "All 23 structural images were defaced with an FSL mask estimated on a temporary 1 mm T1w copy; retained voxels are bitwise unchanged. Functional, diffusion and reference images were not resampled. Acquisition dates, serial identifiers and NIfTI free-text fields were removed. The eight-participant resting-state cohort (sub-01 to sub-08) is unchanged from version 1.0.0 (2026-10-23); version 1.1.0 added sub-09. Participant health status is not stated. 5 T has no field_strength vocabulary value, so field_strength is left empty. Checked against the OpenNeuro API (snapshot 1.1.0).",
+      "version": "1.1.0 (2026-11-19)"
     },
     "aliases": [
       "ds008970",
@@ -92317,15 +92313,19 @@
     ],
     "links": [
       {
+        "label": "DOI (OpenNeuro ds008970 v1.1.0)",
+        "url": "https://doi.org/10.18112/openneuro.ds008970.v1.1.0"
+      },
+      {
         "label": "GitHub mirror (OpenNeuroDatasets)",
         "url": "https://github.com/OpenNeuroDatasets/ds008970"
       }
     ]
   },
   {
-    "id": "dizziness-vertigo-mri-ds009047",
-    "name": "Dizziness/Vertigo MRI (ds009047)",
-    "full_name": "A multimodal structural MRI and clinical dataset of adults with dizziness and vertigo (OpenNeuro ds009047)",
+    "id": "dizziness-vertigo-mri-ds009259",
+    "name": "Dizziness/Vertigo MRI (ds009259)",
+    "full_name": "Dizziness / Vertigo MRI and Clinical Dataset: structural brain MRI and clinical phenotypes of 477 adults (OpenNeuro ds009259)",
     "type": "dataset",
     "review": "llm-proposed",
     "enriched": "2026-12-26",
@@ -92343,7 +92343,6 @@
       "MRI"
     ],
     "other_modalities": [
-      "ecg-physiology",
       "clinical-only"
     ],
     "protocols": [
@@ -92351,7 +92350,7 @@
       "MRI:T2w",
       "MRI:FLAIR"
     ],
-    "protocol_note": "One T1-weighted, one T2-weighted and one FLAIR brain MRI per participant; acquisition metadata in BIDS JSON sidecars; field strength and vendors not stated in the README",
+    "protocol_note": "Routine clinical 2D brain MRI with 5-6 mm slices: one T1w (e.g. T1 FFE), one T2w and one FLAIR per participant. JSON sidecars of the 129 participants in ds009047 show 1.5 T and 3 T scanners from Siemens (Verio, Aera), Philips (Ingenia, Ingenia CX) and GE (Signa Excite); station names are pseudonymised (scanner-01 to scanner-05).",
     "multi_sequence": true,
     "year": 2026,
     "image_format": [
@@ -92366,7 +92365,7 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": "477 participants; one T1w, one T2w and one FLAIR MRI each",
+    "size": "477 participants (age 30-89, 290 F / 187 M); one T1w, one T2w and one FLAIR MRI each (1,431 NIfTI images); ~6.6 GB",
     "n_subjects": 477,
     "label_types": [
       "outcome"
@@ -92392,15 +92391,16 @@
       "classification"
     ],
     "tags": [
-      "clinical-linkage"
+      "clinical-linkage",
+      "multi-vendor"
     ],
-    "license": null,
-    "license_id": "unknown",
-    "commercial_use": "unclear",
+    "license": "CC0",
+    "license_id": "CC0",
+    "commercial_use": "allowed",
     "access": "open",
     "host": "OpenNeuro",
-    "url": "https://openneuro.org/datasets/ds009047",
-    "description": "Retrospective cohort of 477 adults with dizziness or vertigo, each with T1-weighted, T2-weighted and FLAIR brain MRI in BIDS format, plus demographics, discharge diagnosis (ICD-10), blood, biochemical and ECG phenotype tables.",
+    "url": "https://openneuro.org/datasets/ds009259",
+    "description": "Retrospective cohort of 477 adults with dizziness or vertigo, each with routine 2D T1-weighted, T2-weighted and FLAIR brain MRI (1.5 T and 3 T, several vendors) in BIDS format, plus demographics, main discharge diagnosis (ICD-10), blood, biochemical and ECG-finding tables.",
     "details": {
       "label_schema": [
         "participants.tsv: participant-level demographics (ages above 89 top-coded to 89)",
@@ -92419,217 +92419,42 @@
       ],
       "reference_standard": "Main discharge diagnosis from hospital records (ICD-10 coded where available); no imaging-based labels are described",
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
-      "third_party_processing": "unclear",
-      "third_party_note": "No licence is stated in the GitHub mirror evidence. OpenNeuro public datasets are usually CC0, but this was not verified for this dataset.",
-      "extra": "Evidence is from the OpenNeuro GitHub mirror (OpenNeuroDatasets/ds009047, created 2026-10-29). Source DICOMs are not included. Scanner identifiers in the JSON sidecars are pseudonymized, institution fields are de-identified, and absolute dates are removed. Field strength and vendors are not stated in the README."
+      "third_party_processing": "permitted",
+      "third_party_note": "dataset_description.json of ds009259 and ds009047: \"License\": \"CC0\".",
+      "extra": "Two OpenNeuro accessions by the same authors carry the same README: ds009047 (v1.0.0, 2026-10-30) has participants.tsv for 477 but images for only 129 participants (782 files, 1.8 GB); ds009259 (v1.0.0, 2026-12-22) has all 477 (2,875 files, 6.6 GB). Source DICOMs are not included. Scanner identifiers in the JSON sidecars are pseudonymised, institution fields de-identified, absolute dates removed and ages above 89 top-coded. The ECG table has coded findings, not ECG signals.",
+      "version": "1.0.0 (ds009259)",
+      "release_date": "2026-12-22"
     },
     "aliases": [
+      "OpenNeuro ds009259",
       "OpenNeuro ds009047",
       "Dizziness / Vertigo MRI and Clinical Dataset",
       "A multimodal structural MRI and clinical dataset of adults with dizziness and vertigo"
     ],
     "links": [
       {
-        "label": "OpenNeuro GitHub mirror",
-        "url": "https://github.com/OpenNeuroDatasets/ds009047"
-      }
-    ]
-  },
-  {
-    "id": "brainloc-brain-v3b-test",
-    "name": "brainloc brain_v3b test",
-    "full_name": "brain_v3b held-out test set (brain-lesion localiser evaluation set, White Circle Halo competition entry)",
-    "type": "dataset",
-    "review": "llm-proposed",
-    "enriched": "2026-12-26",
-    "subjects": [
-      "human"
-    ],
-    "regions": [
-      "Neuro"
-    ],
-    "anatomy": "brain",
-    "organs": [
-      "brain"
-    ],
-    "modality": [
-      "MRI"
-    ],
-    "protocols": [],
-    "protocol_note": "2D brain MRI slices (480x480 PNG) extracted from MSD Task01 BrainTumour, SOOP, ISLES 2022, IXI, MSLesSeg, ARC and ReMIND; each row records its MRI 'sequence', but the README does not list which sequences are included",
-    "multi_sequence": false,
-    "year": 2026,
-    "image_format": [
-      "PNG"
-    ],
-    "label_format": [
-      "JSONL",
-      "JSON"
-    ],
-    "preprocessing": [
-      "2d-from-3d",
-      "cropped-resized"
-    ],
-    "images_included": true,
-    "raw_image": false,
-    "size": "1063 2D brain MRI slices (480x480 PNG) from 285 patients; 831 slices with \u22651 lesion box (1248 boxes), 232 lesion-free",
-    "n_subjects": 285,
-    "n_images": 1063,
-    "label_types": [
-      "bounding-box"
-    ],
-    "segmentation": false,
-    "segmentation_detail": null,
-    "paired_text": false,
-    "paired_text_detail": null,
-    "conditions": [
-      "brain tumor",
-      "glioma",
-      "ischemic stroke",
-      "multiple sclerosis"
-    ],
-    "condition_groups": [
-      "neoplasm",
-      "vascular",
-      "infection-inflammation",
-      "healthy-normal"
-    ],
-    "population": [
-      "adult"
-    ],
-    "setting": [],
-    "tasks": [
-      "detection"
-    ],
-    "tags": [
-      "benchmark",
-      "model-evaluation"
-    ],
-    "license": "CC BY-SA 4.0",
-    "license_id": "CC-BY-SA",
-    "commercial_use": "allowed",
-    "access": "open",
-    "host": "Hugging Face",
-    "url": "https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-test",
-    "description": "Held-out evaluation set of 1063 2D brain MRI slices (480x480 PNG) from 285 patients with lesion bounding boxes, assembled from MSD BrainTumour, SOOP, ISLES 2022, IXI, MSLesSeg, ARC and ReMIND for benchmarking brain-lesion localisation models.",
-    "details": {
-      "label_schema": [
-        "gold: lesion bounding boxes per slice as [x, y, w, h] in pixels (empty for lesion-free slices)",
-        "case: patient/case id",
-        "sequence: MRI sequence of the slice",
-        "image: path to PNG slice"
-      ],
-      "file_structure": "eval_set.json (name, row count, case count, sha256 of rows.jsonl); rows.jsonl (one row per slice: image, case, sequence, gold boxes); images/ (480x480 PNG).",
-      "splits": "Test only (held-out split of the brainloc training data, split by case id); 27 patients found to overlap with training under other MSD case ids were removed (earlier revision 3f26396 with 1171 slices / 312 patients kept in history).",
-      "label_unit": [
-        "image",
-        "lesion"
-      ],
-      "reference_standard": "Lesion boxes per slice; how boxes were derived from the source datasets' annotations is not stated. 232 of 1063 slices are lesion-free.",
-      "related": [
-        {
-          "id": "msd-suite",
-          "name": "MSD Task01 BrainTumour",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized",
-            "relabelled"
-          ],
-          "note": "289 slices extracted as 480x480 PNG with lesion bounding boxes"
-        },
-        {
-          "id": "soop",
-          "name": "SOOP",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized",
-            "relabelled"
-          ],
-          "note": "212 slices extracted as 480x480 PNG with lesion bounding boxes"
-        },
-        {
-          "id": "isles-2022",
-          "name": "ISLES 2022",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized",
-            "relabelled"
-          ],
-          "note": "180 slices extracted as 480x480 PNG with lesion bounding boxes"
-        },
-        {
-          "id": "ixi",
-          "name": "IXI",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "126 slices extracted as 480x480 PNG"
-        },
-        {
-          "id": "mslesseg-2024",
-          "name": "MSLesSeg",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized",
-            "relabelled"
-          ],
-          "note": "110 slices extracted as 480x480 PNG with lesion bounding boxes"
-        },
-        {
-          "id": "arc-aphasia-recovery-cohort",
-          "name": "ARC (Aphasia Recovery Cohort)",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized",
-            "relabelled"
-          ],
-          "note": "106 slices extracted as 480x480 PNG with lesion bounding boxes"
-        },
-        {
-          "id": "remind",
-          "name": "ReMIND",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized",
-            "relabelled"
-          ],
-          "note": "40 slices extracted as 480x480 PNG with lesion bounding boxes"
-        }
-      ],
-      "version": "brain-localiser-eval-v2 contract; revision after removal of 27 overlapping patients",
-      "release_date": "2026-12-05",
-      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
-      "third_party_processing": "permitted",
-      "third_party_note": "Released under CC BY-SA 4.0; 'credit each source as its licence requires' (sources CC BY-SA 4.0, CC0 1.0, CC BY 4.0, CC BY-SA 3.0). README: 'Research use only; not for diagnosis or patient care.'",
-      "extra": "Personal competition entry (White Circle Halo, track ft-hf) by liamchalcroft; evaluation set for model liamchalcroft/brainloc-qwen3.5-4b. Scoring: mAP at IoU 0.30 and 0.50 with patient-clustered bootstrap. Overlap check against training used exact matches and high-pass image correlation."
-    },
-    "aliases": [
-      "brain_v3b held-out test set",
-      "liamchalcroft/brainloc-brain-v3b-test"
-    ],
-    "links": [
-      {
-        "label": "Writeup (HF Space)",
-        "url": "https://huggingface.co/spaces/liamchalcroft/brainloc-demo"
+        "label": "DOI (OpenNeuro ds009259 v1.0.0)",
+        "url": "https://doi.org/10.18112/openneuro.ds009259.v1.0.0"
       },
       {
-        "label": "Model",
-        "url": "https://huggingface.co/liamchalcroft/brainloc-qwen3.5-4b"
+        "label": "Earlier partial upload: OpenNeuro ds009047 (images for 129 of 477 participants)",
+        "url": "https://openneuro.org/datasets/ds009047"
+      },
+      {
+        "label": "GitHub mirror of ds009047 (OpenNeuroDatasets)",
+        "url": "https://github.com/OpenNeuroDatasets/ds009047"
       }
-    ]
+    ],
+    "field_strength": [
+      "1.5T",
+      "3T"
+    ],
+    "n_images": 1431
   },
   {
-    "id": "brainloc-brain-v3b-train",
-    "name": "brainloc brain_v3b train",
-    "full_name": "brain_v3b localiser training data (brain-lesion localiser training set, White Circle Halo competition entry)",
+    "id": "brainloc-brain-v3b",
+    "name": "brainloc brain_v3b",
+    "full_name": "brain_v3b brain-lesion localisation slices: training data and held-out test set (White Circle Halo competition entry)",
     "type": "dataset",
     "review": "llm-proposed",
     "enriched": "2026-12-26",
@@ -92654,7 +92479,7 @@
       "MRI:FLAIR",
       "MRI:DWI"
     ],
-    "protocol_note": "2D slices (480x480 PNG) cut from public 3D brain MRI volumes; per-slice sequence recorded in manifest (sources: MSD Task01 multiparametric MRI, SOOP, ISLES 2022, IXI, MSLesSeg, ARC, ReMIND); exact sequences per source not listed on the page",
+    "protocol_note": "2D slices (480x480 PNG) cut from public 3D brain MRI volumes; per-slice sequence in the manifests is T1, T1c, T2, FLAIR, DWI or ADC (MSD Task01: T1/T1c/T2/FLAIR; SOOP and ISLES 2022: DWI/ADC; ARC: T2; IXI: T1/T2; MSLesSeg: T1/T2/FLAIR; ReMIND: T1c/T2/FLAIR). Slices from MSD, ISLES 2022, MSLesSeg and part of IXI are skull-stripped.",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
@@ -92666,21 +92491,21 @@
     ],
     "preprocessing": [
       "2d-from-3d",
-      "cropped-resized"
+      "cropped-resized",
+      "skull-stripped-defaced"
     ],
     "images_included": true,
     "raw_image": false,
-    "size": "4,451 2D brain MRI slices (480x480 PNG): 4,351 brain_v3b train slices from 1,118 patients plus 100 lesion-forger IXI slices; 552 tool-use SFT episodes",
-    "n_subjects": 1118,
-    "n_images": 4451,
+    "size": "5,514 2D brain MRI slices (480x480 PNG): train 4,351 slices from 1,118 patients (4,852 lesion boxes) plus 100 lesion-forger IXI slices; held-out test 1,063 slices from 285 patients (1,248 boxes; 232 lesion-free); 552 AI-generated tool-use SFT episodes. Patient counts are source case ids (MSD Task01 lists some patients under two ids).",
+    "n_subjects": 1403,
+    "n_images": 5514,
     "label_types": [
-      "bounding-box",
-      "caption"
+      "bounding-box"
     ],
     "segmentation": false,
     "segmentation_detail": null,
-    "paired_text": true,
-    "paired_text_detail": "552 AI-generated tool-use episodes (system prompt, image, tool calls/outputs, teacher reasoning, answer) from GLM-5.3-Flash and Qwen3.8-27B teachers; RL prompt rows",
+    "paired_text": false,
+    "paired_text_detail": null,
     "conditions": [
       "glioma",
       "brain tumor",
@@ -92691,7 +92516,7 @@
     "condition_groups": [
       "neoplasm",
       "vascular",
-      "neurodegenerative",
+      "infection-inflammation",
       "healthy-normal"
     ],
     "population": [
@@ -92703,45 +92528,46 @@
       "grounding"
     ],
     "tags": [
-      "multi-center",
-      "instruction-tuning"
+      "benchmark",
+      "model-evaluation",
+      "instruction-tuning",
+      "multi-center"
     ],
     "license": "CC BY-SA 4.0 (sources under CC BY-SA 4.0 / CC BY-SA 3.0 / CC BY 4.0 / CC0 1.0)",
-    "license_id": "CC0",
+    "license_id": "CC-BY-SA",
     "commercial_use": "allowed",
     "access": "open",
     "host": "Hugging Face",
     "url": "https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-train",
-    "description": "Training set of 4,451 2D brain MRI PNG slices with lesion bounding boxes, drawn from seven public tumour, stroke, MS and healthy-control datasets, plus RL rows and AI-generated tool-use episodes, used to post-train a VLM brain-lesion localiser.",
+    "description": "2D brain MRI PNG slices with lesion bounding boxes cut from seven public tumour, stroke, MS and healthy-control datasets: 4,451 training slices (incl. 100 lesion-forger slices) and a patient-disjoint held-out test set of 1,063 slices, plus RL rows and AI-generated tool-use episodes used to post-train a VLM brain-lesion localiser.",
     "details": {
       "label_schema": [
-        "Gold lesion bounding boxes per slice (lesion-free slices have none)",
-        "Per-slice manifest: source, patient, sequence, gold boxes, lesion size, licence",
+        "Gold lesion boxes per slice as [x, y, w, h] in pixels (empty for lesion-free slices)",
+        "Train manifest_train.jsonl: one row per slice with dataset, case_id, patient_id, sequence, slice axis/index, pixel size, crop, boxes, lesion size bin, skull_stripped flag and licence",
+        "Test rows.jsonl: image, case (patient), sequence, gold boxes; eval_set.json holds row/case counts and the rows sha256",
         "Stage-2 pools: forged-lesion vs unchanged sham IXI slices",
-        "SFT episodes: tool calls, teacher reasoning and answer boxes"
+        "SFT episodes: system prompt, image, tool calls and outputs, teacher reasoning and answer boxes"
       ],
-      "file_structure": "data/brain_v3b/slices/<source>/train/*.png (4,351); manifest_train.jsonl; data/forger/stage2-s0/{forged,static}/*.png (100 IXI slices); runs/datasets/brain_v3b_localiser_train.jsonl (4,351 RL rows); runs/datasets/stage2/forged.jsonl, static.jsonl; runs/warmstart/ws-tf-merged-1/sft.jsonl (552 episodes), sft_meta.jsonl, stats.json",
-      "splits": "Train split of brain_v3b, split by case id; held-out test split published separately (brainloc-brain-v3b-test)",
-      "label_source": [
-        "model-generated"
-      ],
-      "label_readers": "Gold boxes come from the source datasets (derivation not described); SFT episodes written by teacher LLMs and kept only if boxes scored >=0.5 against gold (1.0 on lesion-free slices)",
+      "file_structure": "Train repo (liamchalcroft/brainloc-brain-v3b-train): data/brain_v3b/slices/<source>/train/*.png (4,351); manifest_train.jsonl; data/forger/stage2-s0/{forged,static}/*.png (100 IXI slices); runs/datasets/brain_v3b_localiser_train.jsonl (4,351 RL rows); runs/datasets/stage2/forged.jsonl, static.jsonl; runs/warmstart/ws-tf-merged-1/sft.jsonl (552 episodes), sft_meta.jsonl, stats.json. Test repo (liamchalcroft/brainloc-brain-v3b-test): eval_set.json, rows.jsonl, images/<source>/test/*.png (1,063).",
+      "splits": "Train (4,351 slices / 1,118 patients, plus 100 forger slices) and held-out test (1,063 slices / 285 patients) in two Hugging Face repos, split by case id; the development split (161 patients) is not published. Because MSD Task01 (and once ISLES 2022) lists some patients under two case ids, 27 test patients found in training were removed from the test set (earlier revision 3f26396 with 1,171 slices / 312 patients kept in history), and 11 of the 161 development patients also appear in training under another id.",
+      "label_source": null,
+      "label_readers": "Gold boxes come from the source datasets' lesion annotations (the conversion is not described). SFT episodes were written by teacher LLMs (GLM-5.3-Flash 385, Qwen3.8-27B 167) and kept only if their boxes scored >=0.5 against gold (1.0 on lesion-free slices).",
       "label_unit": [
         "image",
         "lesion"
       ],
-      "reference_standard": "Gold lesion boxes derived from source-dataset annotations; lesion-free slices include all IXI healthy slices",
+      "reference_standard": "Gold lesion boxes derived from source-dataset lesion annotations; IXI slices are lesion-free healthy controls. Test: 831 of 1,063 slices with at least one box, 232 lesion-free.",
       "related": [
         {
           "id": "msd-suite",
-          "name": "Medical Segmentation Decathlon Task01 BrainTumour",
+          "name": "MSD Task01 BrainTumour",
           "relation": "derived-from",
           "process": [
             "subset",
             "reformatted-resized",
             "relabelled"
           ],
-          "note": "1,507 2D slices (1,205 lesion / 302 lesion-free) from 337 patients, 480x480 PNG with lesion boxes"
+          "note": "Train 1,507 slices (1,205 lesion / 302 lesion-free) from 337 patients; test 289 slices from 70 patients; T1, T1c, T2 and FLAIR slices as 480x480 PNG with lesion boxes"
         },
         {
           "id": "soop",
@@ -92752,18 +92578,18 @@
             "reformatted-resized",
             "relabelled"
           ],
-          "note": "783 2D slices from 237 patients with stroke lesion boxes"
+          "note": "Train 783 slices from 237 patients; test 212 slices from 64 patients; DWI and ADC slices with stroke lesion boxes"
         },
         {
           "id": "isles-2022",
-          "name": "ISLES 2022",
+          "name": "ISLES 2022 (Zenodo 7960856)",
           "relation": "derived-from",
           "process": [
             "subset",
             "reformatted-resized",
             "relabelled"
           ],
-          "note": "631 2D slices from 163 patients with stroke lesion boxes"
+          "note": "Train 631 slices from 163 patients; test 180 slices from 44 patients; DWI and ADC slices with stroke lesion boxes"
         },
         {
           "id": "ixi",
@@ -92774,18 +92600,18 @@
             "reformatted-resized",
             "synthesised"
           ],
-          "note": "478 lesion-free slices from 106 subjects plus 100 slices passed through a lesion forger (forged or unchanged shams)"
+          "note": "Train 478 lesion-free T1/T2 slices from 106 subjects plus 100 slices passed through a lesion forger (50 forged, 50 unchanged shams); test 126 lesion-free slices from 30 subjects"
         },
         {
           "id": "mslesseg-2024",
-          "name": "MSLesSeg",
+          "name": "MSLesSeg (figshare 10.6084/m9.figshare.27919209)",
           "relation": "derived-from",
           "process": [
             "subset",
             "reformatted-resized",
             "relabelled"
           ],
-          "note": "454 2D slices from 51 patients with MS lesion boxes (figshare 10.6084/m9.figshare.27919209)"
+          "note": "Train 454 slices from 51 patients; test 110 slices from 14 patients; T1, T2 and FLAIR slices with MS lesion boxes"
         },
         {
           "id": "arc-aphasia-recovery-cohort",
@@ -92796,43 +92622,45 @@
             "reformatted-resized",
             "relabelled"
           ],
-          "note": "352 2D slices from 156 patients with chronic stroke lesion boxes"
+          "note": "Train 352 slices from 156 patients; test 106 slices from 44 patients; T2 slices with chronic stroke lesion boxes"
         },
         {
           "id": "remind",
-          "name": "ReMIND",
+          "name": "ReMIND (TCIA, via NCI IDC)",
           "relation": "derived-from",
           "process": [
             "subset",
             "reformatted-resized",
             "relabelled"
           ],
-          "note": "146 2D slices from 68 patients with lesion boxes (via NCI IDC)"
-        },
-        {
-          "id": "brainloc-brain-v3b-test",
-          "name": "brainloc brain_v3b test",
-          "relation": "overlaps",
-          "note": "Companion held-out test split; 27 patients duplicated under other case ids were removed from the test set, and 11 of 161 development patients also appear here under another id"
+          "note": "Train 146 slices from 68 patients; test 40 slices from 19 patients; T1c, T2 and FLAIR slices with lesion boxes"
         }
       ],
       "release_date": "2026-12-05",
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
       "third_party_processing": "permitted",
-      "third_party_note": "Released under CC BY-SA 4.0; 'Credit each source as its licence requires'. README states research use only; not for diagnosis or patient care.",
-      "extra": "Built as an entry to the White Circle Halo competition to post-train liamchalcroft/brainloc-qwen3.5-4b. Row files use absolute paths (/data, /runs). NOVA was never used for training. The SFT reasoning text is AI-generated and may carry provider watermarks."
+      "third_party_note": "Card licence CC BY-SA 4.0; 'Credit each source as its licence requires' (sources CC BY-SA 4.0, CC0 1.0, CC BY 4.0, CC BY-SA 3.0). README: 'Research use only; not for diagnosis or patient care.'",
+      "extra": "Personal entry to the White Circle Halo competition (track ft-hf) by liamchalcroft, used to post-train liamchalcroft/brainloc-qwen3.5-4b. Test scoring: mAP at IoU 0.30 and 0.50 with a patient-clustered bootstrap. Training row files use absolute paths (/data, /runs). The 552 SFT tool-use episodes are AI-generated reasoning text kept verbatim and may carry provider watermarks. NOVA was never used for training.",
+      "version": "Test set: evaluation contract brain-localiser-eval-v2, revision after removing 27 overlapping patients (rows sha256 fbb20f2a...)"
     },
     "aliases": [
-      "brain_v3b localiser training data"
+      "brain_v3b localiser training data",
+      "brain_v3b held-out test set",
+      "liamchalcroft/brainloc-brain-v3b-train",
+      "liamchalcroft/brainloc-brain-v3b-test"
     ],
     "links": [
       {
-        "label": "Test split",
+        "label": "Held-out test set (Hugging Face)",
         "url": "https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-test"
       },
       {
-        "label": "Writeup / demo",
+        "label": "Writeup / demo (HF Space)",
         "url": "https://huggingface.co/spaces/liamchalcroft/brainloc-demo"
+      },
+      {
+        "label": "Model trained on it",
+        "url": "https://huggingface.co/liamchalcroft/brainloc-qwen3.5-4b"
       }
     ]
   },
@@ -92882,7 +92710,7 @@
     ],
     "images_included": true,
     "raw_image": false,
-    "size": "8,775 dental checkups / 4,800 patients; 8,056 dental radiographs (panoramic, periapical, CBCT 2D slices) + ~50,000 intraoral photographs",
+    "size": "8,775 dental checkups / 4,800 patients (stated); 8,056 JPEG dental radiographs (panoramic, periapical, 2D CBCT slices; type not marked in file names) from 4,256 checkups of 2,846 patients, plus 49,938 intraoral photographs; ~964 MB zip",
     "n_subjects": 4800,
     "n_studies": 8775,
     "n_images": 8056,
@@ -92941,8 +92769,8 @@
         "Structured clinical report fields: patient record, clinical examination, radiographic examination, diagnosis, treatment plan, management, medical instructions, remarks",
         "Tooth numbering normalised from Palmer to FDI"
       ],
-      "file_structure": "Images/Photographs/ (intraoral photos), Images/Radiographs/ (dental radiographs and CBCT 2D slices), complete-dataset.csv, train.json, train-cls.json, train-diagnostic.json, test-cls.json, test-diagnostic.json; ShareGPT-format versions for VLM training",
-      "splits": "Separate train/test files per benchmark; 600-record test sets for anomaly classification and for diagnostic report generation",
+      "file_structure": "COde-Dataset.zip (963.8 MB, 58,003 entries): Images/Photographs/ (49,938 JPEG intraoral photos) and Images/Radiographs/ (8,056 JPEG radiographs and CBCT 2D slices), named <patient>-<checkup>-<nn>.jpg; complete_dataset.csv (8,775 checkup rows: ids, gender, age, checkup time, image lists, English and Chinese record fields, anomalies_en/anomalies_cn, split); train.json, train-cls.json, train-diagnostic.json, test_cls.json, test_diagnostic.json for VLM training (test_cls.json checked: ShareGPT 'messages' plus an 'images' list per conversation). The repository also holds 'Data Usage Agreement.pdf'.",
+      "splits": "split column of complete_dataset.csv: 8,175 train / 600 test checkups; the classification and report-generation test files are built from the 600 test checkups (test_cls.json: 1,793 templated question-answer conversations in English and Chinese)",
       "label_source": [
         "clinical-record"
       ],
@@ -92954,8 +92782,8 @@
       "release_date": "2025-08-19",
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
       "third_party_processing": "permitted",
-      "third_party_note": "Released under CC BY 4.0 ('Users are required to provide appropriate attribution when using or redistributing the dataset'). The authors themselves sent the clinical text to GPT-4o for translation.",
-      "extra": "Images converted to JPEG and resized to a maximum dimension of 448 px. Intraoral RGB photographs (Canon D60, 100 mm macro lens) are out of scope for this catalog. Patients aged 10\u201390. Paper: Lv et al., Scientific Data 13:990 (2026), doi:10.1038/s41597-026-07342-9; dataset DOI 10.57967/hf/6421."
+      "third_party_note": "Released under CC BY 4.0. The repository's 'Data Usage Agreement.pdf' repeats that sharing and adaptation, including commercial use, are allowed with attribution, and adds: do not attempt to re-identify any individual; use only for legitimate research, educational or development purposes; handle the data securely and in compliance with applicable laws. The authors themselves sent the clinical text to GPT-4o for translation.",
+      "extra": "Images converted to JPEG and resized to a maximum dimension of 448 px. Intraoral RGB photographs (Canon D60, 100 mm macro lens) are out of scope for this catalog. The README gives patient ages of 10-90; the ages in complete_dataset.csv range from 5 to 90, and checkup dates run from 2016 to 2025 (all but 5 from 2018 on). Paper: Lv et al., Scientific Data 13:990 (2026), doi:10.1038/s41597-026-07342-9; dataset DOI 10.57967/hf/6421."
     },
     "aliases": [
       "Casangels Oro-dental",
@@ -93007,11 +92835,12 @@
       "CT:contrast-unspecified",
       "CT:projection-raw"
     ],
-    "protocol_note": "Reference 512x512 CT slices (HU) from CQ500 head CT and Mayo LDCT-and-Projection-data chest/abdomen-pelvis; degraded acquisitions simulated with XCIST: low dose LD1/LD2/LD3, sparse view 18/36/72/144 views, limited angle 90/120/150 degrees, simulated metal implants, 11 compound combinations; projections float32 [views, 900]",
+    "protocol_note": "Reference 512x512 CT slices (HU) from 48 CQ500 head cases (non-contrast) and from LDCT-and-Projection-data: 49 chest (C) and 49 abdomen/pelvis (L) cases. Degraded acquisitions simulated with XCIST: low dose LD1/LD2/LD3, sparse view 18/36/72/144 views, limited angle 90/120/150 degrees, simulated metal implants (full view), 6 pairwise, 4 triple and 1 four-factor compound conditions. Images stored as float32 TIFF in HU; projections as raw little-endian float32 [views, 900].",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
-      "unspecified"
+      "TIFF",
+      "raw-data"
     ],
     "label_format": [
       "JSON",
@@ -93022,14 +92851,14 @@
     ],
     "images_included": true,
     "raw_image": false,
-    "size": "12,186 reference slices / 146 cases (train 116 cases / 9,780 slices; test 15 / 1,134; additional validation 15 / 1,272); ~703 GiB, 479,187 files",
+    "size": "12,186 reference slices / 146 cases (48 CQ500 head: 2,515 slices; 49 chest: 2,924; 49 abdomen/pelvis: 6,747), each with simulated degraded images and projections; train 116 cases / 9,780 slices, paper_test 15 / 1,134, additional validation 15 / 1,272; ~703 GiB, 479,187 files",
     "n_subjects": 146,
     "n_images": 12186,
     "label_types": [
-      "mask"
+      "none"
     ],
-    "segmentation": true,
-    "segmentation_detail": "Body/tissue masks and metal masks for training and evaluation",
+    "segmentation": false,
+    "segmentation_detail": null,
     "paired_text": false,
     "paired_text_detail": null,
     "conditions": [],
@@ -93057,12 +92886,12 @@
     "details": {
       "label_schema": [
         "target_hu: reference CT slice in Hounsfield units (512 x 512)",
-        "degraded_hu: degraded reconstructed image per acquisition condition",
+        "degraded_hu: degraded image per acquisition condition (reference + degraded FDK - clean FDK)",
         "observed_physical: projection measurements, float32 [views, 900], with precision maps where available",
-        "Clean projection targets and metal-related supervision",
-        "Body/tissue masks and metal masks",
+        "Clean projection targets (q-star) and metal path-length supervision for training",
+        "Scoring masks: body support (reference > -950 HU), tissue-valid and metal-core masks; simulated metal masks",
         "Conditions: low dose LD1/LD2/LD3; sparse view 18/36/72/144 views; limited angle 90/120/150 degrees; metal artifacts (simulated implants, full view); 6 pairwise, 4 triple and 1 four-factor compound degradations",
-        "Case/slice identifiers, acquisition geometry and angular sampling metadata"
+        "Case/slice identifiers, source dataset and licence per slice (splits/slices.csv), acquisition geometry and angular sampling metadata"
       ],
       "file_structure": "On the Hub: README.md, prepare_dataset.py, SHA256SUMS, metadata/ and 256 content-addressed tar shards shards/objects-00.tar\u2026objects-ff.tar. Once restored: data/objects/ (images and projections), manifests/single, manifests/limited, manifests/pairs, manifests/higher, splits/ (incl. protocol.json), tools/ (reader, NPZ export), reproduction_assets/ (XCIST scanner settings).",
       "splits": "train 116 cases / 9,780 slices; paper_test 15 cases / 1,134 slices (5 cases per region: 261 head, 309 chest, 564 abdomen/pelvis); additional_baseline_validation 15 cases / 1,272 slices; cases disjoint across splits",
@@ -93070,8 +92899,7 @@
         "dataset-definition"
       ],
       "label_unit": [
-        "image",
-        "voxel"
+        "image"
       ],
       "reference_standard": "The reference slices from the source scans serve as ground truth for reconstruction of the simulated degraded acquisitions.",
       "related": [
@@ -93099,247 +92927,11 @@
       "release_date": "2026-11-28",
       "third_party_processing": "unclear",
       "third_party_note": "The licence depends on the subset: CQ500-derived data are CC BY-NC-SA 4.0 and TCIA-derived data are CC BY 4.0. The card states the two licences 'are not interchangeable'. No explicit clause on external services was found.",
-      "extra": "Degradations are simulated, not acquired. Image intensities are in HU. Restoring the dataset requires git-lfs and prepare_dataset.py, which checks SHA-256 checksums. The card names no accompanying paper beyond the 'paper_test' split. Citation and attribution requirements are in SOURCE_ATTRIBUTION.md."
+      "extra": "Degradations are simulated, not acquired. The masks are scoring and supervision masks (HU threshold, simulated metal), not anatomical segmentations, so label_types is none (as for LoDoPaB-CT). Payload files are content-addressed: 213,996 float32 TIFF images and 255,146 raw .f32 arrays (metadata/checksums.csv). Restoring the dataset requires git-lfs and prepare_dataset.py, which checks SHA-256 checksums. The card names no paper; the metadata README says the release holds the splits used by CREDO-CT and CAPE-LoRA. Citation and attribution requirements are in SOURCE_ATTRIBUTION.md."
     },
     "aliases": [
       "CREDO",
       "omenyuan/CREDO"
-    ]
-  },
-  {
-    "id": "ctflow-v2-synthetic-ct-rate-valid",
-    "name": "CTFlow v2 Synthetic CT-RATE Valid",
-    "full_name": "CTFlow v2 \u2014 synthetic CT-RATE validation set",
-    "type": "dataset",
-    "review": "llm-proposed",
-    "enriched": "2026-12-26",
-    "subjects": [
-      "synthetic"
-    ],
-    "regions": [
-      "Chest"
-    ],
-    "anatomy": "chest",
-    "organs": [
-      "lung",
-      "heart",
-      "mediastinum"
-    ],
-    "modality": [
-      "CT"
-    ],
-    "protocols": [
-      "CT:contrast-unspecified"
-    ],
-    "protocol_note": "Synthetic chest CT generated by CTFlow v2 text-to-CT model; 512x512 in-plane, 0.75x0.75 mm spacing, adaptive z-spacing spanning 384 mm, HU clipped to [-1000, 1000]",
-    "multi_sequence": false,
-    "year": 2026,
-    "image_format": [
-      "NIfTI"
-    ],
-    "label_format": [
-      "JSON"
-    ],
-    "preprocessing": [
-      "registered-resampled"
-    ],
-    "images_included": true,
-    "raw_image": false,
-    "size": "1,516 synthetic chest CT volumes (one per unique CT-RATE validation report)",
-    "n_images": 1516,
-    "label_types": [
-      "report"
-    ],
-    "segmentation": false,
-    "segmentation_detail": null,
-    "paired_text": true,
-    "paired_text_detail": "Conditioning report text (CT-RATE Findings + Impressions, concatenated) for each volume in prompts.json",
-    "conditions": [],
-    "condition_groups": [
-      "unselected-mixed"
-    ],
-    "population": [
-      "adult"
-    ],
-    "setting": [],
-    "tasks": [
-      "synthesis"
-    ],
-    "tags": [
-      "challenge"
-    ],
-    "license": "other (licence not specified on the dataset card)",
-    "license_id": "other",
-    "commercial_use": "unclear",
-    "access": "open",
-    "host": "Hugging Face",
-    "url": "https://huggingface.co/datasets/EnyaWoooo/ctflowv2-synthetic-ctrate-valid",
-    "description": "1,516 synthetic chest CT volumes generated by the CTFlow v2 text-to-CT model, one per unique radiology report in the CT-RATE validation split, released as NIfTI files with their conditioning report text.",
-    "details": {
-      "label_schema": [
-        "prompts.json: input_image_name (representative CT-RATE VolumeName) and report (Findings + Impressions text used as the generation prompt)"
-      ],
-      "file_structure": "*.nii.gz volumes (512x512 in-plane, typically 96-256 slices, 0.75x0.75 mm in-plane spacing, adaptive z-spacing spanning a fixed 384 mm extent, HU clipped to [-1000, 1000]); prompts.json mapping filenames to report text",
-      "splits": "Corresponds to the CT-RATE validation split only",
-      "label_source": [
-        "dataset-definition"
-      ],
-      "label_unit": [
-        "series"
-      ],
-      "reference_standard": "No diagnostic labels; each volume is conditioned on a real CT-RATE validation report, and the generated anatomy and findings are not verified by a radiologist",
-      "related": [
-        {
-          "id": "ct-rate",
-          "name": "CT-RATE",
-          "relation": "derived-from",
-          "process": [
-            "synthesised"
-          ],
-          "note": "Synthetic CT volumes generated by CTFlow v2 from the unique report texts of the CT-RATE validation split; filenames reuse a representative CT-RATE VolumeName"
-        }
-      ],
-      "version": "v2",
-      "release_date": "2026-09-23",
-      "dicom_headers": "n/a",
-      "third_party_processing": "unclear",
-      "third_party_note": "The Hugging Face licence field reads 'other' and no licence text is given. The source CT-RATE data carries its own licence terms.",
-      "extra": "VLM3D 2026 challenge-related output. For each volume the pipeline drew 5 autoregressive candidates, selected one by jerk-median, and used a CT-CLIP score as a quality safety net (redrawn with backup seeds if the score was below 0.5). Model weights: huggingface.co/EnyaWoooo/ctflowv2-vlm3d2026; code: github.com/WongJiayi/CTFlow-v2."
-    },
-    "aliases": [
-      "CTFlow v2 synthetic CT-RATE validation set",
-      "EnyaWoooo/ctflowv2-synthetic-ctrate-valid"
-    ],
-    "links": [
-      {
-        "label": "CTFlow v2 write-up",
-        "url": "https://wongjiayi.github.io/CTFlow-v2/"
-      },
-      {
-        "label": "Model weights",
-        "url": "https://huggingface.co/EnyaWoooo/ctflowv2-vlm3d2026"
-      },
-      {
-        "label": "GitHub",
-        "url": "https://github.com/WongJiayi/CTFlow-v2"
-      }
-    ]
-  },
-  {
-    "id": "deepus-nav-patients",
-    "name": "DeepUS-Nav Patients",
-    "full_name": "DeepUS-Nav Patients: 417 lumbar-spine CT patients for robotic ultrasound navigation (derived from TotalSegmentator v2.0.1)",
-    "type": "dataset",
-    "review": "llm-proposed",
-    "enriched": "2026-12-26",
-    "subjects": [
-      "human"
-    ],
-    "regions": [
-      "Abdomen",
-      "MSK"
-    ],
-    "anatomy": "lumbar spine (L1-L5) and surrounding torso anatomy in CT",
-    "organs": [
-      "spine",
-      "multi-organ",
-      "skin"
-    ],
-    "modality": [
-      "CT"
-    ],
-    "protocols": [
-      "CT:contrast-unspecified"
-    ],
-    "protocol_note": "CT from TotalSegmentator v2.0.1 (clinical routine, mixed scanners/phases), resampled to 1.5 mm isotropic int16 HU NumPy volumes",
-    "multi_sequence": false,
-    "year": 2026,
-    "image_format": [
-      "NumPy"
-    ],
-    "label_format": [
-      "NumPy",
-      "NPZ",
-      "JSON"
-    ],
-    "preprocessing": [
-      "registered-resampled"
-    ],
-    "images_included": true,
-    "raw_image": false,
-    "size": "417 CT volumes / 417 patients (subset of 1228 TotalSegmentator cases); ~90 MB per patient, 35.7 GB total",
-    "n_subjects": 417,
-    "n_images": 417,
-    "label_types": [
-      "mask",
-      "landmark",
-      "measurement"
-    ],
-    "segmentation": true,
-    "segmentation_detail": "Merged TotalSegmentator v2.0.1 anatomical label maps (original ids kept) resampled to 1.5 mm isotropic, plus L1-L5 vertebra target centroids and volumes, a skin height map with outward normals and a skin point cloud",
-    "paired_text": false,
-    "paired_text_detail": null,
-    "conditions": [],
-    "condition_groups": [
-      "unselected-mixed"
-    ],
-    "population": [],
-    "setting": [],
-    "tasks": [
-      "segmentation",
-      "synthesis"
-    ],
-    "license": "CC BY 4.0",
-    "license_id": "CC-BY",
-    "commercial_use": "allowed",
-    "access": "open",
-    "host": "Hugging Face",
-    "url": "https://huggingface.co/datasets/jerryplain13/DeepUS-Nav-Patients",
-    "description": "Subset of 417 TotalSegmentator v2.0.1 CT patients resampled to 1.5 mm isotropic NumPy volumes, with merged anatomical labels, L1-L5 targets and skin surface maps for rendering simulated ultrasound in robotic ultrasound navigation.",
-    "details": {
-      "label_schema": [
-        "labels.npy: merged TotalSegmentator anatomical structure ids (0 = background)",
-        "manifest.json: organ set, L1-L5 centroids (patient world mm) and volumes, QC record",
-        "heightmap.npz: skin height and outward normal over the (x,z) grid",
-        "surface.npz: skin point cloud with normals"
-      ],
-      "file_structure": "patients/<pid>/ with ct.npy (int16 HU, 1.5 mm isotropic, uncompressed), labels.npy (uint8), affine.npy (4x4 voxel-to-world), heightmap.npz, surface.npz and manifest.json; splits/full.json and splits/debug.json; prepare_report.json with provenance for all 1228 source cases",
-      "splits": "Patient-level split: train 292 / validation 42 / test 83; debug 12 (a subset of these)",
-      "label_unit": [
-        "voxel"
-      ],
-      "reference_standard": "Anatomical labels are inherited from TotalSegmentator v2.0.1; no new expert annotation",
-      "related": [
-        {
-          "id": "totalsegmentator",
-          "name": "TotalSegmentator CT Dataset (v2.0.1)",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "1228 cases resampled to 1.5 mm isotropic NumPy with merged masks, body mask and skin height map added, then QC-filtered to the 417 cases where L1-L5 are all present and reachable from the back"
-        }
-      ],
-      "release_date": "2026-12-08",
-      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
-      "third_party_processing": "permitted",
-      "third_party_note": "Released under CC BY 4.0, keeping the licence of the source TotalSegmentator dataset; attribution and citation of TotalSegmentator (doi:10.1148/ryai.230024) are requested.",
-      "extra": "Contains no ultrasound images; ultrasound frames are rendered on the fly by the DeepUS-Nav simulator. Rejections from the 1228 source cases: 384 with all targets below minimum volume, 112 with the body truncated by the FOV, 60 with no reachable target surface. The surface parameterisation follows SonoGym."
-    },
-    "aliases": [
-      "DeepUS-Nav",
-      "jerryplain13/DeepUS-Nav-Patients"
-    ],
-    "links": [
-      {
-        "label": "DeepUS-Nav code (GitHub)",
-        "url": "https://github.com/JerryPlain/DeepUS-Nav"
-      },
-      {
-        "label": "Source dataset: TotalSegmentator v2.0.1 (Zenodo)",
-        "url": "https://zenodo.org/records/10047292"
-      }
     ]
   },
   {
@@ -93368,7 +92960,7 @@
       "PET:FDG",
       "PET:PSMA"
     ],
-    "protocol_note": "Dose maps computed for whole-body and total-body PET/CT studies: 1503 [18F]FDG (ENHANCE.PET) and 597 PSMA (PSMA-PET-CT-Lesions); isotopes F-18 (1872) and Ga-68 (228); some uEXPLORER studies. GATE Monte Carlo simulation assuming physical decay only. Source PET/CT images are not included.",
+    "protocol_note": "Dose maps computed for whole-body and total-body PET/CT studies from five institutions and seven scanner models: 1,503 [18F]FDG (ENHANCE.PET, including some uEXPLORER total-body studies) and 597 PSMA (PSMA-PET-CT-Lesions: 369 [18F]PSMA-1007 and 228 [68Ga]Ga-PSMA-11). For each study the CT was resampled to the native PET grid as a voxelised phantom and the quantitative PET defined the source; GATE 9.4 Monte Carlo, physical decay only. Source PET/CT images are not included.",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
@@ -93407,7 +92999,8 @@
       "segmentation"
     ],
     "tags": [
-      "quantitative-imaging"
+      "quantitative-imaging",
+      "multi-center"
     ],
     "license": "CC BY-NC 4.0",
     "license_id": "CC-BY-NC",
@@ -93460,7 +93053,7 @@
       "dicom_headers": "n/a",
       "third_party_processing": "no-restriction-found",
       "third_party_note": "CC BY-NC 4.0 (non-commercial, attribution); the README also asks users to honour the terms of the underlying PET/CT source collections.",
-      "extra": "Original PET/CT images are not included and must be retrieved from ENHANCE.PET and PSMA-PET-CT-Lesions. Isotopes: F-18 in 1872 studies, Ga-68 in 228. Apply scl_slope when reading the dose images. Four FDG studies (0718, 1022, 1195, 1289) lack injection-time columns. dcf_Gy_per_Bqs is normalised to decays in the imaged field of view and is not a MIRD S-value. Paper: arXiv doi:10.48550/arXiv.2611.34008."
+      "extra": "Original PET/CT images are not included and must be retrieved from ENHANCE.PET and PSMA-PET-CT-Lesions (an agent skill in skills/dosepet-research/ describes the matching). Isotopes: F-18 in 1,872 studies, Ga-68 in 228. Apply scl_slope when reading the dose images. Four FDG studies (0718, 1022, 1195, 1289) lack injection-time columns. dcf_Gy_per_Bqs is normalised to decays in the imaged field of view and is not a MIRD S-value. organ_mc_uncertainty_percent covers Monte Carlo noise only. Total processing time 1,542 h. Paper: Tzanis et al., arXiv:2611.34008 (2026)."
     },
     "aliases": [
       "DosePET - An Open-Source Dataset with 2100 Radiation Dose Maps for PET/CT"
@@ -93469,715 +93062,6 @@
       {
         "label": "arXiv paper",
         "url": "https://doi.org/10.48550/arXiv.2611.34008"
-      }
-    ]
-  },
-  {
-    "id": "fidopt-restrictive",
-    "name": "fidopt corpus (non-commercial)",
-    "full_name": "fidopt corpus \u2014 test and development cases for registration, segmentation and synthesis (non-commercial datasets)",
-    "type": "dataset",
-    "review": "llm-proposed",
-    "enriched": "2026-12-26",
-    "subjects": [
-      "human"
-    ],
-    "regions": [
-      "Neuro",
-      "Cardiac",
-      "Chest",
-      "Abdomen",
-      "Pelvis",
-      "HeadNeck",
-      "MSK",
-      "Breast",
-      "Dental",
-      "Vascular"
-    ],
-    "anatomy": "multiple (brain, heart, lung, abdomen, pelvis, head and neck, knee, spine, ribs, teeth, breast, cerebral vessels)",
-    "organs": [
-      "multi-organ",
-      "brain",
-      "heart",
-      "lung",
-      "liver",
-      "kidney",
-      "pancreas",
-      "prostate",
-      "knee",
-      "spine",
-      "bone",
-      "teeth-jaw",
-      "breast",
-      "cerebral-vessels",
-      "pelvis",
-      "uterus-cervix",
-      "ovary",
-      "head",
-      "neck"
-    ],
-    "modality": [
-      "CT",
-      "MRI"
-    ],
-    "other_modalities": [
-      "ultrasound",
-      "other"
-    ],
-    "protocols": [
-      "MRI:cine",
-      "MRI:T1w",
-      "MRI:T2w",
-      "MRI:MRA",
-      "MRI:DCE",
-      "MRI:DWI",
-      "CT:CBCT",
-      "CT:contrast-unspecified"
-    ],
-    "protocol_note": "Mixed corpus drawn from source datasets: cardiac cine MR (ACDC, York, TrackRAD2025 sagittal cine), brain/abdomen/pelvis/head-neck MR and CT, CBCT/CT pairs (SynthRAD2023/2025, COBRA2026), MR angiography (TopCoW, TopBrain), Duke breast DCE pre/post-contrast, T2 fat-sat pelvic MR, ISLES'24 DWI/ADC and NCCT/CTA (not uploaded); also ultrasound, microscopy, histology and remote-sensing sets. CT in Hounsfield units.",
-    "multi_sequence": true,
-    "year": null,
-    "image_format": [
-      "other"
-    ],
-    "label_format": [
-      "OME-Zarr",
-      "CSV",
-      "JSON"
-    ],
-    "preprocessing": [],
-    "images_included": true,
-    "raw_image": false,
-    "size": "Registration: 32 datasets, 437 test / 335 development pairs. Segmentation: 47 datasets, 1,252 test / 752 development images. Synthesis: 18 datasets, 309 test / 296 development pairs. 136 GB total; some datasets are not uploaded.",
-    "label_types": [
-      "mask",
-      "landmark"
-    ],
-    "segmentation": true,
-    "segmentation_detail": "Ground-truth masks inherited from the source datasets, e.g. cardiac structures, abdominal organs, tumours, vertebrae, ribs, knee bones and cartilage, brain arteries, MS lesions and infarcts.",
-    "paired_text": false,
-    "paired_text_detail": null,
-    "conditions": [
-      "meningioma",
-      "kidney tumor",
-      "lung cancer",
-      "covid-19",
-      "rib fracture",
-      "prostate cancer",
-      "pancreatic cancer",
-      "liver cirrhosis",
-      "femur fracture",
-      "pleural effusion",
-      "breast cancer",
-      "intracranial hemorrhage",
-      "ischemic stroke",
-      "multiple sclerosis",
-      "head and neck cancer"
-    ],
-    "condition_groups": [
-      "neoplasm",
-      "trauma",
-      "infection-inflammation",
-      "vascular",
-      "cardiac",
-      "unselected-mixed"
-    ],
-    "population": [],
-    "setting": [],
-    "tasks": [
-      "registration",
-      "segmentation",
-      "synthesis"
-    ],
-    "tags": [
-      "benchmark",
-      "model-evaluation",
-      "multi-center",
-      "includes-animal"
-    ],
-    "license": "Per-dataset licences, all restricted to non-commercial use (mostly CC BY-NC / CC BY-NC-SA 4.0; some carry custom research-only terms); each folder has a LICENSE.md and a dataset.json",
-    "license_id": "CC-BY-NC-SA",
-    "commercial_use": "prohibited",
-    "access": "open",
-    "host": "Hugging Face",
-    "url": "https://huggingface.co/datasets/fideus-labs/fidopt-restrictive",
-    "description": "Benchmark corpus of the fidopt project bundling test and development cases (registration pairs, segmentation images and synthesis pairs, mostly CT/MRI/CBCT) from about 80 public datasets released under non-commercial terms, stored as OME-Zarr with ground truth.",
-    "details": {
-      "label_schema": [
-        "Registration: fixed/moving image pairs with optional masks; truth/ holds labels and landmarks (CSV)",
-        "Segmentation: image plus mask; truth/ holds the reference labels",
-        "Synthesis: source image; truth/ holds the target modality image (e.g. MR\u2192CT, CBCT\u2192CT, NCCT\u2192CTA)"
-      ],
-      "file_structure": "<dataset>/test/<case>/ and <dataset>/development/<case>/ containing fixed.ome.zarr, moving.ome.zarr, fixed_mask/moving_mask.ome.zarr, image.ome.zarr, mask.ome.zarr and truth/. Every image is an OME-Zarr store (NGFF 0.5, Zarr v3, lossless, with a pyramid), and the full geometry is kept in a konfai attribute. CT is in Hounsfield units. Each dataset has a dataset.json (licence, spdx, use, provenance) and a LICENSE.md. Splits not uploaded hold a PENDING.md. The partition manifest is partitions.json.",
-      "splits": "Test and development splits only; there is no training split. The card states no case may be used for training, nor the same patients from another collection. Case names for every split are public in partitions.json.",
-      "label_readers": "Labels inherited from each source dataset",
-      "label_unit": [
-        "voxel",
-        "image"
-      ],
-      "reference_standard": "Ground truth as provided by each source dataset (masks, landmarks, paired target images)",
-      "related": [
-        {
-          "id": "acdc",
-          "name": "ACDC",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Cine MR test/dev cases for registration and segmentation, converted to OME-Zarr"
-        },
-        {
-          "name": "CAMUS",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Echocardiography (ultrasound) cases for registration and segmentation"
-        },
-        {
-          "id": "chaos",
-          "name": "CHAOS",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "MR T1/T2 and CT liver cases for registration and segmentation"
-        },
-        {
-          "name": "ETH3D",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Non-medical multi-view images (not uploaded here)"
-        },
-        {
-          "id": "spl-prostate-mri-us-registration",
-          "name": "Fedorov prostate MRI and TRUS",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Three annotated MR/TRUS registration cases"
-        },
-        {
-          "id": "hnts-mrg-2024",
-          "name": "HNTS-MRG 2024",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Head-and-neck MR registration and tumour segmentation cases"
-        },
-        {
-          "id": "kits23",
-          "name": "KiTS23",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "CT segmentation cases and CT/CT registration (registration not uploaded)"
-        },
-        {
-          "id": "oai-zib",
-          "name": "OAIZIB-CM",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Knee MR registration and bone/cartilage segmentation"
-        },
-        {
-          "id": "learn2reg",
-          "name": "Learn2Reg 2021 AbdomenMRCT / LUMIR 2024",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Abdomen MR/CT validation pairs and LUMIR brain MR training images"
-        },
-        {
-          "id": "luna25",
-          "name": "LUNA25",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Chest CT registration cases"
-        },
-        {
-          "name": "Longitudinal-CT",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Longitudinal CT registration pairs"
-        },
-        {
-          "id": "mindboggle-101",
-          "name": "Mindboggle-101",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Brain MR registration and 62-region cortical segmentation"
-        },
-        {
-          "name": "Optical to SAR (SpaceNet 9, BRIGHT)",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Non-medical remote-sensing registration pairs"
-        },
-        {
-          "id": "pantrack",
-          "name": "PanTrack",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Longitudinal pancreas CT (not uploaded here)"
-        },
-        {
-          "name": "Pelvic landmarks CT/CT and MR/CT (LUMC)",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Pelvic landmark registration cases (not uploaded, ND licence)"
-        },
-        {
-          "id": "ribseg",
-          "name": "RibSeg v2",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "CT registration and individual rib segmentation"
-        },
-        {
-          "id": "synthrad2025",
-          "name": "SynthRAD2025",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "MR/CT and CBCT/CT pairs (thorax-abdomen, head-neck) for registration and synthesis, centres A, B, C, E"
-        },
-        {
-          "id": "synthrad2023",
-          "name": "SynthRAD2023",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Brain and pelvis MR/CT and CBCT/CT pairs for registration and synthesis"
-        },
-        {
-          "id": "sts-tooth",
-          "name": "STS-3D-Tooth",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Dental CBCT registration cases"
-        },
-        {
-          "id": "topbrain-2025",
-          "name": "TopBrain 2025/2026",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Brain MRA registration and artery segmentation"
-        },
-        {
-          "id": "topcow-2024",
-          "name": "TopCoW 2024",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Circle of Willis MRA registration, segmentation, and MRA-to-CTA synthesis (synthesis not uploaded)"
-        },
-        {
-          "id": "trackrad2025",
-          "name": "TrackRAD2025",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Two sagittal cine MR frames per case for registration and target segmentation"
-        },
-        {
-          "name": "York Cardiac MRI",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Cardiac MR registration and left-ventricle segmentation"
-        },
-        {
-          "id": "mu-regpro-2023",
-          "name": "\u00b5-RegPro",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Prostate MR/TRUS registration and TRUS prostate segmentation"
-        },
-        {
-          "name": "ACOUSLIC-AI",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Fetal abdomen blind-sweep ultrasound segmentation"
-        },
-        {
-          "name": "BigBrain cortical layers",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Histology-based cortical layer annotations"
-        },
-        {
-          "id": "brats-men",
-          "name": "BraTS 2023 meningioma",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Brain MR meningioma segmentation cases"
-        },
-        {
-          "name": "Brachial plexus neck ultrasound",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Ultrasound video segmentation"
-        },
-        {
-          "id": "bhsd",
-          "name": "BHSD",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Head CT haemorrhage segmentation (not uploaded, ND licence)"
-        },
-        {
-          "id": "covid19-ct-seg",
-          "name": "COVID-19 CT Lung and Infection",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Chest CT lung/infection segmentation"
-        },
-        {
-          "id": "ctspine1k",
-          "name": "CTSpine1K",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Spine CT vertebra segmentation; 10 of 368 test and 10 of 30 development cases uploaded"
-        },
-        {
-          "id": "cancerverse",
-          "name": "CancerVerse",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "CT segmentation (not uploaded)"
-        },
-        {
-          "id": "cirrmri600",
-          "name": "CirrMRI600+",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "T2w cirrhotic liver MR segmentation (not uploaded)"
-        },
-        {
-          "id": "duke-breast-mri",
-          "name": "Duke Breast Cancer MRI",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Breast tissue segmentation and pre-to-post-contrast DCE synthesis"
-        },
-        {
-          "id": "han-seg",
-          "name": "HaN-Seg",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Head-and-neck CT OAR segmentation and T1 MR-to-CT synthesis (not uploaded)"
-        },
-        {
-          "name": "3D-IRCADb-01",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Liver CT segmentation (not uploaded)"
-        },
-        {
-          "id": "isles-2024",
-          "name": "ISLES 2024",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "DWI/ADC infarct segmentation and NCCT-to-CTA synthesis (not uploaded)"
-        },
-        {
-          "id": "vsd-full-body",
-          "name": "VSDFullBody bone reconstruction",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Lower-body bone CT segmentation (not uploaded)"
-        },
-        {
-          "name": "Multi-scanner lumbar T1 MRI",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Lumbar vertebrae and disc segmentation"
-        },
-        {
-          "name": "MS lesions, Ljubljana",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Brain MR MS lesion segmentation (not uploaded)"
-        },
-        {
-          "name": "MiniVess",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Rodent cortical microvessel microscopy (non-human)"
-        },
-        {
-          "id": "nsclc-radiomics-interobserver1",
-          "name": "NSCLC-Radiomics-Interobserver1",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Lung CT GTV segmentation (not uploaded)"
-        },
-        {
-          "id": "nsclc-radiomics",
-          "name": "NSCLC-Radiomics (Lung1)",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Lung CT GTV segmentation"
-        },
-        {
-          "id": "bonbid-hie",
-          "name": "BONBID-HIE",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Neonatal HIE MR lesion segmentation (not uploaded)"
-        },
-        {
-          "id": "panorama",
-          "name": "PANORAMA",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Pancreas CT segmentation"
-        },
-        {
-          "id": "pengwin",
-          "name": "PENGWIN 2026 femur",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Femur fracture CT segmentation"
-        },
-        {
-          "id": "pi-cai",
-          "name": "PI-CAI",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Prostate MR cancer lesion segmentation"
-        },
-        {
-          "id": "pansegdata",
-          "name": "PanSegData",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "T2w pancreas MR segmentation (not uploaded)"
-        },
-        {
-          "id": "plethora",
-          "name": "PleThora",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Thoracic CT lung/effusion segmentation"
-        },
-        {
-          "id": "midrc-ricord-1a",
-          "name": "MIDRC-RICORD-1A",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "COVID chest CT segmentation"
-        },
-        {
-          "id": "ribfrac",
-          "name": "RibFrac",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Rib fracture CT segmentation"
-        },
-        {
-          "name": "Thyroid lobes 3D ultrasound (OpenCAS)",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "3D ultrasound thyroid segmentation"
-        },
-        {
-          "id": "uls23",
-          "name": "ULS23",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "CT lesion VOI segmentation (not uploaded)"
-        },
-        {
-          "id": "ut-endomri",
-          "name": "UT-EndoMRI",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Uterus and ovary T2 fat-sat MR segmentation"
-        },
-        {
-          "name": "Allen Institute label-free / hiPSC single-cell",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Cell microscopy bright-field-to-fluorescence synthesis (non-radiology)"
-        },
-        {
-          "id": "cobra2026",
-          "name": "COBRA2026",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Pelvis CBCT-to-CT synthesis"
-        },
-        {
-          "name": "DoseRAD2026",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Thorax/abdomen MR-to-CT synthesis"
-        },
-        {
-          "name": "Paired head CT and MR",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Head MR-to-CT synthesis"
-        }
-      ],
-      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
-      "third_party_processing": "unclear",
-      "third_party_note": "Each dataset keeps its own licence (mostly CC BY-NC / CC BY-NC-SA, some ND or research-only), stated in its folder's LICENSE.md. The card also says: 'No case here may be used for training, nor the same patients from another collection.'",
-      "extra": "Companion repository fideus-labs/fidopt holds the commercially usable ('open') datasets; this repository holds only the non-commercial ones. Images are OME-Zarr (fidopt hands methods NIfTI). Datasets with no-derivatives or unclear terms, and test sets over 20 GB, are not uploaded. The corpus also includes ultrasound, microscopy, remote-sensing and rodent data, which are out of scope for this catalog. Data are evaluation-only; training on them is not allowed."
-    },
-    "aliases": [
-      "fidopt",
-      "fideus-labs/fidopt-restrictive"
-    ],
-    "links": [
-      {
-        "label": "fidopt open-licence corpus (Hugging Face)",
-        "url": "https://huggingface.co/datasets/fideus-labs/fidopt"
       }
     ]
   },
@@ -94207,10 +93091,9 @@
     ],
     "protocols": [
       "CT:CTA",
-      "CT:contrast-unspecified",
-      "MRI:T1w"
+      "CT:contrast-unspecified"
     ],
-    "protocol_note": "Label-only release; underlying images are ImageCAS coronary CT angiographies, WHS3D challenge images (110 CT, 30 MRI) and TotalSegmentator v2.0.1 clinical CT; HD50 is mesh-only (no images). Masks on per-case 256\u00b3 isotropic cubes, 0.44-1.47 mm voxels.",
+    "protocol_note": "Label-only release; underlying sources: ImageCAS coronary CT angiographies (998), TotalSegmentator v2.0.1 clinical CT (836), and WHS3D label maps for 110 CTA (32 CAT08 / Schaap 2009, 48 Kirisli 2013, 30 LASC 2013 CT) and 30 MRI (LASC 2013; MRI sequence not stated on the card); HD50 is mesh-only (no images). Masks on per-case 256^3 isotropic cubes, 0.44-1.47 mm voxels.",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
@@ -94229,7 +93112,7 @@
     "images_included": false,
     "raw_image": false,
     "size": "2,024 cases (ImageCAS 998, WHS3D 140 [110 CT, 30 MRI], TotalSeg 836, HD50 50); 4,938 files, 1.0 GB; masks only, no images",
-    "n_subjects": 2024,
+    "n_subjects": null,
     "label_types": [
       "mask",
       "measurement"
@@ -94247,7 +93130,6 @@
     ],
     "setting": [],
     "tasks": [
-      "segmentation",
       "synthesis"
     ],
     "tags": [
@@ -94259,7 +93141,7 @@
     "access": "open",
     "host": "Hugging Face",
     "url": "https://huggingface.co/datasets/HINTLab/GestaltHeart",
-    "description": "Label-only release of whole-heart masks for 2,024 cardiac CT/MRI cases from four public datasets, in which the structures missing from each case's labels (out of 29) were completed by the GestaltHeart generative model and shipped as 256\u00b3 bit-packed NPZ masks and NIfTI label maps.",
+    "description": "Label-only release of model-completed whole-heart masks for 2,024 cases from four public sources (998 ImageCAS CCTA, 836 TotalSegmentator CT, 140 WHS3D CT/MRI label maps, 50 HD50 meshes): the structures missing from each case's labels (out of 29) were sampled by the GestaltHeart generative model and shipped as 256^3 bit-packed NPZ masks and NIfTI label maps.",
     "details": {
       "label_schema": [
         "29 heart structures listed in structures.csv (ids 1-13 labelled in images; ids 16-31 exist only in the HD50 meshes: 3 walls, 4 valve planes, 7 orifice caps, 2 vessel wall stumps)",
@@ -94389,7 +93271,7 @@
     ],
     "images_included": true,
     "raw_image": false,
-    "size": "557 CT volumes / 556 patients with 940 target nodules (tasks config); hard subset 416 volumes / 780 targets",
+    "size": "557 CT volumes / 556 patients with 940 target nodules (tasks config); hard subset 416 volumes / 780 targets; ~25.1 GB",
     "n_subjects": 556,
     "n_images": 557,
     "label_types": [
@@ -94481,127 +93363,10 @@
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
       "third_party_processing": "permitted",
       "third_party_note": "README: 'NLST images and NLST501 reads CC BY 4.0; LIDC-IDRI images and reads CC BY 3.0' (attribution licences with no restriction on processing). Not legal advice.",
-      "extra": "Unofficial derived benchmark built for the 'verifiers' RL/evaluation framework. Images are stored as NPZ arrays, not DICOM. Scans were dropped for IV contrast (289 LIDC-IDRI scans), irregular slices, non-supine position and similar reasons. LIDC-IDRI four-reader agreement is not fully independent because readers saw each other's marks before their final reads."
+      "extra": "Unofficial derived benchmark built for the 'verifiers' RL/evaluation framework. Images are stored as NPZ arrays, not DICOM. Scans were dropped for IV contrast (289 LIDC-IDRI scans), irregular slices, non-supine position and similar reasons. LIDC-IDRI four-reader agreement is not fully independent because readers saw each other's marks before their final reads. The task prompt calls every scan 'a low-dose screening chest CT', but the 262 LIDC-IDRI scans come from a mixed diagnostic and screening collection and were not selected by dose."
     },
     "aliases": [
       "tirandazdylan/lung-nodule-list"
-    ]
-  },
-  {
-    "id": "mood3d-autopet",
-    "name": "MOOD3D autoPET",
-    "full_name": "MOOD3D autoPET (Defaced Native-Resolution PET/CT Crops)",
-    "type": "dataset",
-    "review": "llm-proposed",
-    "enriched": "2026-12-26",
-    "subjects": [
-      "human"
-    ],
-    "regions": [
-      "WholeBody"
-    ],
-    "anatomy": "whole body below the neck (thorax, abdomen, pelvis)",
-    "organs": [
-      "whole-body"
-    ],
-    "modality": [
-      "CT",
-      "PET"
-    ],
-    "protocols": [
-      "CT:contrast-unspecified",
-      "PET:FDG"
-    ],
-    "protocol_note": "Whole-body FDG-PET/CT crops at native resolution; CT stored as int16 HU, PET as float32 SUV; region above the thoracic inlet black-boxed (CT=-1000 HU, PET=0 SUV) using TotalSegmentator landmarks",
-    "multi_sequence": false,
-    "year": 2026,
-    "image_format": [
-      "unspecified"
-    ],
-    "preprocessing": [
-      "skull-stripped-defaced",
-      "cropped-resized"
-    ],
-    "images_included": true,
-    "raw_image": false,
-    "size": "632 FDG-PET/CT studies (249 train, 100 test normal, 283 test abnormal)",
-    "n_studies": 632,
-    "label_types": [
-      "image-level-class",
-      "mask"
-    ],
-    "segmentation": true,
-    "segmentation_detail": "Tumor masks and body masks per PET/CT crop (from autoPET)",
-    "paired_text": false,
-    "paired_text_detail": null,
-    "conditions": [
-      "cancer"
-    ],
-    "condition_groups": [
-      "neoplasm",
-      "healthy-normal"
-    ],
-    "population": [],
-    "setting": [
-      "diagnostic"
-    ],
-    "tasks": [
-      "detection",
-      "classification",
-      "segmentation"
-    ],
-    "tags": [
-      "benchmark"
-    ],
-    "license": "CC BY 4.0",
-    "license_id": "CC-BY",
-    "commercial_use": "allowed",
-    "access": "open",
-    "host": "Hugging Face",
-    "url": "https://huggingface.co/datasets/dzimmerdkfz/mood3d-autopet",
-    "description": "Neck-up defaced, native-resolution whole-body FDG-PET/CT crops from autoPET, with CT in HU, PET in SUV, body masks and tumor masks, split into normal training and normal/abnormal test sets for the 3D medical anomaly detection benchmark (anomalib-3d).",
-    "details": {
-      "label_schema": [
-        "Normal vs abnormal (tumor-bearing) study split",
-        "Tumor masks (voxel-level)",
-        "Body masks"
-      ],
-      "file_structure": "Per-study CT (int16 HU), PET (float32 SUV), body mask and tumor mask volumes. Everything above the thoracic inlet is black-boxed (CT=-1000 HU, PET=0 SUV, mask=0) using TotalSegmentator landmarks. Prepared with 'anatomib-3d prepare --dataset autopet --resolution 128' (also autopet_mm).",
-      "splits": "249 train (normal), 100 test normal, 283 test abnormal; 17 head-only or outside-box studies excluded",
-      "label_source": [
-        "dataset-definition"
-      ],
-      "label_unit": [
-        "study",
-        "voxel"
-      ],
-      "reference_standard": "Abnormal means the autoPET study contains tumor lesions. The tumor masks come from autoPET; their annotation process is not described on this card.",
-      "related": [
-        {
-          "id": "fdg-pet-ct-lesions",
-          "name": "FDG-PET-CT-Lesions (autoPET)",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "autoPET whole-body FDG-PET/CT studies defaced above the thoracic inlet, cropped at native resolution, converted to CT HU / PET SUV arrays with body and tumor masks, and split into normal/abnormal for anomaly detection"
-        },
-        {
-          "id": "autopet-i",
-          "name": "autoPET I",
-          "relation": "overlaps",
-          "note": "Same underlying autoPET 2022 FDG-PET/CT studies"
-        }
-      ],
-      "release_date": "2026-12-11",
-      "third_party_processing": "permitted",
-      "third_party_note": "Released under CC BY 4.0 (Gatidis et al., Scientific Data 2022); attribution required.",
-      "extra": "Defacing follows TCIA's August 2026 defacing policy, according to the card. Image file format is not stated on the card."
-    },
-    "aliases": [
-      "MOOD3D autoPET (Defaced Native-Resolution PET/CT Crops)",
-      "dzimmerdkfz/mood3d-autopet"
     ]
   },
   {
@@ -94618,7 +93383,7 @@
       "Cardiac",
       "Vascular"
     ],
-    "anatomy": "coronary arteries (X-ray coronary angiography)",
+    "anatomy": "coronary arteries and coronary sinus / cardiac veins (X-ray angiography videos)",
     "organs": [
       "coronary-arteries",
       "heart"
@@ -94629,7 +93394,7 @@
     "protocols": [
       "X-ray:fluoroscopy-DSA"
     ],
-    "protocol_note": "X-ray coronary angiography videos, 33-70 frames per sequence at 512x512 pixels, distributed as JPEG frames",
+    "protocol_note": "X-ray angiography cine sequences: invasive coronary angiography videos taken from CADICA, and contrast injections into the coronary arteries or coronary sinus during cardiac resynchronization therapy (CRT) procedures at two hospitals (arXiv papers). Released as 512x512 JPEG frames, 14-70 frames per sequence; scanners are not stated.",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
@@ -94641,14 +93406,13 @@
       "TXT"
     ],
     "preprocessing": [
-      "cropped-resized",
       "8-bit-windowed"
     ],
     "images_included": true,
     "raw_image": false,
-    "size": "42 X-ray angiography sequences / 2,823 frames (trainval 30 sequences, 2,335 frames; test 12 sequences, 488 frames); 512x512, 33-70 frames per video",
-    "n_studies": 42,
-    "n_images": 2823,
+    "size": "42 X-ray angiography sequences / 1,905 JPEG frames at 512x512 in MOSXAV.zip (trainval 30 sequences, 1,417 frames, 472 annotated; test 12 sequences, 488 frames, all annotated); ~108 MB",
+    "n_studies": null,
+    "n_images": 1905,
     "label_types": [
       "mask"
     ],
@@ -94657,7 +93421,8 @@
     "paired_text": false,
     "paired_text_detail": null,
     "conditions": [
-      "coronary artery disease"
+      "coronary artery disease",
+      "heart failure"
     ],
     "condition_groups": [
       "cardiac",
@@ -94681,34 +93446,47 @@
     "access": "open",
     "host": "Hugging Face",
     "url": "https://huggingface.co/datasets/xilin-x/MOSXAV",
-    "description": "Benchmark of 42 X-ray coronary angiography videos (2,823 frames, 512x512 JPEG) with radiologist-revised pixel masks for video object segmentation of coronary branches and semantic segmentation of vessels, catheters and balloons.",
+    "description": "Benchmark of 42 X-ray angiography videos (20 from CADICA and 22 from cardiac resynchronization therapy procedures; 1,905 JPEG frames at 512x512) with expert-revised pixel masks for video object segmentation of contrast-filled vessel branches and semantic segmentation of vessels, catheters and balloons.",
     "details": {
       "label_schema": [
-        "VOS instance masks: one unique ID per contrast-filled coronary artery branch, tracked across frames",
+        "VOS instance masks: one unique ID per contrast-filled vessel branch, tracked across frames (up to 5 objects per trainval sequence, up to 10 per test sequence)",
         "Semantic label 0: background (includes spine, ribs, diaphragm and noise)",
-        "Semantic label 1: vessel (coronary anatomy)",
+        "Semantic label 1: vessel",
         "Semantic label 2: contrast catheter (used for dye injection)",
         "Semantic label 3: catheter (general intervention or diagnostic)",
-        "Semantic label 4: balloon (angioplasty)",
-        "Semantic label 5: others (test set only)"
+        "Semantic label 4: balloon",
+        "Semantic label 5: others (test set only)",
+        "First-mask files: frame in which each object first appears; the test file also marks objects seen or unseen in training"
       ],
-      "file_structure": "MOSXAV_Dataset/{trainval,test}/ contain JPEGImages/vXX/*.jpg (frames), Annotations/vXX/*.png (VOS instance masks), Annotations_Semantic/vXX/*.png (semantic masks), ImageSets/ (train.txt, val.txt, test.txt and *_first_mask.json giving each object's first-appearance frame) and labels.json. Files are downloaded from the OneDrive, Google Drive or Baidu Pan links on the README.",
-      "splits": "trainval: 30 sequences (2,335 frames) with annotations every 5 frames, split by train.txt / val.txt. test: 12 sequences (488 frames) with frame-level annotations throughout.",
+      "file_structure": "The Hugging Face repo holds MOSXAV.zip (107.9 MB; the same zip is in the Google Drive folder, and the card also lists OneDrive and Baidu Pan). The zip root has trainval/ and test/, each with JPEGImages/vXX/*.jpg (frames), Annotations/vXX/*.png (VOS instance masks), Annotations_Semantic/vXX/*.png (semantic masks), ImageSets/ (train.txt and val.txt, or test.txt, plus val_first_mask.json / test_first_mask.json) and labels.json (class ids and RGB colours).",
+      "splits": "trainval: 30 sequences (train.txt 18, val.txt 12), 1,417 frames, masks on 472 frames (every 5th frame; v00 and v01 on every frame). test: 12 sequences, 488 frames, all annotated. The card states 2,335 trainval frames; arXiv:2507.16429 describes 62 sequences with 50 for training and validation (2,335 frames). The released zip matches the 42-sequence version of arXiv:2601.00988.",
       "label_source": [
         "radiologist-consensus",
         "model-generated"
       ],
-      "label_readers": "Initial masks came from PaddleSeg models pre-trained on image and video data. Trained annotators and experienced radiologists then revised them manually, followed by a final consensus and QA review. Reader numbers are not stated.",
+      "label_readers": "Semi-automated: initial masks from PaddleSeg models pre-trained on image and video data, revised by trained annotators and experienced radiologists, then a final consensus and QA review. Reader numbers are not stated.",
       "label_unit": [
         "voxel",
         "image"
       ],
       "reference_standard": "Manual expert delineation of vessel and device pixels; no clinical confirmation of findings.",
-      "release_date": "2026-01-07",
+      "release_date": "2026-01-02",
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
       "third_party_processing": "unclear",
       "third_party_note": "Licensed under CC BY-NC-SA 4.0 (non-commercial, share-alike). The README has no specific clause on external online services.",
-      "extra": "Frames are distributed as JPEG with PNG masks. The README tags say 10K<n<100K while the HF metadata says 1K<n<10K. Semantic labels in trainval use IDs 0-4; the test set uses 0-5, including the 'Others' class. Patient source, institution and scanner are not stated. Papers: arXiv:2601.00988 (few-shot VOS) and arXiv:2507.16429 (DGM4MICCAI, semi-supervised segmentation). Project page: https://xilin-x.github.io/MOSXAV/. Evaluation code: https://github.com/xilin-x/xavos-eval."
+      "extra": "Frames are distributed as JPEG with PNG masks. Semantic labels in trainval use IDs 0-4; the test set adds 5 ('others'). Counts differ between sources: the card says 30 trainval sequences with 2,335 frames and 33-70 frames per video, while the released zip has 1,417 trainval frames and test sequences of 14-59 frames. Patient numbers, institutions and scanners of the 22 CRT sequences are not stated. The GitHub repo dates from July 2025, but download links were added in January 2026. Papers: arXiv:2601.00988 (few-shot VOS) and arXiv:2507.16429 (DGM4MICCAI, semi-supervised segmentation). Evaluation code: https://github.com/xilin-x/xavos-eval.",
+      "related": [
+        {
+          "id": "cadica",
+          "name": "CADICA",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "masks-added"
+          ],
+          "note": "20 of the 42 sequences are invasive coronary angiography videos from CADICA (arXiv:2601.00988; arXiv:2507.16429 says 40 of 62), given new vessel and device masks; the other 22 come from CRT procedures at two hospitals. Which sequences come from CADICA is not stated."
+        }
+      ]
     },
     "aliases": [
       "MOSXAV: A Benchmark Dataset for Multi-Object Segmentation in X-ray Angiography Videos",
@@ -94718,6 +93496,10 @@
       {
         "label": "Project homepage",
         "url": "https://xilin-x.github.io/MOSXAV/"
+      },
+      {
+        "label": "GitHub (project repo)",
+        "url": "https://github.com/xilin-x/MOSXAV"
       },
       {
         "label": "arXiv (VOS task paper)",
@@ -94757,7 +93539,7 @@
       "MRI:T1w",
       "MRI:T2w"
     ],
-    "protocol_note": "Questions refer to 3D T1-weighted and T2-weighted brain MRI from the source datasets (BraTS-GLI, BraTS-MEN, CC359, HCP-YA, IXI, WMH); reference volumetry from FreeSurfer 7.4.1 on MNI-152-preprocessed images (skull stripping, registration, normalization). Images not distributed.",
+    "protocol_note": "Questions refer to 3D T1-weighted and T2-weighted brain MRI from the source datasets (BraTS-GLI, BraTS-MEN, HCP-YA and IXI: T1w and T2w; CC359 and WMH: T1w only, per the answerable_modalities field). Reference volumetry from FreeSurfer 7.4.1 on MNI-152-preprocessed images (skull stripping, registration, normalization). Images not distributed.",
     "multi_sequence": true,
     "year": 2026,
     "image_format": [
@@ -94769,7 +93551,7 @@
     "preprocessing": [],
     "images_included": false,
     "raw_image": false,
-    "size": "17,303 QA pairs (train 13,598 / val 1,892 / test_public 1,813) from 6 public datasets; the full benchmark has 56,948 QA pairs over 12,977 subjects from 12 datasets",
+    "size": "17,303 QA pairs on 2,227 subjects (train 13,598 / val 1,892 / test_public 1,813) from 6 public datasets; the full benchmark has 56,948 QA pairs over 12,977 subjects from 12 datasets",
     "label_types": [
       "qa-pairs"
     ],
@@ -94835,16 +93617,17 @@
             "text-generated",
             "subset"
           ],
-          "note": "2,787 QA pairs generated from volumetry, metadata and parsed reports"
+          "note": "2,787 QA pairs on 208 subjects, generated from volumetry, metadata and parsed reports"
         },
         {
-          "name": "BraTS 2024 Meningioma (BraTS-MEN)",
+          "id": "brats-men",
+          "name": "BraTS Meningioma (BraTS-MEN)",
           "relation": "label-addon-for",
           "process": [
             "text-generated",
             "subset"
           ],
-          "note": "2,418 QA pairs generated"
+          "note": "2,418 QA pairs on 206 subjects. The card says BraTS 2024; the subject ids (BraTS-MEN-xxxxx-000) are those of the BraTS-MEN pre-operative meningioma release"
         },
         {
           "id": "calgary-campinas",
@@ -94854,7 +93637,7 @@
             "text-generated",
             "subset"
           ],
-          "note": "3,092 QA pairs generated"
+          "note": "3,092 QA pairs on 324 subjects (T1w only)"
         },
         {
           "id": "hcp-ya",
@@ -94864,7 +93647,7 @@
             "text-generated",
             "subset"
           ],
-          "note": "5,909 QA pairs generated"
+          "note": "5,909 QA pairs on 920 subjects"
         },
         {
           "id": "ixi",
@@ -94874,7 +93657,7 @@
             "text-generated",
             "subset"
           ],
-          "note": "2,933 QA pairs generated"
+          "note": "2,933 QA pairs on 520 subjects (demographic and modality questions only)"
         },
         {
           "id": "wmh-2017",
@@ -94884,7 +93667,7 @@
             "text-generated",
             "subset"
           ],
-          "note": "164 QA pairs generated"
+          "note": "164 QA pairs on 49 subjects (T1w only)"
         }
       ],
       "version": "1.1",
@@ -94892,7 +93675,7 @@
       "dicom_headers": "n/a",
       "third_party_processing": "unclear",
       "third_party_note": "The QA files are CC BY 4.0, but 'images are governed by each source dataset's own license' and 'each provider's terms apply'.",
-      "extra": "Tier 2 covers ABCD, ADNI, AIBL, HCP-Aging, HCP-Development and PPMI (37,686 QA pairs); for these only generation code is provided (https://github.com/mhabbasiit/neuroqa), and users must obtain the data under each provider's DUA. Leaderboard: https://neuroqa.stanford.edu. In v1.1, 2,084 public questions were corrected. Template answer regularities exist, so report a text-only baseline."
+      "extra": "Tier 1 v1.1 has 19,262 QA pairs, of which 1,959 (test_private) are not released. Tier 2 covers ABCD, ADNI, AIBL, HCP-Aging, HCP-Development and PPMI (37,686 QA pairs); for these only generation code is provided (https://github.com/mhabbasiit/neuroqa), and users must obtain the data under each provider's DUA. Leaderboard: https://neuroqa.stanford.edu. In v1.1, 2,084 public questions were corrected. Template answer regularities exist, so report a text-only baseline."
     },
     "aliases": [
       "NeuroQA: 3D Brain MRI Question Answering Benchmark",
@@ -94911,148 +93694,8 @@
         "label": "Image preprocessing pipeline",
         "url": "https://github.com/mhabbasiit/sMRI"
       }
-    ]
-  },
-  {
-    "id": "open-radiograph-findings",
-    "name": "open-radiograph-findings",
-    "full_name": "Radiograph DICOM Ingest (GRAZPEDWRI-DX and FracAtlas subset)",
-    "type": "dataset",
-    "review": "llm-proposed",
-    "enriched": "2026-12-26",
-    "subjects": [
-      "human"
     ],
-    "regions": [
-      "MSK"
-    ],
-    "anatomy": "musculoskeletal radiographs (pediatric wrist from GRAZPEDWRI-DX; mixed bones from FracAtlas)",
-    "organs": [
-      "hand-wrist",
-      "bone"
-    ],
-    "modality": [
-      "X-ray"
-    ],
-    "protocols": [
-      "X-ray:radiograph"
-    ],
-    "protocol_note": "Musculoskeletal radiographs: GRAZPEDWRI-DX pediatric wrist 16-bit grayscale PNG (pixel spacing 0.143\u20130.144 mm; AP, lateral, oblique projections); FracAtlas 8-bit JPEG of mixed bones",
-    "multi_sequence": false,
-    "year": 2026,
-    "image_format": [
-      "PNG",
-      "JPEG"
-    ],
-    "label_format": [
-      "Parquet",
-      "XML",
-      "TXT",
-      "JSON"
-    ],
-    "preprocessing": [
-      "native"
-    ],
-    "images_included": true,
-    "raw_image": false,
-    "size": "1,702 radiographs: 1,302 GRAZPEDWRI-DX images (370 patients) + 400 FracAtlas images; train 1,373 / test 329",
-    "n_images": 1702,
-    "label_types": [
-      "bounding-box",
-      "image-level-class",
-      "mask"
-    ],
-    "segmentation": true,
-    "segmentation_detail": "Primary labels are bounding boxes. Source FracAtlas COCO fracture-mask entries and GRAZPEDWRI-DX Supervisely polygons (periosteal reaction, bone lesion) are carried verbatim.",
-    "paired_text": false,
-    "paired_text_detail": null,
-    "conditions": [
-      "fracture",
-      "periosteal reaction",
-      "bone lesion",
-      "bone anomaly",
-      "foreign body",
-      "pronator sign",
-      "soft tissue swelling"
-    ],
-    "condition_groups": [
-      "trauma"
-    ],
-    "population": [
-      "pediatric"
-    ],
-    "setting": [
-      "diagnostic"
-    ],
-    "tasks": [
-      "detection",
-      "classification"
-    ],
-    "tags": [
-      "benchmark"
-    ],
-    "license": "CC BY 4.0",
-    "license_id": "CC-BY",
-    "commercial_use": "allowed",
-    "access": "open",
-    "host": "Hugging Face",
-    "url": "https://huggingface.co/datasets/tirandazdylan/open-radiograph-findings",
-    "description": "Parquet benchmark subset of 1,702 musculoskeletal radiographs from GRAZPEDWRI-DX (16-bit PNG) and FracAtlas (JPEG), with the source images and annotation files kept verbatim, normalized bounding boxes derived from the YOLO labels, and patient-level hash-based train/test splits.",
-    "details": {
-      "label_schema": [
-        "objects: label list and normalized [x1,y1,x2,y2] boxes derived from the source YOLO labels",
-        "GRAZPEDWRI-DX classes: boneanomaly, bonelesion, foreignbody, fracture, metal, periostealreaction, pronatorsign, softtissue, text (burned-in text and side markers)",
-        "FracAtlas class: fractured",
-        "GRAZPEDWRI-DX image-level fracture_visible flag; FracAtlas fractured flag",
-        "Metadata: pixel_spacing, laterality, projection (1=AP, 2=lateral, 3=oblique) for GRAZPEDWRI-DX; width, height, bit_depth for both sources",
-        "Verbatim source annotations: voc_xml, yolo_txt, supervisely_json (GRAZPEDWRI-DX), coco_annotations (FracAtlas)"
-      ],
-      "file_structure": "Parquet shards in data/train-* and data/test-*, one row per radiograph. Image bytes are unmodified: GRAZPEDWRI-DX 16-bit grayscale PNG, FracAtlas 8-bit JPEG. The source annotation files are stored as string columns. A build script is in scripts/build_dataset.py.",
-      "splits": "Train/test assigned by an MD5 hash rule (15% test). GRAZPEDWRI-DX is split per patient: train 1,029 images from 304 patients, test 273 images from 66 patients. FracAtlas is split per image because it has no patient IDs, so images of one patient may appear in both splits: train 344 (177 fractured), test 56 (23 fractured).",
-      "label_unit": [
-        "image",
-        "lesion"
-      ],
-      "related": [
-        {
-          "id": "grazpedwri-dx",
-          "name": "GRAZPEDWRI-DX",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "Subset of 370 patients (1,302 images) from figshare v2, selected by random sampling with class-coverage top-up; images and annotations kept verbatim; normalized boxes derived from the YOLO labels; repackaged as Parquet."
-        },
-        {
-          "id": "fracatlas",
-          "name": "FracAtlas",
-          "relation": "derived-from",
-          "process": [
-            "subset"
-          ],
-          "note": "200 fractured + 200 non-fractured images sampled from figshare v7, excluding 25 EXIF-rotated and 59 truncated JPEGs; images and annotations kept verbatim; normalized boxes derived from the YOLO labels; repackaged as Parquet."
-        }
-      ],
-      "release_date": "2026-09-28",
-      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
-      "third_party_processing": "permitted",
-      "third_party_note": "Released under CC BY 4.0, the same licence as both sources ('Both sources are published under CC BY 4.0, and this subset is released under the same license'). README states it is a research and benchmarking resource, not for clinical use.",
-      "extra": "Built as source data for the 'radiograph-dicom-ingest' Verifiers environment; despite the name, it contains no DICOM files. The README documents source anomalies: empty VOC <size/> and whitespace-padded VOC text in GRAZPEDWRI-DX, and duplicate and truncated FracAtlas JPEGs. VOC and YOLO boxes differ by under 1 px. The test split contains no foreignbody patients."
-    },
-    "aliases": [
-      "Radiograph DICOM Ingest",
-      "radiograph-dicom-ingest"
-    ],
-    "links": [
-      {
-        "label": "GRAZPEDWRI-DX source (figshare)",
-        "url": "https://doi.org/10.6084/m9.figshare.14825193.v2"
-      },
-      {
-        "label": "FracAtlas source (figshare)",
-        "url": "https://doi.org/10.6084/m9.figshare.22363012.v7"
-      }
-    ]
+    "n_subjects": 2227
   },
   {
     "id": "gritworks-rheumatology-clinical-case-pack",
@@ -95065,15 +93708,17 @@
       "human"
     ],
     "regions": [
-      "MSK"
+      "MSK",
+      "Chest"
     ],
-    "anatomy": "musculoskeletal radiographs (joints/spine) from rheumatology outpatient cases",
+    "anatomy": "Plain radiographs from rheumatology outpatients: chest PA/AP (7), dorsolumbar spine (7), cervical spine (2), knees (6), pelvis with both hips (3), shoulders (3), ankles (2)",
     "organs": [
-      "bone",
-      "knee",
-      "shoulder",
+      "lung",
       "spine",
-      "hand-wrist",
+      "knee",
+      "hip",
+      "pelvis",
+      "shoulder",
       "foot-ankle"
     ],
     "modality": [
@@ -95085,7 +93730,7 @@
     "protocols": [
       "X-ray:radiograph"
     ],
-    "protocol_note": "30 X-rays (1024x1024 PNG) from rheumatology outpatients in India; views listed per image in metadata.jsonl",
+    "protocol_note": "30 plain radiographs exported as 8-bit grayscale PNG and letterboxed to 1024x1024 (black padding); the view of each image is in images/metadata.jsonl (chest PA/AP, AP and lateral spine, knee, pelvis with both hips, shoulder, ankle). Scanner and acquisition details are not stated.",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
@@ -95099,17 +93744,17 @@
       "Markdown"
     ],
     "preprocessing": [
-      "cropped-resized"
+      "cropped-resized",
+      "8-bit-windowed"
     ],
     "images_included": true,
     "raw_image": false,
-    "size": "30 X-rays (1024x1024 PNG) from 10 patients; 36 visits, 16 lab reports, 19 radiology reports, 590 lab results",
+    "size": "30 X-rays (1024x1024 PNG) from 10 patients; 36 visits, 16 lab reports (99 pages), 19 radiology reports, 590 lab results, 99 vital-sign readings and 10 clinician-approved case write-ups",
     "n_subjects": 10,
     "n_images": 30,
     "label_types": [
       "report",
-      "image-level-class",
-      "qa-pairs"
+      "image-level-class"
     ],
     "segmentation": false,
     "segmentation_detail": null,
@@ -95128,7 +93773,8 @@
     ],
     "condition_groups": [
       "infection-inflammation",
-      "degenerative"
+      "degenerative",
+      "metabolic-endocrine"
     ],
     "population": [
       "adult"
@@ -95137,18 +93783,14 @@
       "diagnostic"
     ],
     "tasks": [
-      "vqa",
-      "report-generation",
-      "classification"
+      "classification",
+      "report-generation"
     ],
     "tags": [
-      "longitudinal",
       "clinical-linkage",
       "model-evaluation",
-      "multilingual",
-      "de-identification"
+      "multilingual"
     ],
-    "longitudinal": true,
     "license": "CC BY 4.0",
     "license_id": "CC-BY",
     "commercial_use": "allowed",
@@ -95158,8 +93800,8 @@
     "description": "Ten de-identified real rheumatology outpatient cases from India, released by GritWorks, combining 30 X-rays (PNG) with radiology report text, clinic notes, prescriptions, labs, vitals and clinician-approved case write-ups for clinical-reasoning evaluation.",
     "details": {
       "label_schema": [
-        "Case write-up: scenario, approach by stage, final diagnosis, key decision points, answer key, reviewer notes (cases.jsonl)",
-        "X-ray metadata: case, view, day, text of matching radiology report (metadata.jsonl)",
+        "Case write-up (cases.jsonl): scenario, clinician approach by stage (action, reasoning, alternatives considered), final diagnosis, key decision points, answer key (rubric: correct diagnosis, points a model must mention, things it should not do), reviewer notes",
+        "X-ray metadata (images/metadata.jsonl): case, view, day, report id and OCR text of the matching radiology report",
         "Visits: history, problem list, advice, tests advised, follow-up day, prescriptions",
         "Labs: value, unit, flag, reference range",
         "Vitals"
@@ -95179,7 +93821,7 @@
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
       "third_party_processing": "permitted",
       "third_party_note": "CC BY 4.0 with attribution to 'GritWorks (gritworks.ai)'; card asks users not to attempt re-identification or linkage.",
-      "extra": "Conditions include seropositive rheumatoid arthritis, osteoarthritis, osteoporosis, adhesive capsulitis, suspected psoriatic arthritis and axial spondyloarthritis, post-chikungunya arthritis and undifferentiated connective tissue disease. Dates replaced with relative days and ages with 10-year bands. Report text was obtained by OCR. Published by a commercial data vendor as a free sample; the card says it is not a validated benchmark."
+      "extra": "Conditions include seropositive and seronegative rheumatoid arthritis, osteoarthritis, osteoporosis, adhesive capsulitis, suspected psoriatic arthritis and axial spondyloarthritis, post-chikungunya arthritis, undifferentiated connective tissue disease and fibromyalgia. Each patient's X-rays come from a single day (the clinic visits span up to 1,646 days), so the imaging is not longitudinal. Dates were replaced with relative days and ages with 10-year bands; report text was obtained by OCR, and one report can cover several views. The answer key is a free-text rubric, not question-answer pairs. Published by a commercial data vendor (GritWorks) as a free sample; the card says the ten cases reflect one clinician's practice in India and are not a validated benchmark."
     },
     "aliases": [
       "rheumatology-clinical-case-pack",
@@ -95190,243 +93832,6 @@
         "label": "GritWorks free datasets page",
         "url": "https://gritworks.ai/resources/free-datasets"
       }
-    ]
-  },
-  {
-    "id": "mood3d-lidc",
-    "name": "MOOD3D LIDC",
-    "full_name": "MOOD3D LIDC-IDRI (Native-Resolution Single-Lung Crops)",
-    "type": "dataset",
-    "review": "llm-proposed",
-    "enriched": "2026-12-26",
-    "subjects": [
-      "human"
-    ],
-    "regions": [
-      "Chest"
-    ],
-    "anatomy": "lung (single-lung thoracic CT crops)",
-    "organs": [
-      "lung"
-    ],
-    "modality": [
-      "CT"
-    ],
-    "protocols": [
-      "CT:contrast-unspecified"
-    ],
-    "protocol_note": "Native-resolution single-lung thoracic CT crops stored as int16 HU, derived from LIDC-IDRI",
-    "multi_sequence": false,
-    "year": 2026,
-    "image_format": [
-      "unspecified"
-    ],
-    "preprocessing": [
-      "cropped-resized"
-    ],
-    "images_included": true,
-    "raw_image": false,
-    "size": "499 single-lung CT crops (179 train, 80 test normal, 240 test abnormal)",
-    "n_images": 499,
-    "label_types": [
-      "mask",
-      "image-level-class"
-    ],
-    "segmentation": true,
-    "segmentation_detail": "Body masks and consensus lung nodule masks",
-    "paired_text": false,
-    "paired_text_detail": null,
-    "conditions": [
-      "lung nodule"
-    ],
-    "condition_groups": [
-      "neoplasm"
-    ],
-    "population": [
-      "adult"
-    ],
-    "setting": [
-      "diagnostic"
-    ],
-    "tasks": [
-      "detection",
-      "segmentation"
-    ],
-    "tags": [
-      "benchmark"
-    ],
-    "license": "CC BY 3.0",
-    "license_id": "CC-BY",
-    "commercial_use": "allowed",
-    "access": "open",
-    "host": "Hugging Face",
-    "url": "https://huggingface.co/datasets/dzimmerdkfz/mood3d-lidc",
-    "description": "Pre-cropped native-resolution single-lung thoracic CT volumes (int16 HU) from LIDC-IDRI with body masks and consensus nodule masks, split into normal training and normal/abnormal test sets for the 3D Medical Anomaly Detection Benchmark (anomalib-3d).",
-    "details": {
-      "label_schema": [
-        "Body mask per volume",
-        "Consensus lung nodule mask (abnormal test cases)",
-        "Normal vs abnormal split membership (train normal; test normal; test abnormal)"
-      ],
-      "file_structure": "Hugging Face dataset; CT volumes stored as int16 HU with body masks and nodule masks; prepared with 'anitomalib-3d prepare --dataset lidc --resolution 128' (file format not stated in the README).",
-      "splits": "179 train (normal), 80 test normal, 240 test abnormal",
-      "label_source": [
-        "radiologist-consensus"
-      ],
-      "label_readers": "Consensus nodule masks derived from LIDC-IDRI reader annotations; consensus method not stated in the README",
-      "label_unit": [
-        "voxel",
-        "image"
-      ],
-      "reference_standard": "Abnormal = lung crop containing an LIDC-IDRI nodule per consensus mask; not pathology-confirmed",
-      "related": [
-        {
-          "id": "lidc-idri",
-          "name": "LIDC-IDRI",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized",
-            "relabelled"
-          ],
-          "note": "Thoracic CT cropped to single lungs at native resolution (int16 HU), consensus nodule masks and body masks derived, split into normal/abnormal sets for anomaly detection"
-        },
-        {
-          "id": "mood3d-autopet",
-          "name": "MOOD3D autoPET",
-          "relation": "overlaps",
-          "note": "Companion dataset from the same anomaly-detection benchmark (different source images)"
-        }
-      ],
-      "release_date": "2026-12-11",
-      "third_party_processing": "permitted",
-      "third_party_note": "Licensed CC BY 3.0 (attribution: Armato et al., Medical Physics 2011; Clark et al., J Digit Imaging 2013); no restriction on external processing stated.",
-      "extra": "Unofficial benchmark preparation by a DKFZ user account (dzimmerdkfz) for the anomalib-3d 3D medical anomaly detection benchmark; little documentation beyond counts and usage command."
-    },
-    "aliases": [
-      "MOOD3D LIDC-IDRI",
-      "MOOD3D LIDC-IDRI (Native-Resolution Single-Lung Crops)",
-      "dzimmerdkfz/mood3d-lidc"
-    ],
-    "links": [
-      {
-        "label": "Source dataset (TCIA LIDC-IDRI)",
-        "url": "https://www.cancerimagingarchive.net/collection/lidc-idri/"
-      }
-    ]
-  },
-  {
-    "id": "mood3d-picai",
-    "name": "MOOD3D PI-CAI",
-    "full_name": "MOOD3D PI-CAI (Native-Resolution Prostate bpMRI Crops)",
-    "type": "dataset",
-    "review": "llm-proposed",
-    "enriched": "2026-12-26",
-    "subjects": [
-      "human"
-    ],
-    "regions": [
-      "Pelvis"
-    ],
-    "anatomy": "prostate",
-    "organs": [
-      "prostate"
-    ],
-    "modality": [
-      "MRI"
-    ],
-    "protocols": [
-      "MRI:T2w",
-      "MRI:DWI"
-    ],
-    "protocol_note": "Prostate biparametric MRI from PI-CAI: T2w, ADC and high-b-value DWI (hbv); native-resolution prostate-centred RAS crops",
-    "multi_sequence": true,
-    "year": 2026,
-    "image_format": [
-      "unspecified"
-    ],
-    "preprocessing": [
-      "cropped-resized",
-      "registered-resampled"
-    ],
-    "images_included": true,
-    "raw_image": false,
-    "size": "846 prostate bpMRI crops: 339 train, 169 test normal, 338 test abnormal",
-    "n_images": 846,
-    "label_types": [
-      "mask",
-      "image-level-class"
-    ],
-    "segmentation": true,
-    "segmentation_detail": "Expert clinically significant prostate cancer (csPCa) lesion masks, including Pooch et al. 2025 annotations",
-    "paired_text": false,
-    "paired_text_detail": null,
-    "conditions": [
-      "prostate cancer"
-    ],
-    "condition_groups": [
-      "neoplasm"
-    ],
-    "population": [
-      "adult"
-    ],
-    "setting": [
-      "diagnostic"
-    ],
-    "tasks": [
-      "classification",
-      "segmentation"
-    ],
-    "tags": [
-      "benchmark",
-      "multi-center"
-    ],
-    "license": "CC BY-NC 4.0",
-    "license_id": "CC-BY-NC",
-    "commercial_use": "prohibited",
-    "access": "open",
-    "host": "Hugging Face",
-    "url": "https://huggingface.co/datasets/dzimmerdkfz/mood3d-picai",
-    "description": "Center-balanced, native-resolution prostate-centred RAS crops of PI-CAI biparametric MRI (T2w, ADC, high-b-value DWI) with expert csPCa masks, split into normal training and normal/abnormal test sets for the anomalib-3d 3D medical anomaly detection benchmark.",
-    "details": {
-      "label_schema": [
-        "Normal vs abnormal (csPCa present) per crop, defining train (normal only) and test normal/abnormal sets",
-        "Expert csPCa lesion masks (incl. Pooch25 annotations)"
-      ],
-      "splits": "339 train (normal), 169 test normal, 338 test abnormal",
-      "label_unit": [
-        "series",
-        "voxel"
-      ],
-      "reference_standard": "Abnormal = crop with expert-annotated clinically significant prostate cancer (csPCa) per PI-CAI / Pooch et al. 2025 masks",
-      "related": [
-        {
-          "id": "pi-cai",
-          "name": "PI-CAI",
-          "relation": "derived-from",
-          "process": [
-            "subset",
-            "reformatted-resized"
-          ],
-          "note": "Center-balanced selection of PI-CAI bpMRI cases cropped around the prostate at native resolution in RAS orientation (t2w, adc, hbv) with csPCa masks"
-        },
-        {
-          "name": "Pooch et al. 2025 csPCa annotations",
-          "relation": "derived-from",
-          "process": [
-            "masks-added"
-          ],
-          "note": "Additional expert csPCa masks (Pooch25) included with the crops"
-        }
-      ],
-      "release_date": "2026-12-11",
-      "third_party_processing": "unclear",
-      "third_party_note": "Dataset card licence CC BY-NC 4.0 (citing Saha et al., Lancet Oncology 2024; Pooch et al., 2025); no clause on external online services.",
-      "extra": "Part of the MOOD3D / anomalib-3d benchmark family (see mood3d-lidc, mood3d-autopet). Prepared via 'anitomib-3d prepare --dataset picai_v3 --resolution 128' (and picai_mm). Image file format not stated on the card."
-    },
-    "aliases": [
-      "MOOD3D PI-CAI (Native-Resolution Prostate bpMRI Crops)",
-      "dzimmerdkfz/mood3d-picai"
     ]
   },
   {
@@ -95452,8 +93857,13 @@
       "CT",
       "MRI"
     ],
-    "protocols": [],
-    "protocol_note": "Labels for the CT and MRI series of the RSNA 2025 Intracranial Aneurysm Detection challenge training set (DICOM converted to NIfTI); 27 multiframe MR series are labelled in dcm2niix coronal/sagittal space. The card does not list per-series acquisition types.",
+    "protocols": [
+      "CT:CTA",
+      "MRI:MRA",
+      "MRI:T1w-CE",
+      "MRI:T2w"
+    ],
+    "protocol_note": "Labels for the RSNA 2025 Intracranial Aneurysm Detection Kaggle training series: CTA, MRA, T2-weighted and post-contrast T1-weighted MRI (paper). Label grids follow the authors' conversion (dicom2nifti, reoriented to LPS); 27 multiframe MR series are labelled in the coronal/sagittal space produced by dcm2niix.",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
@@ -95466,7 +93876,7 @@
     "preprocessing": [],
     "images_included": false,
     "raw_image": false,
-    "size": "4,317 label volumes aligned to the NIfTI-converted training images + 27 multiframe-MR label volumes (coronal/sagittal space)",
+    "size": "4,344 label volumes (uint8 NIfTI, one per SeriesInstanceUID) for the 4,348-series Kaggle training set: 4,317 in the converted axial image space + 27 multiframe MR series in dcm2niix coronal/sagittal space; ~1.3 GB",
     "n_images": 4344,
     "label_types": [
       "mask"
@@ -95489,13 +93899,13 @@
     "tags": [
       "challenge"
     ],
-    "license": "CC BY-NC 4.0 (labels); original images under the RSNA competition rules",
+    "license": "CC BY-NC 4.0 (labels only); images not included (Kaggle competition rules or RSNA MIRA research use agreement)",
     "license_id": "CC-BY-NC",
     "commercial_use": "prohibited",
     "access": "open",
     "host": "Hugging Face",
     "url": "https://huggingface.co/datasets/spc819/rsna2025-aneurysm-26class-seg",
-    "description": "Label-only release of 26-class intracranial vessel-anatomy and aneurysm-location segmentation masks in NIfTI for 4,344 series of the RSNA 2025 Intracranial Aneurysm Detection challenge; the images must be downloaded from Kaggle.",
+    "description": "Label-only release of 26-class segmentation masks (13 intracranial vessel-anatomy + 13 aneurysm-location classes) in NIfTI for 4,344 RSNA 2025 Intracranial Aneurysm Detection training series, made by the 2nd-place team with model pseudo-labels and manual correction; the images must be downloaded from Kaggle.",
     "details": {
       "label_schema": [
         "13 vessel anatomy classes",
@@ -95515,14 +93925,19 @@
           "process": [
             "masks-added"
           ],
-          "note": "26-class vessel/aneurysm segmentation labels placed into the original image space of the RSNA 2025 challenge training series (DICOM converted to NIfTI)"
+          "note": "26-class vessel-anatomy and aneurysm-location masks for 4,344 of the 4,348 Kaggle training series (the RSNA release itself has 13-class vessel maps for 178 series and aneurysm centre points), placed in the original image space of the DICOM-to-NIfTI conversion without resampling; files named by SeriesInstanceUID."
         }
       ],
       "release_date": "2026-08-23",
       "dicom_headers": "n/a",
       "third_party_processing": "unclear",
       "third_party_note": "Labels are CC BY-NC 4.0 (non-commercial use only); the images fall under the RSNA competition rules, which were not checked here.",
-      "extra": "Paper: Shi et al., 'Intracranial Aneurysm Classification and Segmentation via Tri-Axial ROI and Multi-Task Learning', arXiv:2606.26706. The card does not state how the labels were produced (manual or model-generated). Do not overlay the 27 multiframe-case labels on the axial imagesTr outputs. Commercial inquiries: shipc1220@gmail.com."
+      "extra": "Paper: Shi et al., 'Intracranial Aneurysm Classification and Segmentation via Tri-Axial ROI and Multi-Task Learning', arXiv:2606.26706 (2nd place, RSNA 2025 challenge). The paper says all 4,348 training series were labelled; the Hugging Face repository holds 4,344 label files. Masks were made during the competition and 'have not been clinically reviewed'. Do not overlay the 27 multiframe-case labels on the axial imagesTr outputs; regenerate those images with dcm2niix. Whether the SeriesInstanceUIDs match the RSNA MIRA v2.0 download was not checked.",
+      "label_source": [
+        "model-generated"
+      ],
+      "label_readers": "Paper authors (competition team): an active-learning predict-correct-retrain loop (model trained on the 178 competition Circle-of-Willis masks plus TopCoW and TopBrain labels; aneurysm masks grown from the challenge centre points) whose pseudo-labels were manually reviewed and corrected by the team. The paper states the masks have not been clinically reviewed.",
+      "reference_standard": "Corrected pseudo-labels, not an independent expert reference: aneurysm-location classes follow the challenge's series-level location labels and centre points, with some left/right and supra-/infraclinoid ICA errors in the original RSNA labels corrected by the authors; not benchmarked against independent expert annotations (paper, Limitations)."
     },
     "aliases": [
       "RSNA 2025 Aneurysm 26-class Segmentation Labels",
@@ -95552,6 +93967,7 @@
     "enriched": "2026-12-26",
     "subjects": [
       "human",
+      "ex-vivo",
       "synthetic"
     ],
     "regions": [
@@ -95562,7 +93978,7 @@
       "Pelvis",
       "Vascular"
     ],
-    "anatomy": "chest, abdomen, pancreas, head, jaw, pelvis, leg, foot, aneurism, plus non-medical objects",
+    "anatomy": "chest, abdomen, pancreas, abdomen-pelvis, head, jaw, foot, intracranial arteries (aneurysm); plus 7 non-human scenes",
     "organs": [
       "lung",
       "pancreas",
@@ -95571,27 +93987,27 @@
       "pelvis",
       "foot-ankle",
       "cerebral-vessels",
-      "bone",
       "multi-organ"
     ],
     "modality": [
-      "CT",
-      "X-ray"
+      "CT"
     ],
     "protocols": [
       "CT:contrast-unspecified",
       "CT:projection-raw"
     ],
-    "protocol_note": "Reference CT volumes from public sources (LIDC-IDRI, DeepOrgan/NIH Pancreas-CT, VOLVIS, MIDA, D\u00b2VR, open scientific visualization dataset); cone-beam projections simulated with TIGRE over 0\u00b0\u2013180\u00b0 with 3% noise, 50 training + 50 held-out views per scene",
+    "protocol_note": "Reference volumes taken from public visualisation/medical sources: chest from LIDC-IDRI, pancreas from DeepOrgan (NIH Pancreas-CT), head = Visible Male head CT ('vis_male'), pelvis = abdomen-pelvis CT with an aortic stent ('stent'), foot and aneurism = rotational C-arm X-ray volumes (VOLVIS; aneurism with intra-arterial contrast); abdomen and jaw sources not identified per scene. Volumes resized to the scene grid and normalised to [0,1]; cone-beam projections simulated with TIGRE over 0-180 deg (paper: 3% noise), 50 training + 50 held-out views per scene.",
     "multi_sequence": false,
     "year": 2024,
     "image_format": [
       "other"
     ],
-    "preprocessing": [],
+    "preprocessing": [
+      "cropped-resized"
+    ],
     "images_included": true,
     "raw_image": false,
-    "size": "15 scenes (9 medical/anatomical, 6 non-medical: bonsai, carp, backpack, box, engine, teapot); 50 training + 50 held-out simulated projections per scene",
+    "size": "15 scenes: 8 human (chest, abdomen, pancreas, pelvis, head, jaw, foot, aneurism) and 7 non-human ('leg' = CT of a lobster, carp, bonsai, teapot, backpack, box, engine); per scene one reference volume + 50 training and 50 held-out simulated projections; 15 pickles, ~5.5 GB",
     "label_types": [
       "none"
     ],
@@ -95601,7 +94017,7 @@
     "paired_text_detail": null,
     "conditions": [],
     "condition_groups": [
-      "unselected-mixed"
+      "not-applicable"
     ],
     "population": [],
     "setting": [],
@@ -95613,13 +94029,13 @@
       "benchmark",
       "includes-animal"
     ],
-    "license": "Apache-2.0 (Hugging Face card)",
+    "license": "Apache-2.0 (Hugging Face card); code repository MIT; the source volumes keep their own terms",
     "license_id": "software-license",
-    "commercial_use": "allowed",
+    "commercial_use": "unclear",
     "access": "open",
     "host": "Hugging Face",
     "url": "https://huggingface.co/datasets/CaiYuanhao/SAX-NeRF",
-    "description": "Sparse-view X-ray reconstruction benchmark (X3D) of 15 scenes, most of them human CT volumes from public sources, each with TIGRE-simulated cone-beam projections over 0-180\u00b0 with 3% noise (50 training and 50 held-out views) and the reference CT volume, distributed as one Python pickle per scene.",
+    "description": "Sparse-view X-ray reconstruction benchmark (X3D) of 15 scenes, 8 of them human CT or rotational X-ray volumes from public sources, each with TIGRE-simulated cone-beam projections over 0-180 deg (50 training and 50 held-out views) and the reference volume, distributed as one Python pickle per scene.",
     "details": {
       "label_schema": [
         "image: reference 3D CT volume (ground truth for reconstruction)",
@@ -95643,9 +94059,10 @@
           "relation": "derived-from",
           "process": [
             "subset",
+            "reformatted-resized",
             "synthesised"
           ],
-          "note": "The chest scene is a CT volume from LIDC-IDRI; cone-beam projections were simulated with TIGRE (0-180\u00b0, 3% noise)."
+          "note": "The chest scene is one LIDC-IDRI CT volume, resized and normalised; cone-beam projections simulated with TIGRE."
         },
         {
           "id": "pancreas-ct-nih",
@@ -95653,52 +94070,57 @@
           "relation": "derived-from",
           "process": [
             "subset",
+            "reformatted-resized",
             "synthesised"
           ],
-          "note": "The pancreas scene is attributed to DeepOrgan (NIH Pancreas-CT); its projections were simulated with TIGRE."
+          "note": "The pancreas scene (pancreas_240x512x512_int16) is attributed to DeepOrgan (NIH Pancreas-CT); projections simulated with TIGRE."
         },
         {
           "name": "VOLVIS",
           "relation": "derived-from",
           "process": [
             "subset",
+            "reformatted-resized",
             "synthesised"
           ],
-          "note": "The teapot, aneurism, bonsai and foot volumes come from VOLVIS; their projections were simulated."
+          "note": "Teapot, aneurism, bonsai and foot volumes (aneurism and foot are human rotational C-arm X-ray volumes); projections simulated."
         },
         {
           "name": "MIDA",
           "relation": "derived-from",
           "process": [
             "subset",
+            "reformatted-resized",
             "synthesised"
           ],
-          "note": "The paper attributes the backpack scene to MIDA; its projections were simulated."
+          "note": "The paper attributes the backpack scene to MIDA (the raw file backpack_512x512x373_uint16 is a CT of a backpack); projections simulated."
         },
         {
-          "name": "D\u00b2VR",
+          "name": "D2VR",
           "relation": "derived-from",
           "process": [
             "subset",
+            "reformatted-resized",
             "synthesised"
           ],
-          "note": "The carp scene (animal) comes from D\u00b2VR; its projections were simulated."
+          "note": "The carp scene (CT of a fish) comes from D2VR; projections simulated."
         },
         {
-          "name": "Open scientific visualization dataset",
+          "name": "Open scientific visualization datasets",
           "relation": "derived-from",
           "process": [
             "subset",
+            "reformatted-resized",
             "synthesised"
           ],
-          "note": "The remaining scenes (head, abdomen, pelvis, jaw, leg, box, engine) come from an open scientific visualization dataset; their projections were simulated."
+          "note": "Remaining scenes. Per the raw-data metadata in the GitHub repo: head = Visible Male head CT (vis_male), pelvis = abdomen-pelvis CT with aortic stent (stent), leg = CT of a lobster; abdomen, jaw, box and engine not identified per scene. Projections simulated."
         }
       ],
-      "release_date": "2026-11-08",
+      "release_date": "2024-06-02",
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
-      "third_party_processing": "permitted",
-      "third_party_note": "The Hugging Face card states Apache-2.0. The underlying source volumes (e.g. LIDC-IDRI, VOLVIS) carry their own terms, which should be checked.",
-      "extra": "Paper: Cai et al., CVPR 2024 (arXiv:2311.10959). The projections are synthetic (TIGRE simulation), not acquired X-rays. The set mixes human CT with non-medical objects and one animal scene (carp). The release_date is the Hugging Face repository creation date; the paper is from 2024. Files are Python pickles, so only deserialize them from a trusted source."
+      "third_party_processing": "unclear",
+      "third_party_note": "The Hugging Face card states Apache-2.0 and the GitHub code is MIT, but the volumes come from third-party sources (LIDC-IDRI CC BY 3.0, NLM Visible Human, VOLVIS / Open SciVis volumes with mixed or unstated terms), which the card does not reconcile.",
+      "extra": "Paper: Cai et al., CVPR 2024 (arXiv:2311.10959). Data first released 2024-06-02 on Google Drive / Baidu with the code; the Hugging Face copy was added 2026-11-07. The projections are simulated (TIGRE), not acquired X-rays. Half the scenes are non-human: 'leg' is a CT of a lobster (raw file lobster_301x324x56_uint8) and carp is a fish (tag includes-animal); bonsai, teapot, backpack, box and engine are objects. The head scene is the Visible Human male cadaver head CT (subjects ex-vivo). Several source volumes are 8-bit visualisation volumes. Files are Python pickles, so only deserialize them from a trusted source. The X-Gaussian repackaging of some of these scenes was rejected earlier (data/triage.json)."
     },
     "aliases": [
       "X3D",
@@ -95742,10 +94164,11 @@
       "CT"
     ],
     "protocols": [
+      "CT:non-contrast",
       "CT:arterial",
       "CT:portal-venous"
     ],
-    "protocol_note": "Abdominal CTs from TotalSegmentator v2.0.1 resampled to 1.5 mm; hospital_c ships 5 mm venous-phase re-makes (1.5x1.5x5 mm); hospital_d has more arterial phase; repeat scans at hospital_b/g have added noise and dropped slices; source spans 10 institutes and 15 scanner models (Siemens, Philips, GE)",
+    "protocol_note": "TotalSegmentator v2.0.1 CTs at 1.5 mm isotropic as distributed there; hospital_c ships 5 mm thick-slice re-makes (1.5 x 1.5 x 5 mm), and the repeat scans at hospital_b/g have added noise and a few slices dropped. Contrast phase in features.parquet is model-predicted (parent card): venous 366, arterial 117, non-contrast 97 of 580 cases. Scanners Siemens 488, Philips 56, GE 24 (12 unknown); source scans from 10 coded imaging institutes via University Hospital Basel.",
     "multi_sequence": false,
     "year": 2026,
     "image_format": [
@@ -95761,8 +94184,8 @@
     ],
     "images_included": true,
     "raw_image": false,
-    "size": "7 simulated hospitals, 580 CT scans (hospital_a 100; hospitals b-g 80 each; hospital_b has 40 patients under 60 IDs)",
-    "n_studies": 580,
+    "size": "580 CT cases in 7 simulated hospitals (hospital_a 100, hospital_b to hospital_g 80 each) drawn from 536 distinct TotalSegmentator scans (40 repeat and 4 cross-site perturbed copies); 64 AAA by each hospital's own rule; ~15.2 GB",
+    "n_studies": 536,
     "n_images": 580,
     "label_types": [
       "mask",
@@ -95786,7 +94209,8 @@
     ],
     "tags": [
       "benchmark",
-      "model-evaluation"
+      "model-evaluation",
+      "multi-vendor"
     ],
     "license": "CC BY 4.0",
     "license_id": "CC-BY",
@@ -95810,7 +94234,7 @@
         "dataset-definition",
         "model-generated"
       ],
-      "label_readers": "No radiologist reads; labels come from a diameter threshold on the TotalSegmentator ground-truth aorta masks",
+      "label_readers": "No radiologist reads: AAA labels come from a diameter rule on the TotalSegmentator v2.0.1 ground-truth aorta masks (made by the TotalSegmentator authors with model help and expert review and correction); predictions apply the same rule to masks from the public TotalSegmentator model (v2.18.0).",
       "label_unit": [
         "study",
         "voxel"
@@ -95842,7 +94266,7 @@
       "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
       "third_party_processing": "permitted",
       "third_party_note": "Released under CC BY 4.0 (TotalSegmentator source CC BY 4.0; TotalSegmentator model segmentations Apache-2.0; Merlin embeddings MIT); attribution and citation of TotalSegmentator required.",
-      "extra": "Built for the 2026 Nucleate Pittsburgh hackathon; answer keys published afterwards. The TotalSegmentator model used for predictions was trained on most of these scans, so its predictions are not an independent test. Race and ethnicity are not recorded. Repeat scans overlap across hospitals b, e and g, so the sites are not independent."
+      "extra": "Built for the 2026 Nucleate Pittsburgh hackathon; answer keys published afterwards. The TotalSegmentator model used for predictions was trained on most of these scans (491 of the parent's 567 are in its training split), so its predictions are not an independent test. study_description and protocol_name are synthetic; contrast phase is predicted. Race and ethnicity are not recorded. Repeat scans overlap across hospitals b, e and g, so the sites are not independent. The parent dataset SlicePoint AAA CT (567 scans) is not a separate catalog entry."
     },
     "aliases": [
       "slicepoint/slicepoint-hospitals"
@@ -95860,7 +94284,8 @@
         "label": "TotalSegmentator v2.0.1 source",
         "url": "https://doi.org/10.5281/zenodo.10047292"
       }
-    ]
+    ],
+    "n_subjects": 536
   },
   {
     "id": "snraware-ulf-mri",
@@ -95894,7 +94319,7 @@
       "MRI:T2w",
       "MRI:PD"
     ],
-    "protocol_note": "Ultra-low-field MRI: NextMRI (88 mT), Physio I (72 mT), LUMC portable Halbach (47 mT); raw MRD2 with embedded calibration (noise) readouts; partial-Fourier cases reconstructed with POCS. Native 3T T1 (0.5 mm in-plane, ~1 mm spacing, 1.505 mm thickness), T2 and PD (1 mm in-plane, ~3 mm) magnitude reference arrays.",
+    "protocol_note": "Ultra-low-field RARE (turbo spin echo) acquisitions: NextMRI 88 mT (ACR phantom, knee T1 and STIR, wrist T1 and STIR), LUMC portable Halbach 47 mT (brain T1 and T2), Physio I 72 mT (ACR phantom). Raw MRD2 with embedded calibration (noise) readouts; partial-Fourier cases reconstructed with POCS. Native 3 T brain references of the LF02 participant: T1 (0.5 mm in-plane, ~1 mm spacing, 1.505 mm thickness), T2 and PD (1 mm in-plane, 3 mm) magnitude arrays.",
     "field_strength": [
       "low-field",
       "3T"
@@ -95913,7 +94338,7 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": "25 low-field MRI acquisitions (raw MRD2) with complex input/denoised arrays, plus native 3T T1/T2/PD reference arrays",
+    "size": "25 low-field acquisitions (10 ACR phantom, 10 knee, 3 wrist, 2 brain) as raw MRD2 with complex input and SNRAware-denoised arrays, plus 3 T T1/T2/PD brain reference arrays of one participant; ~8.3 GB",
     "n_images": 25,
     "label_types": [
       "none"
@@ -95941,11 +94366,13 @@
     "access": "open",
     "host": "Hugging Face",
     "url": "https://huggingface.co/datasets/tj-rnd/snraware-ulf-mri_paper",
-    "description": "Twenty-five ultra-low-field (47\u201388 mT) MRI acquisitions of phantoms, knee, wrist and brain, released as raw MRD2 data with calibration readouts, complex model inputs, SNRAware-denoised outputs and native 3T T1/T2/PD reference arrays for denoising research.",
+    "description": "Twenty-five ultra-low-field (47-88 mT) MRI acquisitions of the ACR phantom, knee, wrist and brain, released as raw MRD2 data with calibration readouts, complex model inputs, SNRAware-denoised outputs and native 3 T T1/T2/PD brain reference arrays for denoising research.",
     "phantom": {
       "type": "physical",
       "anthropomorphic": false,
-      "purpose": "Low-field MRI acquisitions for denoising evaluation"
+      "body_part": "none-geometric",
+      "model": "ACR MRI phantom",
+      "purpose": "Denoising evaluation across resolution, coil matching, readout bandwidth, noise level, partial Fourier and scanner (88 vs 72 mT)"
     },
     "details": {
       "label_schema": [

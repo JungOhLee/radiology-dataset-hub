@@ -7,9 +7,11 @@ how ~1,250 rows piled up. This script works through them a capped number at a ti
   1. evidence  — for each candidate it fetches the official metadata itself (Zenodo /
                  Hugging Face / GitHub / figshare APIs, otherwise the landing page text);
   2. judgement — one Claude API call per candidate returns a JSON decision
-                 (add | duplicate | reject | defer) and, for "add", a full catalog entry
-                 with label provenance. The model gets NO tools: page text can't make it
-                 run anything, the worst it can do is return a wrong decision;
+                 (add | duplicate | reject | defer) and, for "add", the core catalog entry
+                 with label provenance; a second call fills that entry's schema v2 fields
+                 (one schema with both was refused as too large, 2026-12-05). The model gets
+                 NO tools: page text can't make it run anything, the worst it can do is
+                 return a wrong decision;
   3. apply     — this script (not the model) validates every proposed entry with
                  validate.py, appends good ones to data/datasets.json and records the
                  other decisions in data/triage.json so they stop reappearing.
@@ -28,6 +30,8 @@ Usage:
         [--max 40] [--budget-usd 15] [--summary pr_body.md] [--results results.json] [--dry-run]
   --dry-run fetches evidence and prints what would be sent, without calling the API
   or writing any file.
+  --check-schemas sends one tiny request per output schema and exits 1 if the API refuses
+  one (the workflow runs it before fetching candidates).
 """
 import argparse
 import datetime
@@ -92,8 +96,18 @@ def _obj(props):
 phantom_schema = cs.phantom_schema
 
 
+V2_KEYS = tuple(cs.llm_v2_properties())
+
+
+def v2_schema():
+    """Second call for an add: the schema v2 fields of the proposed entry (the same fields the
+    enrichment pass fills, scripts/enrich_entries.py)."""
+    return _obj(cs.llm_v2_properties())
+
+
 def output_schema():
-    """Decision + a schema v2 catalog entry (CONTRIBUTING.md); unknown = "" / 0 / []."""
+    """Decision + the core fields of a catalog entry (CONTRIBUTING.md); unknown = "" / 0 / [].
+    The schema v2 fields come from v2_schema in a second call."""
     details = _obj({
         "label_schema": _arr(_s()),
         "file_structure": _ns(),
@@ -131,7 +145,9 @@ def output_schema():
         "aliases": _arr(_s()),
         "links": _arr(_obj({"label": _s(), "url": _s()})),
     }
-    entry.update(cs.llm_v2_properties())
+    # The schema v2 fields are filled by a second call (v2_schema), only for adds: with them
+    # in this schema the API refused every request ("400 The compiled grammar is too large",
+    # monthly run 2026-12-05 — 74 properties, 374 enum values).
     return _obj({
         "decision": {"type": "string", "enum": ["add", "duplicate", "reject", "defer"]},
         "reason": _s(),
@@ -481,6 +497,62 @@ def call_claude(client, system, c, ev, added_this_run=()):
         return None, f"unparseable output: {e}", usage
 
 
+def v2_message(c, evidence, entry):
+    row = {k: c.get(k) for k in ("name", "url", "source") if c.get(k)}
+    return ("<candidate>\n" + json.dumps(row, ensure_ascii=False, indent=1) + "\n</candidate>\n\n"
+            "<proposed_entry>\n" + json.dumps(entry, ensure_ascii=False, indent=1) + "\n</proposed_entry>\n\n"
+            "<evidence>\n" + evidence + "\n</evidence>\n\n"
+            "You decided to add this candidate with the proposed entry above. Now fill its schema v2 "
+            "fields (controlled values only — see 'Schema v2 fields' in the instructions).")
+
+
+def call_v2(client, system, c, ev, entry):
+    """-> (v2 fields dict or None, error string or None, usage dict)."""
+    resp = client.beta.messages.create(
+        model=MODEL,
+        max_tokens=8000,
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": v2_schema()}},
+        system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+        messages=[{"role": "user", "content": v2_message(c, ev, entry)}],
+    )
+    u = resp.usage
+    usage = {"input": u.input_tokens or 0, "output": u.output_tokens or 0,
+             "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0,
+             "cache_write": getattr(u, "cache_creation_input_tokens", 0) or 0}
+    if resp.stop_reason in ("refusal", "max_tokens"):
+        return None, f"v2 fields: stop_reason={resp.stop_reason}", usage
+    text = next((b.text for b in resp.content if getattr(b, "type", "") == "text"), None)
+    try:
+        return json.loads(text), None, usage
+    except (TypeError, ValueError) as e:
+        return None, f"v2 fields: unparseable output: {e}", usage
+
+
+def add_usage(a, b):
+    return {k: a.get(k, 0) + b.get(k, 0) for k in set(a) | set(b)}
+
+
+def check_schemas(client_factory=make_client, log=print):
+    """One tiny request per output schema, so a schema the API refuses fails the run before
+    any candidate is fetched. Returns the list of errors (empty = all accepted)."""
+    errs = []
+    for name, schema in (("triage", output_schema()), ("v2 fields", v2_schema())):
+        try:
+            resp = client_factory().beta.messages.create(
+                model=MODEL, max_tokens=64,
+                output_config={"format": {"type": "json_schema", "schema": schema}},
+                messages=[{"role": "user", "content": "Schema check: return any valid object; "
+                                                      "it is discarded."}],
+            )
+            log(f"schema {name}: accepted (stop_reason={resp.stop_reason})")
+        except Exception as e:
+            errs.append(f"schema {name}: {type(e).__name__}: {e}"[:300])
+            log(errs[-1])
+    return errs
+
+
 def cost(usage):
     return sum(usage.get(k, 0) * PRICE[k] for k in PRICE) / 1e6
 
@@ -633,6 +705,15 @@ def run(candidates, cat, triage, max_n, budget, client_factory=make_client, get=
             out, err, usage = call_claude(client_factory(), system, c, ev, added)
         except Exception as e:   # one failed call must not lose the month's work
             out, err, usage = None, f"API error: {type(e).__name__}: {e}"[:300], {}
+        if (not err and out.get("decision") == "add" and out.get("entry")
+                and out.get("confidence") != "low"):
+            try:
+                v2, err, u2 = call_v2(client_factory(), system, c, ev, out["entry"])
+            except Exception as e:
+                v2, err, u2 = None, f"v2 fields: API error: {type(e).__name__}: {e}"[:300], {}
+            usage = add_usage(usage, u2)
+            if v2:
+                out["entry"].update({k: v2[k] for k in V2_KEYS if k in v2})
         spent += cost(usage)
         row = {"candidate": c, "usage": usage}
         if err:
@@ -776,7 +857,11 @@ def main():
     ap.add_argument("--summary", default="triage_summary.md")
     ap.add_argument("--results", default="triage_results.json")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--check-schemas", action="store_true",
+                    help="only send one tiny request per output schema and exit 1 if the API refuses one")
     a = ap.parse_args()
+    if a.check_schemas:
+        sys.exit(1 if check_schemas() else 0)
     cat = json.loads(DATA.read_text())
     triage = json.loads(TRIAGE.read_text()) if TRIAGE.exists() else {"schema": "triage/1", "decisions": []}
     if a.replay:
@@ -803,7 +888,10 @@ def main():
     TRIAGE.write_text(json.dumps(triage, ensure_ascii=False, indent=2) + "\n")
     pathlib.Path(a.summary).write_text(summary(results, spent, len(candidates), today, a.budget_usd))
     pathlib.Path(a.results).write_text(json.dumps(results, ensure_ascii=False, indent=1, default=str) + "\n")
-    print(f"done: {len(results)} triaged, est. ${spent:.2f}")
+    errors = sum(r["status"] == "error" for r in results)
+    print(f"done: {len(results)} processed ({errors} errors, retried next run), est. ${spent:.2f}")
+    # the workflow's last step fails the run when most calls errored (2026-12-05: every call
+    # failed and the run still looked green), after the PR for the rest has been opened
 
 
 if __name__ == "__main__":

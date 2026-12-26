@@ -95191,5 +95191,798 @@
         "url": "https://gritworks.ai/resources/free-datasets"
       }
     ]
+  },
+  {
+    "id": "mood3d-lidc",
+    "name": "MOOD3D LIDC",
+    "full_name": "MOOD3D LIDC-IDRI (Native-Resolution Single-Lung Crops)",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Chest"
+    ],
+    "anatomy": "lung (single-lung thoracic CT crops)",
+    "organs": [
+      "lung"
+    ],
+    "modality": [
+      "CT"
+    ],
+    "protocols": [
+      "CT:contrast-unspecified"
+    ],
+    "protocol_note": "Native-resolution single-lung thoracic CT crops stored as int16 HU, derived from LIDC-IDRI",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "unspecified"
+    ],
+    "preprocessing": [
+      "cropped-resized"
+    ],
+    "images_included": true,
+    "raw_image": false,
+    "size": "499 single-lung CT crops (179 train, 80 test normal, 240 test abnormal)",
+    "n_images": 499,
+    "label_types": [
+      "mask",
+      "image-level-class"
+    ],
+    "segmentation": true,
+    "segmentation_detail": "Body masks and consensus lung nodule masks",
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [
+      "lung nodule"
+    ],
+    "condition_groups": [
+      "neoplasm"
+    ],
+    "population": [
+      "adult"
+    ],
+    "setting": [
+      "diagnostic"
+    ],
+    "tasks": [
+      "detection",
+      "segmentation"
+    ],
+    "tags": [
+      "benchmark"
+    ],
+    "license": "CC BY 3.0",
+    "license_id": "CC-BY",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/dzimmerdkfz/mood3d-lidc",
+    "description": "Pre-cropped native-resolution single-lung thoracic CT volumes (int16 HU) from LIDC-IDRI with body masks and consensus nodule masks, split into normal training and normal/abnormal test sets for the 3D Medical Anomaly Detection Benchmark (anomalib-3d).",
+    "details": {
+      "label_schema": [
+        "Body mask per volume",
+        "Consensus lung nodule mask (abnormal test cases)",
+        "Normal vs abnormal split membership (train normal; test normal; test abnormal)"
+      ],
+      "file_structure": "Hugging Face dataset; CT volumes stored as int16 HU with body masks and nodule masks; prepared with 'anitomalib-3d prepare --dataset lidc --resolution 128' (file format not stated in the README).",
+      "splits": "179 train (normal), 80 test normal, 240 test abnormal",
+      "label_source": [
+        "radiologist-consensus"
+      ],
+      "label_readers": "Consensus nodule masks derived from LIDC-IDRI reader annotations; consensus method not stated in the README",
+      "label_unit": [
+        "voxel",
+        "image"
+      ],
+      "reference_standard": "Abnormal = lung crop containing an LIDC-IDRI nodule per consensus mask; not pathology-confirmed",
+      "related": [
+        {
+          "id": "lidc-idri",
+          "name": "LIDC-IDRI",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "Thoracic CT cropped to single lungs at native resolution (int16 HU), consensus nodule masks and body masks derived, split into normal/abnormal sets for anomaly detection"
+        },
+        {
+          "id": "mood3d-autopet",
+          "name": "MOOD3D autoPET",
+          "relation": "overlaps",
+          "note": "Companion dataset from the same anomaly-detection benchmark (different source images)"
+        }
+      ],
+      "release_date": "2026-12-11",
+      "third_party_processing": "permitted",
+      "third_party_note": "Licensed CC BY 3.0 (attribution: Armato et al., Medical Physics 2011; Clark et al., J Digit Imaging 2013); no restriction on external processing stated.",
+      "extra": "Unofficial benchmark preparation by a DKFZ user account (dzimmerdkfz) for the anomalib-3d 3D medical anomaly detection benchmark; little documentation beyond counts and usage command."
+    },
+    "aliases": [
+      "MOOD3D LIDC-IDRI",
+      "MOOD3D LIDC-IDRI (Native-Resolution Single-Lung Crops)",
+      "dzimmerdkfz/mood3d-lidc"
+    ],
+    "links": [
+      {
+        "label": "Source dataset (TCIA LIDC-IDRI)",
+        "url": "https://www.cancerimagingarchive.net/collection/lidc-idri/"
+      }
+    ]
+  },
+  {
+    "id": "mood3d-picai",
+    "name": "MOOD3D PI-CAI",
+    "full_name": "MOOD3D PI-CAI (Native-Resolution Prostate bpMRI Crops)",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Pelvis"
+    ],
+    "anatomy": "prostate",
+    "organs": [
+      "prostate"
+    ],
+    "modality": [
+      "MRI"
+    ],
+    "protocols": [
+      "MRI:T2w",
+      "MRI:DWI"
+    ],
+    "protocol_note": "Prostate biparametric MRI from PI-CAI: T2w, ADC and high-b-value DWI (hbv); native-resolution prostate-centred RAS crops",
+    "multi_sequence": true,
+    "year": 2026,
+    "image_format": [
+      "unspecified"
+    ],
+    "preprocessing": [
+      "cropped-resized",
+      "registered-resampled"
+    ],
+    "images_included": true,
+    "raw_image": false,
+    "size": "846 prostate bpMRI crops: 339 train, 169 test normal, 338 test abnormal",
+    "n_images": 846,
+    "label_types": [
+      "mask",
+      "image-level-class"
+    ],
+    "segmentation": true,
+    "segmentation_detail": "Expert clinically significant prostate cancer (csPCa) lesion masks, including Pooch et al. 2025 annotations",
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [
+      "prostate cancer"
+    ],
+    "condition_groups": [
+      "neoplasm"
+    ],
+    "population": [
+      "adult"
+    ],
+    "setting": [
+      "diagnostic"
+    ],
+    "tasks": [
+      "classification",
+      "segmentation"
+    ],
+    "tags": [
+      "benchmark",
+      "multi-center"
+    ],
+    "license": "CC BY-NC 4.0",
+    "license_id": "CC-BY-NC",
+    "commercial_use": "prohibited",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/dzimmerdkfz/mood3d-picai",
+    "description": "Center-balanced, native-resolution prostate-centred RAS crops of PI-CAI biparametric MRI (T2w, ADC, high-b-value DWI) with expert csPCa masks, split into normal training and normal/abnormal test sets for the anomalib-3d 3D medical anomaly detection benchmark.",
+    "details": {
+      "label_schema": [
+        "Normal vs abnormal (csPCa present) per crop, defining train (normal only) and test normal/abnormal sets",
+        "Expert csPCa lesion masks (incl. Pooch25 annotations)"
+      ],
+      "splits": "339 train (normal), 169 test normal, 338 test abnormal",
+      "label_unit": [
+        "series",
+        "voxel"
+      ],
+      "reference_standard": "Abnormal = crop with expert-annotated clinically significant prostate cancer (csPCa) per PI-CAI / Pooch et al. 2025 masks",
+      "related": [
+        {
+          "id": "pi-cai",
+          "name": "PI-CAI",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized"
+          ],
+          "note": "Center-balanced selection of PI-CAI bpMRI cases cropped around the prostate at native resolution in RAS orientation (t2w, adc, hbv) with csPCa masks"
+        },
+        {
+          "name": "Pooch et al. 2025 csPCa annotations",
+          "relation": "derived-from",
+          "process": [
+            "masks-added"
+          ],
+          "note": "Additional expert csPCa masks (Pooch25) included with the crops"
+        }
+      ],
+      "release_date": "2026-12-11",
+      "third_party_processing": "unclear",
+      "third_party_note": "Dataset card licence CC BY-NC 4.0 (citing Saha et al., Lancet Oncology 2024; Pooch et al., 2025); no clause on external online services.",
+      "extra": "Part of the MOOD3D / anomalib-3d benchmark family (see mood3d-lidc, mood3d-autopet). Prepared via 'anitomib-3d prepare --dataset picai_v3 --resolution 128' (and picai_mm). Image file format not stated on the card."
+    },
+    "aliases": [
+      "MOOD3D PI-CAI (Native-Resolution Prostate bpMRI Crops)",
+      "dzimmerdkfz/mood3d-picai"
+    ]
+  },
+  {
+    "id": "rsna2025-aneurysm-26class-seg",
+    "name": "RSNA 2025 Aneurysm 26-class Seg Labels",
+    "full_name": "RSNA 2025 Aneurysm \u2014 26-class Vessel-Anatomy and Aneurysm Segmentation Labels",
+    "type": "annotation",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Neuro",
+      "Vascular"
+    ],
+    "anatomy": "intracranial arteries",
+    "organs": [
+      "cerebral-vessels",
+      "brain"
+    ],
+    "modality": [
+      "CT",
+      "MRI"
+    ],
+    "protocols": [],
+    "protocol_note": "Labels for the CT and MRI series of the RSNA 2025 Intracranial Aneurysm Detection challenge training set (DICOM converted to NIfTI); 27 multiframe MR series are labelled in dcm2niix coronal/sagittal space. The card does not list per-series acquisition types.",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "none"
+    ],
+    "label_format": [
+      "NIfTI",
+      "JSON"
+    ],
+    "preprocessing": [],
+    "images_included": false,
+    "raw_image": false,
+    "size": "4,317 label volumes aligned to the NIfTI-converted training images + 27 multiframe-MR label volumes (coronal/sagittal space)",
+    "n_images": 4344,
+    "label_types": [
+      "mask"
+    ],
+    "segmentation": true,
+    "segmentation_detail": "26-class voxel labels: 13 intracranial vessel-anatomy classes and 13 aneurysm-location classes (values 0\u201326, defined in labels.json), placed back into the original image space without resampling",
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [
+      "intracranial aneurysm"
+    ],
+    "condition_groups": [
+      "vascular"
+    ],
+    "population": [],
+    "setting": [],
+    "tasks": [
+      "segmentation"
+    ],
+    "tags": [
+      "challenge"
+    ],
+    "license": "CC BY-NC 4.0 (labels); original images under the RSNA competition rules",
+    "license_id": "CC-BY-NC",
+    "commercial_use": "prohibited",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/spc819/rsna2025-aneurysm-26class-seg",
+    "description": "Label-only release of 26-class intracranial vessel-anatomy and aneurysm-location segmentation masks in NIfTI for 4,344 series of the RSNA 2025 Intracranial Aneurysm Detection challenge; the images must be downloaded from Kaggle.",
+    "details": {
+      "label_schema": [
+        "13 vessel anatomy classes",
+        "13 aneurysm location classes",
+        "Label values 0\u201326 (0 = background / outside the ROI); class names are listed in labels.json"
+      ],
+      "file_structure": "labelsTr_26classes_in_orig_space/ (4,317 uint8 NIfTI files named SeriesInstanceUID.nii.gz, with the same affine as imagesTr/<uid>_0000.nii.gz); labelsTr_multiframe_cor_sag/ (27 label volumes in the coronal/sagittal dcm2niix space of multiframe MR DICOMs); REPRODUCE.md and labels.json. Images are not included: download the DICOMs from Kaggle and convert them with process_RSNA2025_all_data.py (GitHub).",
+      "splits": "Training-set labels only (labelsTr)",
+      "label_unit": [
+        "voxel"
+      ],
+      "related": [
+        {
+          "id": "rsna-aneurysm",
+          "name": "RSNA 2025 Aneurysm Detection",
+          "relation": "label-addon-for",
+          "process": [
+            "masks-added"
+          ],
+          "note": "26-class vessel/aneurysm segmentation labels placed into the original image space of the RSNA 2025 challenge training series (DICOM converted to NIfTI)"
+        }
+      ],
+      "release_date": "2026-08-23",
+      "dicom_headers": "n/a",
+      "third_party_processing": "unclear",
+      "third_party_note": "Labels are CC BY-NC 4.0 (non-commercial use only); the images fall under the RSNA competition rules, which were not checked here.",
+      "extra": "Paper: Shi et al., 'Intracranial Aneurysm Classification and Segmentation via Tri-Axial ROI and Multi-Task Learning', arXiv:2606.26706. The card does not state how the labels were produced (manual or model-generated). Do not overlay the 27 multiframe-case labels on the axial imagesTr outputs. Commercial inquiries: shipc1220@gmail.com."
+    },
+    "aliases": [
+      "RSNA 2025 Aneurysm 26-class Segmentation Labels",
+      "spc819/rsna2025-aneurysm-26class-seg"
+    ],
+    "links": [
+      {
+        "label": "Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2606.26706"
+      },
+      {
+        "label": "Processing code (GitHub)",
+        "url": "https://github.com/PengchengShi1220/RSNA2025_Intracranial-Aneurysm-Detection"
+      },
+      {
+        "label": "Source images (Kaggle)",
+        "url": "https://www.kaggle.com/competitions/rsna-intracranial-aneurysm-detection/data"
+      }
+    ]
+  },
+  {
+    "id": "sax-nerf-x3d",
+    "name": "SAX-NeRF X3D",
+    "full_name": "X3D dataset released with SAX-NeRF: Structure-Aware Sparse-View X-ray 3D Reconstruction (CVPR 2024)",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human",
+      "synthetic"
+    ],
+    "regions": [
+      "Chest",
+      "Abdomen",
+      "HeadNeck",
+      "MSK",
+      "Pelvis",
+      "Vascular"
+    ],
+    "anatomy": "chest, abdomen, pancreas, head, jaw, pelvis, leg, foot, aneurism, plus non-medical objects",
+    "organs": [
+      "lung",
+      "pancreas",
+      "head",
+      "teeth-jaw",
+      "pelvis",
+      "foot-ankle",
+      "cerebral-vessels",
+      "bone",
+      "multi-organ"
+    ],
+    "modality": [
+      "CT",
+      "X-ray"
+    ],
+    "protocols": [
+      "CT:contrast-unspecified",
+      "CT:projection-raw"
+    ],
+    "protocol_note": "Reference CT volumes from public sources (LIDC-IDRI, DeepOrgan/NIH Pancreas-CT, VOLVIS, MIDA, D\u00b2VR, open scientific visualization dataset); cone-beam projections simulated with TIGRE over 0\u00b0\u2013180\u00b0 with 3% noise, 50 training + 50 held-out views per scene",
+    "multi_sequence": false,
+    "year": 2024,
+    "image_format": [
+      "other"
+    ],
+    "preprocessing": [],
+    "images_included": true,
+    "raw_image": false,
+    "size": "15 scenes (9 medical/anatomical, 6 non-medical: bonsai, carp, backpack, box, engine, teapot); 50 training + 50 held-out simulated projections per scene",
+    "label_types": [
+      "none"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [],
+    "condition_groups": [
+      "unselected-mixed"
+    ],
+    "population": [],
+    "setting": [],
+    "tasks": [
+      "reconstruction",
+      "synthesis"
+    ],
+    "tags": [
+      "benchmark",
+      "includes-animal"
+    ],
+    "license": "Apache-2.0 (Hugging Face card)",
+    "license_id": "software-license",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/CaiYuanhao/SAX-NeRF",
+    "description": "Sparse-view X-ray reconstruction benchmark (X3D) of 15 scenes, most of them human CT volumes from public sources, each with TIGRE-simulated cone-beam projections over 0-180\u00b0 with 3% noise (50 training and 50 held-out views) and the reference CT volume, distributed as one Python pickle per scene.",
+    "details": {
+      "label_schema": [
+        "image: reference 3D CT volume (ground truth for reconstruction)",
+        "train.projections / train.angles: 50 simulated training projections and their view angles (radians)",
+        "val.projections / val.angles: 50 held-out projections for novel view synthesis",
+        "Scanner geometry: DSD, DSO, nDetector, dDetector, nVoxel, dVoxel, offOrigin, offDetector, mode, accuracy, filter"
+      ],
+      "file_structure": "One pickle per scene: abdomen_50, aneurism_50, backpack_50, bonsai_50, box_50, carp_50, chest_50, engine_50, foot_50, head_50, jaw_50, leg_50, pancreas_50, pelvis_50, teapot_50 (.pickle). Generation code (TIGRE) is in the GitHub repo dataGenerator/.",
+      "splits": "Per scene, view-level splits: 50 training projections and 50 held-out ('val') projections; the splits are within scenes, not disjoint scene sets.",
+      "label_source": [
+        "dataset-definition"
+      ],
+      "label_unit": [
+        "image"
+      ],
+      "reference_standard": "The original CT volume serves as ground truth for evaluating reconstruction; the projections are simulated from it.",
+      "related": [
+        {
+          "id": "lidc-idri",
+          "name": "LIDC-IDRI",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "synthesised"
+          ],
+          "note": "The chest scene is a CT volume from LIDC-IDRI; cone-beam projections were simulated with TIGRE (0-180\u00b0, 3% noise)."
+        },
+        {
+          "id": "pancreas-ct-nih",
+          "name": "Pancreas-CT (DeepOrgan)",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "synthesised"
+          ],
+          "note": "The pancreas scene is attributed to DeepOrgan (NIH Pancreas-CT); its projections were simulated with TIGRE."
+        },
+        {
+          "name": "VOLVIS",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "synthesised"
+          ],
+          "note": "The teapot, aneurism, bonsai and foot volumes come from VOLVIS; their projections were simulated."
+        },
+        {
+          "name": "MIDA",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "synthesised"
+          ],
+          "note": "The paper attributes the backpack scene to MIDA; its projections were simulated."
+        },
+        {
+          "name": "D\u00b2VR",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "synthesised"
+          ],
+          "note": "The carp scene (animal) comes from D\u00b2VR; its projections were simulated."
+        },
+        {
+          "name": "Open scientific visualization dataset",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "synthesised"
+          ],
+          "note": "The remaining scenes (head, abdomen, pelvis, jaw, leg, box, engine) come from an open scientific visualization dataset; their projections were simulated."
+        }
+      ],
+      "release_date": "2026-11-08",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "third_party_processing": "permitted",
+      "third_party_note": "The Hugging Face card states Apache-2.0. The underlying source volumes (e.g. LIDC-IDRI, VOLVIS) carry their own terms, which should be checked.",
+      "extra": "Paper: Cai et al., CVPR 2024 (arXiv:2311.10959). The projections are synthetic (TIGRE simulation), not acquired X-rays. The set mixes human CT with non-medical objects and one animal scene (carp). The release_date is the Hugging Face repository creation date; the paper is from 2024. Files are Python pickles, so only deserialize them from a trusted source."
+    },
+    "aliases": [
+      "X3D",
+      "SAX-NeRF / X3D",
+      "Structure-Aware Sparse-View X-ray 3D Reconstruction"
+    ],
+    "links": [
+      {
+        "label": "GitHub code",
+        "url": "https://github.com/caiyuanhao1998/SAX-NeRF"
+      },
+      {
+        "label": "Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2311.10959"
+      },
+      {
+        "label": "Project page",
+        "url": "https://caiyuanhao1998.github.io/project/SAX-NeRF/"
+      }
+    ]
+  },
+  {
+    "id": "slicepoint-hospitals",
+    "name": "SlicePoint Hospitals",
+    "full_name": "SlicePoint Hospitals: seven simulated hospitals for dataset-shift and non-IID federated learning on abdominal CT (AAA)",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Abdomen",
+      "Vascular"
+    ],
+    "anatomy": "abdominal aorta (abdominal CT)",
+    "organs": [
+      "aorta"
+    ],
+    "modality": [
+      "CT"
+    ],
+    "protocols": [
+      "CT:arterial",
+      "CT:portal-venous"
+    ],
+    "protocol_note": "Abdominal CTs from TotalSegmentator v2.0.1 resampled to 1.5 mm; hospital_c ships 5 mm venous-phase re-makes (1.5x1.5x5 mm); hospital_d has more arterial phase; repeat scans at hospital_b/g have added noise and dropped slices; source spans 10 institutes and 15 scanner models (Siemens, Philips, GE)",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "NIfTI"
+    ],
+    "label_format": [
+      "NIfTI",
+      "Parquet",
+      "JSON"
+    ],
+    "preprocessing": [
+      "registered-resampled"
+    ],
+    "images_included": true,
+    "raw_image": false,
+    "size": "7 simulated hospitals, 580 CT scans (hospital_a 100; hospitals b-g 80 each; hospital_b has 40 patients under 60 IDs)",
+    "n_studies": 580,
+    "n_images": 580,
+    "label_types": [
+      "mask",
+      "image-level-class"
+    ],
+    "segmentation": true,
+    "segmentation_detail": "Ground-truth aorta mask per case (from TotalSegmentator v2.0.1 ground truth), on the same grid as the image",
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [
+      "abdominal aortic aneurysm"
+    ],
+    "condition_groups": [
+      "vascular"
+    ],
+    "population": [],
+    "setting": [],
+    "tasks": [
+      "classification",
+      "segmentation"
+    ],
+    "tags": [
+      "benchmark",
+      "model-evaluation"
+    ],
+    "license": "CC BY 4.0",
+    "license_id": "CC-BY",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/slicepoint/slicepoint-hospitals",
+    "description": "Seven simulated hospitals sampled from SlicePoint AAA CT (TotalSegmentator v2.0.1 abdominal CTs) with deliberately planted distribution shifts and published answer keys. Each case has an aorta mask, a rule-derived abdominal aortic aneurysm label, model predictions and Merlin embeddings, for studying dataset shift and federated learning.",
+    "details": {
+      "label_schema": [
+        "AAA label: aortic diameter >= 30 mm on the ground-truth aorta mask (hospital_e: lumen diameter >= 25 mm)",
+        "predictions: the same rule applied to masks from the public TotalSegmentator model",
+        "features: demographics, acquisition (phase, slice thickness, kVp, scanner); synthetic study_description/protocol_name",
+        "embeddings: Merlin image embeddings",
+        "keys/<hospital>.json: planted shifts ('waldos': kind, severity, description, evidence) and per-case recipe",
+        "crosswalk.parquet: case to canonical SlicePoint AAA CT scan, true patient, whether the image was modified"
+      ],
+      "file_structure": "hospital_<x>/images/<case_id>.nii.gz (1.5 mm; hospital_c 1.5x1.5x5 mm); hospital_<x>/masks/<case_id>_aorta.nii.gz; hospital_<x>/{features,labels,predictions,embeddings}.parquet; keys/ (answer keys, keys/practice/ reference measures); crosswalk.parquet; manifest.json",
+      "splits": "Seven hospital splits. hospital_a: clean reference (100 scans, 9 AAA). hospital_b: repeat patients / new IDs (80). hospital_c: 5 mm venous re-makes (80). hospital_d: enriched AAA, older, more male, more arterial phase (80, 20 AAA). hospital_e: lumen 25 mm label rule (80). hospital_f: clean, tests for false alarms (80). hospital_g: exam-name shortcut plus repeat patients (80).",
+      "label_source": [
+        "dataset-definition",
+        "model-generated"
+      ],
+      "label_readers": "No radiologist reads; labels come from a diameter threshold on the TotalSegmentator ground-truth aorta masks",
+      "label_unit": [
+        "study",
+        "voxel"
+      ],
+      "reference_standard": "AAA = infrarenal aortic diameter >= 30 mm measured on the ground-truth aorta mask (hospital_e: 25 mm lumen rule); no clinical or radiologist confirmation; not for clinical use",
+      "related": [
+        {
+          "id": "totalsegmentator",
+          "name": "TotalSegmentator CT Dataset v2.0.1",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "Abdominal CTs resampled to 1.5 mm and sampled into 7 sites. Images perturbed: 5 mm re-makes, and added noise / dropped slices on repeat scans. AAA labels derived from the ground-truth aorta masks with a diameter rule."
+        },
+        {
+          "name": "SlicePoint AAA CT",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized"
+          ],
+          "note": "Each hospital is a sample of the 567 SlicePoint AAA CT scans; crosswalk.parquet maps cases back to canonical_image_id."
+        }
+      ],
+      "release_date": "2026-11-12",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "third_party_processing": "permitted",
+      "third_party_note": "Released under CC BY 4.0 (TotalSegmentator source CC BY 4.0; TotalSegmentator model segmentations Apache-2.0; Merlin embeddings MIT); attribution and citation of TotalSegmentator required.",
+      "extra": "Built for the 2026 Nucleate Pittsburgh hackathon; answer keys published afterwards. The TotalSegmentator model used for predictions was trained on most of these scans, so its predictions are not an independent test. Race and ethnicity are not recorded. Repeat scans overlap across hospitals b, e and g, so the sites are not independent."
+    },
+    "aliases": [
+      "slicepoint/slicepoint-hospitals"
+    ],
+    "links": [
+      {
+        "label": "SlicePoint AAA CT (parent dataset)",
+        "url": "https://huggingface.co/datasets/slicepoint/slicepoint-aaa-ct"
+      },
+      {
+        "label": "SlicePoint code",
+        "url": "https://github.com/AshMatics/slicepoint"
+      },
+      {
+        "label": "TotalSegmentator v2.0.1 source",
+        "url": "https://doi.org/10.5281/zenodo.10047292"
+      }
+    ]
+  },
+  {
+    "id": "snraware-ulf-mri",
+    "name": "SNRAware ULF MRI",
+    "full_name": "SNRAware ultra-low-field MRI (dataset accompanying 'High-resolution ultra-low-field MRI with SNRAware denoising')",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human",
+      "phantom"
+    ],
+    "regions": [
+      "Neuro",
+      "MSK",
+      "Phantom"
+    ],
+    "anatomy": "brain, knee, wrist; phantom",
+    "organs": [
+      "brain",
+      "knee",
+      "hand-wrist",
+      "none-geometric"
+    ],
+    "modality": [
+      "MRI"
+    ],
+    "protocols": [
+      "MRI:kspace-raw",
+      "MRI:T1w",
+      "MRI:T2w",
+      "MRI:PD"
+    ],
+    "protocol_note": "Ultra-low-field MRI: NextMRI (88 mT), Physio I (72 mT), LUMC portable Halbach (47 mT); raw MRD2 with embedded calibration (noise) readouts; partial-Fourier cases reconstructed with POCS. Native 3T T1 (0.5 mm in-plane, ~1 mm spacing, 1.505 mm thickness), T2 and PD (1 mm in-plane, ~3 mm) magnitude reference arrays.",
+    "field_strength": [
+      "low-field",
+      "3T"
+    ],
+    "multi_sequence": true,
+    "year": 2026,
+    "image_format": [
+      "raw-data",
+      "NumPy"
+    ],
+    "label_format": [
+      "JSON"
+    ],
+    "preprocessing": [
+      "native"
+    ],
+    "images_included": true,
+    "raw_image": true,
+    "size": "25 low-field MRI acquisitions (raw MRD2) with complex input/denoised arrays, plus native 3T T1/T2/PD reference arrays",
+    "n_images": 25,
+    "label_types": [
+      "none"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [],
+    "condition_groups": [
+      "not-applicable"
+    ],
+    "population": [],
+    "setting": [],
+    "tasks": [
+      "denoising",
+      "reconstruction"
+    ],
+    "tags": [
+      "image-quality"
+    ],
+    "license": "CC BY 4.0 (data); MIT (helper code)",
+    "license_id": "CC-BY",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/tj-rnd/snraware-ulf-mri_paper",
+    "description": "Twenty-five ultra-low-field (47\u201388 mT) MRI acquisitions of phantoms, knee, wrist and brain, released as raw MRD2 data with calibration readouts, complex model inputs, SNRAware-denoised outputs and native 3T T1/T2/PD reference arrays for denoising research.",
+    "phantom": {
+      "type": "physical",
+      "anthropomorphic": false,
+      "purpose": "Low-field MRI acquisitions for denoising evaluation"
+    },
+    "details": {
+      "label_schema": [
+        "input_complex.npy: unfiltered, profile-corrected, SNR-scaled complex input (slice, phase-encode, readout)",
+        "denoised_329m.npy: paired complex SNRAware 329m denoised output",
+        "comparators (LF01, LF02): TV and BM4D complex outputs",
+        "analysis/mi: mutual information values vs 3T references; analysis/metrics: slice and signal/background ROI settings",
+        "references/3t: native T1, T2, PD magnitude arrays with spacing metadata"
+      ],
+      "file_structure": "acquisitions/LF01\u2013LF25/ (raw.mrd, raw.provenance.json, input_complex.npy, input_reproduction.json, denoised_329m.npy); manifest.json; references/3t/; comparators/LF01, LF02; illustrations/; analysis/mi, analysis/metrics, analysis/input_reproduction_windows.json; tools/reproduce_inputs.py, reproduce_metrics.py",
+      "label_source": [
+        "model-generated"
+      ],
+      "label_unit": [
+        "image"
+      ],
+      "reference_standard": "Native 3T T1/T2/PD scans serve as anatomical references for the low-field brain acquisitions; the denoised outputs come from the SNRAware 329m model (the checkpoint is not included)",
+      "release_date": "2026-12-03",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "third_party_processing": "permitted",
+      "third_party_note": "Data and reference image arrays are licensed under Creative Commons Attribution 4.0 International; attribution to the dataset and the related manuscript is requested.",
+      "extra": "Scanners: NextMRI (88 mT), Physio I (72 mT), LUMC portable Halbach (47 mT). For LF02 and LF24, calibration records are copies of peripheral imaging readouts rather than RF-off measurements. The SNRAware 329m weights are not included. LUMC ethics approval details are awaiting confirmation. Paper: arXiv:2604.01710. Code: https://github.com/tj-rnd/SNR-ND"
+    },
+    "aliases": [
+      "SNRAware ultra-low-field MRI",
+      "High-resolution ultra-low-field MRI with SNRAware denoising",
+      "tj-rnd/snraware-ulf-mri_paper"
+    ],
+    "links": [
+      {
+        "label": "Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2604.01710"
+      },
+      {
+        "label": "SNR-ND code",
+        "url": "https://github.com/tj-rnd/SNR-ND"
+      }
+    ]
   }
 ]

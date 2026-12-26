@@ -14698,6 +14698,423 @@
       "reason": "Kaggle upload titled 'RSNA knee sub31 M CoAtNet' is a personal competition submission/model artifact (CoAtNet weights for the RSNA knee challenge), not an imaging dataset; the evidence shows no image data.",
       "date": "2026-12-26",
       "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "mood3d-lidc",
+      "url": "https://huggingface.co/datasets/dzimmerdkfz/mood3d-lidc",
+      "decision": "added",
+      "reason": "catalog id mood3d-lidc (auto-added): The Hugging Face README describes a CC BY 3.0 derived benchmark set of native-resolution single-lung CT crops with consensus nodule masks built from LIDC-IDRI (catalog id lidc-idri), the companion of the catalogued mood3d-autopet.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "mood3d-picai",
+      "url": "https://huggingface.co/datasets/dzimmerdkfz/mood3d-picai",
+      "decision": "added",
+      "reason": "catalog id mood3d-picai (auto-added): Official HF dataset card describes native-resolution prostate bpMRI crops (T2w, ADC, HBV) with expert csPCa masks derived from PI-CAI for the anomalib-3d benchmark; PI-CAI is in the catalog and this derived crop set is not.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "mood_abdomen_test",
+      "url": "https://huggingface.co/datasets/dzimmerdkfz/mood_abdomen_test",
+      "decision": "added",
+      "reason": "same as catalog id mood: The README describes this as the official test set of the MOOD Abdomen CT anomaly-detection benchmark (CT Colonography-derived, uploaded by the MOOD organiser), which is part of the MOOD challenge data already catalogued as 'mood'.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "mood_brain_test",
+      "url": "https://huggingface.co/datasets/dzimmerdkfz/mood_brain_test",
+      "decision": "added",
+      "reason": "same as catalog id mood: The README describes this as the test set of the 3D MOOD Brain MRI benchmark: HCP-derived 256^3 brain volumes, 50 normal controls plus 250 with synthetic anomalies. It is re-hosted by a MOOD organiser and belongs with the MOOD challenge data already catalogued as 'mood'.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ngff-zarr-test-data",
+      "url": "https://huggingface.co/datasets/fideus-labs/ngff-zarr-test-data",
+      "decision": "rejected",
+      "reason": "The README describes software test fixtures for the ngff-zarr OME-Zarr library (generic PNG/NRRD/NIfTI/TIFF inputs and baseline outputs), not a radiology imaging dataset with stated clinical provenance or content.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "open-radiograph-metadata",
+      "url": "https://huggingface.co/datasets/tirandazdylan/open-radiograph-metadata",
+      "decision": "rejected",
+      "reason": "The README says this is an unofficial, byte-identical re-host of metadata CSVs from NIH ChestX-ray14, CBIS-DDSM and GRAZPEDWRI-DX, with no images and no new labels; all three sources are already in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "periapical-lesions-pai",
+      "url": "https://huggingface.co/datasets/tirandazdylan/periapical-lesions-pai",
+      "decision": "rejected",
+      "reason": "This is a personal Hugging Face re-upload of Do et al.'s periapical-lesion panoramic radiograph data (Mendeley Data, doi:10.17632/kx52tk2ddj.3), changed only by deduplication and added splits; the original is not in the catalog and should be added from its official Mendeley source instead.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "radread-public-results",
+      "url": "https://huggingface.co/datasets/tirandazdylan/radread-public-results",
+      "decision": "rejected",
+      "reason": "The README says this repository holds only model rollout results and scores (JSONL of model replies and pass/fail grades); it ships no radiograph pixels and no gold annotations, so it contains neither image data nor a label set.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "system1-agents-eval",
+      "url": "https://huggingface.co/datasets/eltzanis/system1-agents-eval",
+      "decision": "rejected",
+      "reason": "The dataset contains only text requests and MCP tool catalogues for evaluating tool-calling agents (modality:text, JSONL files) and has no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "trec-ct-matching",
+      "url": "https://huggingface.co/datasets/tirandazdylan/trec-ct-matching",
+      "decision": "rejected",
+      "reason": "The dataset holds only text and tabular data (TREC Clinical Trials patient topics, relevance judgments and ClinicalTrials.gov records) and has no radiology images.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "NEYRO-SIMBIOZ VA TA'LIMNING SO'NGGI PARADIGMASI: SUN'IY INTELLEKT HAMDA INSON ON",
+      "url": "https://zenodo.org/records/25670106",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a PDF article (in Uzbek) on brain-computer interfaces in education, with no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "RSNA knee sub43 nx ConvNeXt members",
+      "url": "https://www.kaggle.com/datasets/ttsuyaogawa/rsna-knee-sub43-nx",
+      "decision": "rejected",
+      "reason": "The name indicates a personal Kaggle upload of ConvNeXt model ensemble members (weights) for the RSNA knee competition submission, not image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "RSNA knee sub48 x tile specialists",
+      "url": "https://www.kaggle.com/datasets/ttsuyaogawa/rsna-knee-sub48-x",
+      "decision": "rejected",
+      "reason": "Personal Kaggle upload named like a competition submission/model artifact ('sub48 x tile specialists') for the RSNA knee challenge, with no evidence of image data; it is not an official source and the original competition data is already in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "rsna2025-aneurysm-26class-seg",
+      "url": "https://huggingface.co/datasets/spc819/rsna2025-aneurysm-26class-seg",
+      "decision": "added",
+      "reason": "catalog id rsna2025-aneurysm-26class-seg (auto-added): The Hugging Face card by the paper authors (arXiv:2606.26706) releases 4,344 NIfTI 26-class vessel and aneurysm label volumes for the RSNA 2025 aneurysm challenge images, which are already catalogued as rsna-aneurysm; this is a label-only add-on not yet in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "rwth-jellyroll-deformation-2021-raw",
+      "url": "https://huggingface.co/datasets/bsebench-org/rwth-jellyroll-deformation-2021-raw",
+      "decision": "rejected",
+      "reason": "Industrial CT images of 18650 lithium-ion batteries with cycling data; this is non-medical, non-human imaging and is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "SAX-NeRF",
+      "url": "https://huggingface.co/datasets/CaiYuanhao/SAX-NeRF",
+      "decision": "added",
+      "reason": "catalog id sax-nerf-x3d (auto-added): The first author's official Hugging Face release of the SAX-NeRF X3D sparse-view reconstruction benchmark gives 15 scenes (most of them human CT) with simulated projections and reference CT volumes, and it is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "sci-icu-chest-radiograph-grading-new-detector",
+      "url": "https://huggingface.co/datasets/Emulated-Inc/sci-icu-chest-radiograph-grading-new-detector",
+      "decision": "added",
+      "reason": "same as catalog id taix-ray: The README describes this as an unchanged-image subset of TAIX-Ray (same 512 px PNGs, a patient/era selection with columns dropped), and TAIX-Ray is already in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "sci-speech-from-vocal-tract-mri-new-speakers",
+      "url": "https://huggingface.co/datasets/Emulated-Inc/sci-speech-from-vocal-tract-mri-new-speakers",
+      "decision": "rejected",
+      "reason": "The README says this is an unendorsed third-party repack of 55 speakers from the USC 75-speaker speech-production real-time MRI corpus (figshare 13725546), and that original dataset is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "scrollsim-ink3d",
+      "url": "https://huggingface.co/datasets/SharpMeow/scrollsim-ink3d",
+      "decision": "rejected",
+      "reason": "The README describes simulated CT-like volumes of Herculaneum papyrus scrolls for Vesuvius Challenge ink detection, which are non-medical images with no human subjects or clinical radiology content.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "scrollsim-tiles",
+      "url": "https://huggingface.co/datasets/SharpMeow/scrollsim-tiles",
+      "decision": "rejected",
+      "reason": "Synthetic CT of rolled Herculaneum papyrus scrolls for the Vesuvius Challenge: it contains no medical or human imaging, so it is a non-medical image dataset and out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "shuniv-lab",
+      "url": "https://www.kaggle.com/datasets/minhyeokchoi/shuniv-lab",
+      "decision": "rejected",
+      "reason": "The Kaggle page shows only the title 'shuniv-lab', with no description, modality or provenance, so it looks like a personal lab upload rather than an official radiology dataset.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "simirad-archive",
+      "url": "https://huggingface.co/datasets/Lawl1et-1/simirad-archive",
+      "decision": "rejected",
+      "reason": "The README describes this as the asset bundle of a personal retrieval-app browser demo (ONNX models, embeddings, 224/256 px thumbnails), and its images are only resized subsets of IU X-ray, Kermany and NIH ChestX-ray14, which are already catalogued, rather than a dataset release.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Skin Lesion Detection with YOLO: 7 Classes",
+      "url": "https://www.kaggle.com/datasets/bizziberri/diagnosis-of-pigmented-skin-lesions-using-the-yolo",
+      "decision": "rejected",
+      "reason": "The candidate is a dermatology (pigmented skin lesion) image set for YOLO detection, which is outside the catalog's radiology scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "sle-ct-recist-tracking",
+      "url": "https://huggingface.co/datasets/aymous/sle-ct-recist-tracking",
+      "decision": "rejected",
+      "reason": "The candidate is an unofficial 11-patient benchmark re-upload (Science's Last Exam inputs) of the HCUCH RECIST CT dataset (Zenodo 17788162, Sci Data 2026), and that original is not in the catalog; the original Zenodo record should be triaged as its own candidate instead.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "slicepoint-hospitals",
+      "url": "https://huggingface.co/datasets/slicepoint/slicepoint-hospitals",
+      "decision": "added",
+      "reason": "catalog id slicepoint-hospitals (auto-added): The official Hugging Face card describes a CC BY 4.0 benchmark of seven simulated hospitals: abdominal CT NIfTI volumes with aorta masks, rule-derived AAA labels and answer keys, derived from TotalSegmentator v2.0.1 (in the catalog) via SlicePoint AAA CT, and not itself in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "SMOLHippo: Low-Compute Hippocampus Segmentation Challenge",
+      "url": "https://www.kaggle.com/competitions/low-compute-hippocampus-segmentation",
+      "decision": "deferred",
+      "reason": "Only the Kaggle page title loaded; there is no evidence about the data source, modality, size, labels or access terms for this hippocampus segmentation competition.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "snraware-ulf-mri_paper",
+      "url": "https://huggingface.co/datasets/tj-rnd/snraware-ulf-mri_paper",
+      "decision": "added",
+      "reason": "catalog id snraware-ulf-mri (auto-added): The official Hugging Face release from the paper authors provides 25 raw ultra-low-field MRI acquisitions (phantom, knee, wrist, brain) in MRD format with 3T reference arrays under CC BY 4.0, and the dataset is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "SonoIntent",
+      "url": "https://huggingface.co/datasets/QingboKang/SonoIntent",
+      "decision": "rejected",
+      "reason": "The HuggingFace card tags SonoIntent as an ultrasound reasoning-segmentation dataset (e.g. ACOUSLIC-AI fetal ultrasound), and ultrasound is out of scope for the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "STBI: Serial Brain CT for Traumatic Brain Injury",
+      "url": "https://www.kaggle.com/datasets/arefandishgar/dicom-1",
+      "decision": "deferred",
+      "reason": "Only the Kaggle page title loaded; no evidence on provenance, size, labels, licence or whether this is an official release, so the entry cannot be filled.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "SurgMotion-Grounding",
+      "url": "https://huggingface.co/datasets/CAIR-HKISI/SurgMotion-Grounding",
+      "decision": "rejected",
+      "reason": "Tags indicate surgical/laparoscopic video grounding data (endoscopy), which is out of scope for a radiology imaging catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "survivalanalysis_checkpointing",
+      "url": "https://huggingface.co/datasets/unknownBrain/survivalanalysis_checkpointing",
+      "decision": "rejected",
+      "reason": "The repository holds only trained CMTLNet model checkpoints, logs, metrics and code for glioma survival analysis on UCSF-PDGM, and ships no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "SWXD-Dataset-640",
+      "url": "https://huggingface.co/datasets/AlpaZZ/SWXD-Dataset-640",
+      "decision": "rejected",
+      "reason": "The dataset card describes industrial weld X-ray defect patches (porosity, crack, lack of fusion, etc. for NDT), which are non-medical images.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Synthetic Medical Imaging AI Operations 2026",
+      "url": "https://www.kaggle.com/datasets/dianatofficial/medical-imaging-ai-operations-benchmark-2026",
+      "decision": "rejected",
+      "reason": "The Kaggle title describes a synthetic 'AI operations' benchmark from a personal account; the page text shows no radiology image data or provenance, so it looks like a tabular toy set rather than an imaging dataset.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "synthetic-scroll-slices",
+      "url": "https://huggingface.co/datasets/vincentl065/synthetic-scroll-slices",
+      "decision": "rejected",
+      "reason": "Synthetic micro-CT-style slices of Herculaneum papyrus scrolls (Vesuvius Challenge) — non-medical, non-human imaging, out of scope for a radiology catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "synthetic-scrolls-3d",
+      "url": "https://huggingface.co/datasets/vincentl065/synthetic-scrolls-3d",
+      "decision": "rejected",
+      "reason": "Synthetic micro-CT blocks of Herculaneum papyrus scrolls (Vesuvius Challenge) are non-medical images, so they are outside the scope of a radiology catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "tb-chest-x-ray-dataset",
+      "url": "https://huggingface.co/datasets/dmusingu/tb-chest-x-ray-dataset",
+      "decision": "rejected",
+      "reason": "Gated personal Hugging Face upload with no README or stated provenance, which points to an unofficial re-upload or toy TB chest X-ray set of unknown origin.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "TriALS-Report",
+      "url": "https://huggingface.co/datasets/TriALS-Challenge/TriALS-Report",
+      "decision": "deferred",
+      "reason": "The gated Hugging Face repo has no README; its tags show only CSV, tabular and text data (non-contrast abdominal CT reports and multi-label classification), so the image content, size, labels and source dataset cannot be confirmed.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "TriALS-Seg",
+      "url": "https://huggingface.co/datasets/TriALS-Challenge/TriALS-Seg",
+      "decision": "deferred",
+      "reason": "The Hugging Face record shows only tags for a gated TriALS liver-lesion CT segmentation benchmark (non-contrast/multi-phase CT, CC BY-NC-ND 4.0); there is no README, size, label or provenance detail to fill an entry.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "UltiMed-ASR-FR-v2",
+      "url": "https://huggingface.co/datasets/Olicorne/UltiMed-ASR-FR-v2",
+      "decision": "rejected",
+      "reason": "The Hugging Face card describes a synthetic French medical speech (audio + text) ASR corpus with no radiology images, so it is outside the catalog's imaging scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "UltraBones100k",
+      "url": "https://huggingface.co/datasets/luohwu/UltraBones100k",
+      "decision": "rejected",
+      "reason": "The dataset consists of ex-vivo B-mode ultrasound frames with bone-surface masks. Ultrasound is out of scope, and the CT is shipped only as STL bone meshes, with no CT image volumes.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "UltraBonesHip",
+      "url": "https://huggingface.co/datasets/luohwu/UltraBonesHip",
+      "decision": "rejected",
+      "reason": "The README shows the download contains only tracked B-mode ultrasound frames (out of scope) and CT-derived bone-surface STL meshes, with no CT image volumes.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "uni-med-gen",
+      "url": "https://huggingface.co/datasets/saiteja33/uni-med-gen",
+      "decision": "deferred",
+      "reason": "This is an individual's Hugging Face repackaging of dozens of public datasets (mostly already catalogued, e.g. TotalSegmentator, LIDC-IDRI, VerSe, MSD, CBIS-DDSM) plus ultrasound, pathology and OCT sets; the evidence is truncated at F6–F8, so the source list cannot be completed, and it has no paper ",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "Updating the Calgary preschool magnetic resonance imaging (MRI) dataset with 5 years of additional d",
+      "url": "https://doi.org/10.1016/j.dib.2026.113545",
+      "decision": "deferred",
+      "reason": "Data in Brief paper on an update to the Calgary preschool MRI dataset is likely in scope and not in the catalog, but the fetched page only showed 'Redirecting', leaving no details on host, access, size or sequences.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "vesuvius-expanded9-training-data",
+      "url": "https://huggingface.co/datasets/paranke/vesuvius-expanded9-training-data",
+      "decision": "rejected",
+      "reason": "The data is X-ray CT of ancient Herculaneum papyrus scrolls from the Vesuvius Challenge, used for ink detection; these are non-medical images with no human or phantom subjects.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "vimed-rad-petct",
+      "url": "https://huggingface.co/datasets/AnonymousPersonViMedRad/vimed-rad-petct",
+      "decision": "deferred",
+      "reason": "Anonymous Hugging Face upload of a PET/CT VQA subset of 'ViMed-Rad' with no licence, no named institution or paper, and unclear provenance (it may overlap the catalog's ViMed-PET-CT), so access terms and source cannot be verified.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "vimed-rad-xray-train-val-test",
+      "url": "https://huggingface.co/datasets/AnonymousPersonViMedRad/vimed-rad-xray-train-val-test",
+      "decision": "deferred",
+      "reason": "Anonymous Hugging Face upload of Vietnamese X-ray image–report–VQA pairs has no licence, no stated source institution or paper, and no counts beyond a 10K–100K size bucket, so provenance and access terms cannot be confirmed.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "Visual-Anomaly-Detection-Benchmarks",
+      "url": "https://huggingface.co/datasets/Hammadhaideerr/Visual-Anomaly-Detection-Benchmarks",
+      "decision": "rejected",
+      "reason": "The card describes itself as an unofficial third-party re-upload that mixes industrial (MVTec, VisA) data with BMAD medical subsets, and it states that redistribution rights for the medical subsets are unclear and the repo should stay private; the original BMAD collection is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "walnut-edip-sparse20",
+      "url": "https://huggingface.co/datasets/scitomo/walnut-edip-sparse20",
+      "decision": "rejected",
+      "reason": "The data are sparse-view cone-beam CT projections of a walnut (a derived preparation of the CWI Walnut-1 scan), so they are non-medical images with no human, phantom or clinical subject.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "X-ray_chest_images",
+      "url": "https://huggingface.co/datasets/akash464/X-ray_chest_images",
+      "decision": "added",
+      "reason": "same as catalog id chest-x-ray-images-pneumonia: README states it is a rehosted (RGBA-converted) copy of the Mendeley Chest X-Ray Images (Pneumonia) dataset from Guangzhou Women and Children's Medical Center, already in the catalog as chest-x-ray-images-pneumonia.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "xray-binary-catalog",
+      "url": "https://huggingface.co/datasets/juliensimon/xray-binary-catalog",
+      "decision": "rejected",
+      "reason": "This is an astronomy table of X-ray binary star systems from NASA HEASARC, with no medical images, so it is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "🧠 BRISC 2027",
+      "url": "https://www.kaggle.com/datasets/briscdataset/brisc2027",
+      "decision": "deferred",
+      "reason": "The page only loaded its title 'BRISC 2027' from the same Kaggle publisher as the catalogued BRISC2025, so it is unclear whether this is a re-release, a new version or new data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
     }
   ]
 }

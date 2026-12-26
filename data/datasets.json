@@ -91929,5 +91929,911 @@
     "aliases": [
       "Paired 64mT and 3T Brain MRI Scans of Healthy Subjects for Neuroimaging Research"
     ]
+  },
+  {
+    "id": "t2-spring-invivo-test-retest-mese",
+    "name": "T2-SPRING in-vivo dataset",
+    "full_name": "T2-SPRING in-vivo dataset: test\u2013retest multi-slice multi-echo spin-echo and MPRAGE brain MRI at 3 T",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Neuro"
+    ],
+    "anatomy": "brain",
+    "organs": [
+      "brain"
+    ],
+    "modality": [
+      "MRI"
+    ],
+    "protocols": [
+      "MRI:T2w",
+      "MRI:relaxometry-map",
+      "MRI:T1w"
+    ],
+    "protocol_note": "Siemens 3 T MAGNETOM Vida, 64-channel head\u2013neck coil; MS-MESE 16 echoes TE 10\u2013160 ms, TR 4880 ms, 1x1x4 mm\u00b3, 4 slice orientations (0\u00b0, 45\u00b0, 90\u00b0, \u221245\u00b0), magnitude + phase; 3D MPRAGE TR/TE/TI 2300/2.3/900 ms, 0.94 mm isotropic (defaced)",
+    "field_strength": [
+      "3T"
+    ],
+    "multi_sequence": true,
+    "year": 2026,
+    "image_format": [
+      "NIfTI"
+    ],
+    "label_format": [
+      "JSON"
+    ],
+    "preprocessing": [
+      "skull-stripped-defaced"
+    ],
+    "images_included": true,
+    "raw_image": false,
+    "size": "1 healthy volunteer; 2 sessions (test/retest) x 4 slice orientations of MS-MESE (8 magnitude + 8 phase NIfTI) plus 1 defaced 3D MPRAGE; ~805 MB",
+    "n_subjects": 1,
+    "n_studies": 2,
+    "n_images": 17,
+    "label_types": [
+      "none"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [],
+    "condition_groups": [
+      "healthy-normal"
+    ],
+    "population": [
+      "adult"
+    ],
+    "setting": [
+      "healthy-volunteer"
+    ],
+    "tasks": [
+      "reconstruction",
+      "quantification"
+    ],
+    "tags": [
+      "test-retest",
+      "quantitative-imaging"
+    ],
+    "license": "CC BY 4.0",
+    "license_id": "CC-BY",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Zenodo",
+    "url": "https://zenodo.org/records/25525279",
+    "description": "Single healthy-volunteer 3 T brain MRI dataset with test\u2013retest multi-slice multi-echo spin-echo acquisitions at four slice orientations (magnitude and phase) plus a defaced MPRAGE, released for super-resolution T2 mapping with the T2-SPRING method.",
+    "details": {
+      "file_structure": "T2-SPRING_invivo_dataset.zip (805.1 MB) plus README.md. The zip contains images/ with the MS-MESE magnitude images (sub-01_ses-{1,2}_acq-*_part-mag_MESE, 8 files), phase/ with the matching phase images (8 files) and anat/ with the defaced MPRAGE (sub-01_T1w). Files are NIfTI (.nii.gz) with JSON sidecars and BIDS-style naming. Orientation labels: acq-1tra (0\u00b0), acq-2tc45 (45\u00b0), acq-3cor (90\u00b0), acq-4tcm45 (\u221245\u00b0). Sessions ses-1 and ses-2 are test and retest.",
+      "release_date": "2026-12-22",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "third_party_processing": "permitted",
+      "third_party_note": "Zenodo licence is CC BY 4.0: 'Please cite the article and this dataset when using these data.'",
+      "extra": "Scanner: Siemens 3 T MAGNETOM Vida with a 64-channel head\u2013neck coil. MS-MESE: 16 echoes, TE 10\u2013160 ms (spacing 10 ms), TR 4880 ms, 1x1x4 mm\u00b3 voxels, 48 slices, GRAPPA 4; slices rotated about the left\u2013right axis by 0\u00b0/45\u00b0/90\u00b0/\u221245\u00b0; no gradient non-linearity distortion correction applied. MPRAGE: TR/TE/TI 2300/2.3/900 ms, 0.94 mm isotropic. The data are unlabelled and intended for super-resolution T2 relaxometry reconstruction and test\u2013retest assessment. Code: https://github.com/M-Nicastro/T2-SPRING (GPL-3.0, archived at doi:10.5281/zenodo.25526097)."
+    },
+    "aliases": [
+      "T2-SPRING: T2 Slice-resolved extended Phase-graph super-Resolution reconstruction for Improved relaxometry mappiNG"
+    ],
+    "links": [
+      {
+        "label": "T2-SPRING code (GitHub)",
+        "url": "https://github.com/M-Nicastro/T2-SPRING"
+      },
+      {
+        "label": "T2-SPRING code archive (Zenodo)",
+        "url": "https://doi.org/10.5281/zenodo.25526097"
+      }
+    ]
+  },
+  {
+    "id": "iq-othnccd-patient-level-lung-cancer",
+    "name": "IQ-OTH/NCCD Patient-Level",
+    "full_name": "The IQ-OTH/NCCD Patient-Level Annotated Lung Cancer Dataset",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Chest"
+    ],
+    "anatomy": "lung",
+    "organs": [
+      "lung"
+    ],
+    "modality": [
+      "CT"
+    ],
+    "protocols": [
+      "CT:contrast-unspecified"
+    ],
+    "protocol_note": "CT images from the original IQ-OTH/NCCD dataset; acquisition parameters and contrast use not stated on the record",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "unspecified"
+    ],
+    "label_format": [
+      "CSV"
+    ],
+    "preprocessing": [],
+    "images_included": true,
+    "raw_image": false,
+    "size": "1,102 CT images / 89 patients (41 normal, 15 benign, 33 malignant); ~151 MB",
+    "n_subjects": 89,
+    "n_images": 1102,
+    "label_types": [
+      "image-level-class"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [
+      "lung cancer",
+      "lung nodule"
+    ],
+    "condition_groups": [
+      "neoplasm"
+    ],
+    "population": [],
+    "setting": [
+      "diagnostic"
+    ],
+    "tasks": [
+      "classification"
+    ],
+    "license": "CC BY 4.0",
+    "license_id": "CC-BY",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Zenodo",
+    "url": "https://zenodo.org/records/25638765",
+    "description": "Patient-level reorganisation of the Iraqi IQ-OTH/NCCD lung cancer CT dataset, with 1,102 CT images from 89 patients labelled normal, benign or malignant and image- and patient-level metadata files.",
+    "details": {
+      "label_schema": [
+        "Diagnostic category per patient: Normal (41 patients, 420 images), Benign (15 patients, 115 images), Malignant (33 patients, 567 images)",
+        "Patient IDs prefixed PatNO (normal), PatBE (benign), PatMA (malignant)",
+        "Dataset_Metadata.csv: image-level information",
+        "Patient_Summary.csv: patient-level summaries"
+      ],
+      "file_structure": "Single zip (The IQ-OTHNCCD Patient-Level Annotated Lung Cancer.zip, 150.8 MB) with one folder per patient, images named sequentially per patient, plus Dataset_Metadata.csv and Patient_Summary.csv.",
+      "splits": "No official splits; patient-level folders are provided to allow patient-independent partitioning.",
+      "label_unit": [
+        "patient",
+        "image"
+      ],
+      "reference_standard": "Not stated on the record how normal/benign/malignant categories were confirmed.",
+      "related": [
+        {
+          "name": "IQ-OTH/NCCD lung cancer dataset",
+          "relation": "derived-from",
+          "process": [
+            "subset"
+          ],
+          "note": "Original CT image content retained; directory structure and file naming standardised to patient level and metadata CSVs added; described as an organised subset of the original."
+        }
+      ],
+      "release_date": "2026-12-25",
+      "third_party_processing": "permitted",
+      "third_party_note": "Zenodo record licence is CC BY 4.0 (attribution required); no further restrictions stated.",
+      "extra": "Created by Hamdalla F. Al-Yasriy (Wasit University, Iraq), the creator of the original IQ-OTH/NCCD dataset. Image file format and acquisition details are not stated on the record."
+    },
+    "aliases": [
+      "IQ-OTH/NCCD Patient-Level Annotated Lung Cancer Dataset",
+      "IQ-OTHNCCD"
+    ]
+  },
+  {
+    "id": "srb-2026a-synchrotron-reference-brain-template",
+    "name": "SRB2026a",
+    "full_name": "Synchrotron Reference Brain Template (SRB 2026a): A 50um Isotropic Template from a Cohort of Ten HiP-CT Scans",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "ex-vivo"
+    ],
+    "regions": [
+      "Neuro"
+    ],
+    "anatomy": "whole brain (ex vivo)",
+    "organs": [
+      "brain"
+    ],
+    "modality": [
+      "CT"
+    ],
+    "protocols": [],
+    "protocol_note": "Synchrotron X-ray hierarchical phase-contrast tomography (HiP-CT) of ten ex vivo whole human brains (ESRF beamline BM18); template at 50 \u00b5m isotropic in MNI152NLin2009bAsym space, plus 100 \u00b5m, 200 \u00b5m, 400 \u00b5m and 1 mm downsampled versions",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "NIfTI",
+      "MAT"
+    ],
+    "preprocessing": [
+      "registered-resampled"
+    ],
+    "images_included": true,
+    "raw_image": false,
+    "size": "1 population-average template volume (3940 x 4660 x 3780 voxels at 50 \u00b5m isotropic, 8-bit) built from 10 ex vivo brains, plus downsampled versions at 100 \u00b5m, 200 \u00b5m, 400 \u00b5m and 1 mm; 26.77 GB total",
+    "n_subjects": 10,
+    "n_images": 1,
+    "label_types": [
+      "none"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [],
+    "condition_groups": [
+      "not-applicable"
+    ],
+    "population": [],
+    "setting": [],
+    "tasks": [
+      "registration"
+    ],
+    "tags": [
+      "atlas-template"
+    ],
+    "license": "CC BY 4.0",
+    "license_id": "CC-BY",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "UCL Research Data Repository (figshare)",
+    "url": "https://rdr.ucl.ac.uk/articles/dataset/Synchrotron_Reference_Brain_Template_SRB_2026a_A_50um_Isotropic_Template_from_a_Cohort_of_Ten_HiP-CT_Scans/34842685",
+    "description": "Population-average whole human brain template at 50 \u00b5m isotropic resolution in MNI152NLin2009bAsym space, built from ten ex vivo brains imaged with synchrotron hierarchical phase-contrast tomography (HiP-CT).",
+    "details": {
+      "file_structure": "Single 8-bit template volume, 3940 x 4660 x 3780 voxels (x, y, z) at 0.05 mm isotropic, RAS orientation, about 12 GB at 50 \u00b5m. Formats are NIfTI (.nii.gz) and MATLAB (.mat); the .mat files hold the downsampled volumes from 100 \u00b5m. Downsampled versions at 100 \u00b5m, 200 \u00b5m, 400 \u00b5m and 1 mm on the same MNI lattice are available separately.",
+      "related": [
+        {
+          "name": "HiP-CT whole-brain scans of 10 donors (ESRF BM18; S_21_33, S_21_46, S_22_16, LADAF_2020_27, LADAF_2021_17, LADAF_2022_49, LADAF_2022_54, LADAF_2023_69, AUMC_116_24, AUMC_2025_044)",
+          "relation": "derived-from",
+          "process": [
+            "reformatted-resized",
+            "merged"
+          ],
+          "note": "Each brain was registered non-linearly to MNI152NLin2009bAsym (label-driven, using SuperSynth segmentations) and resampled once from its 50 \u00b5m HiP-CT source. Volumes were N4 bias-corrected and intensity-harmonised, then combined by iterative group-wise template building with a similarity-weighted average, per-voxel outlier rejection and cohort brain masking."
+        }
+      ],
+      "version": "2026a",
+      "release_date": "2026-12-01",
+      "dicom_headers": "n/a",
+      "third_party_processing": "permitted",
+      "third_party_note": "Licence: CC BY 4.0 (attribution required); no restriction on processing found.",
+      "extra": "Subjects are ex vivo human donor brains imaged with synchrotron hierarchical phase-contrast tomography (HiP-CT), an X-ray technique catalogued here under CT. Only the averaged template is distributed, not the individual scans; per-donor overview scans are cited separately (e.g. S-21-46 at 19.57 \u00b5m, LADAF-2021-17 at 7.72 \u00b5m, ESRF BM18). The template is in MNI152NLin2009bAsym space for use with standard MRI atlases. Authors: Keenlyside, Balbastre, Brunet, Urban, Chourrout, Muriithi, Purzycka, Tafforeau, Lee and Walsh. DOI 10.5522/04/34842685."
+    },
+    "aliases": [
+      "SRB2026a",
+      "Synchrotron Reference Brain Template"
+    ],
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.5522/04/34842685"
+      }
+    ]
+  },
+  {
+    "id": "umr-5t-human-mri-ds008970",
+    "name": "UMR-5T human MRI (ds008970)",
+    "full_name": "UMR-5T human MRI: 5 tesla UIH uMR Jupiter brain MRI BIDS dataset (OpenNeuro ds008970)",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Neuro"
+    ],
+    "anatomy": "brain",
+    "organs": [
+      "brain"
+    ],
+    "modality": [
+      "MRI"
+    ],
+    "protocols": [
+      "MRI:T1w",
+      "MRI:T2w",
+      "MRI:FLAIR",
+      "MRI:fMRI",
+      "MRI:DWI"
+    ],
+    "protocol_note": "5 tesla UIH uMR Jupiter; T1w, T2w, FLAIR, resting-state BOLD, checkerboard task BOLD (600 volumes, TR 1 s, 1.6 mm isotropic), DWI, with BOLD and DWI reverse-encoding reference images",
+    "multi_sequence": true,
+    "year": 2026,
+    "image_format": [
+      "NIfTI"
+    ],
+    "label_format": [
+      "TSV",
+      "JSON"
+    ],
+    "preprocessing": [
+      "skull-stripped-defaced"
+    ],
+    "images_included": true,
+    "raw_image": false,
+    "size": "9 participants; 56 NIfTI images (9 T1w, 7 T2w, 7 FLAIR, 9 resting-state BOLD, 1 checkerboard task BOLD, 9 BOLD reverse-encoding refs, 7 DWI, 7 DWI reverse-encoding refs)",
+    "n_subjects": 9,
+    "n_images": 56,
+    "label_types": [
+      "none"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [],
+    "condition_groups": [
+      "unselected-mixed"
+    ],
+    "population": [],
+    "setting": [],
+    "tasks": [],
+    "tags": [
+      "de-identification"
+    ],
+    "license": "CC0",
+    "license_id": "CC0",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "OpenNeuro",
+    "url": "https://openneuro.org/datasets/ds008970",
+    "description": "BIDS dataset of 5 T brain MRI (UIH uMR Jupiter) from nine participants with defaced T1w, T2w and FLAIR structural images, resting-state and checkerboard task BOLD fMRI and diffusion-weighted runs with reverse-encoding references.",
+    "details": {
+      "label_schema": [
+        "events.tsv for the sub-09 checkerboard task run: nominal onsets and durations of 16 stimulus blocks (12 s checkerboard / 18 s fixation, four 150 s groups each starting with 30 s baseline)"
+      ],
+      "file_structure": "BIDS layout with NIfTI images and JSON sidecars (acquisition parameters, fieldmap associations); events.tsv for the task run. sub-01: T1w + two resting-state BOLD runs; sub-02 to sub-08: one resting-state BOLD run, T1w, T2w, FLAIR and DWI; sub-09: T1w + one checkerboard task BOLD run (600 volumes, TR 1 s, 1.6 mm isotropic) without a reverse-encoding reference. Scout images, clinical reports, derived diffusion maps and TOF acquisitions are not included.",
+      "label_source": [
+        "dataset-definition"
+      ],
+      "label_unit": [
+        "series"
+      ],
+      "reference_standard": "Task event timings follow the documented nominal acquisition design, not measured trigger timestamps",
+      "release_date": "2026-10-22",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "third_party_processing": "permitted",
+      "third_party_note": "README states 'License: CC0.'",
+      "extra": "All 23 structural images were defaced with an FSL mask estimated on a temporary 1 mm T1w copy; retained voxels are bitwise unchanged. Functional, diffusion and reference images were not resampled. Acquisition dates, serial identifiers and NIfTI free-text fields were removed. The eight-participant resting-state benchmark cohort (sub-01 to sub-08) is unchanged from earlier releases. Participant health status is not stated in the README. Metadata were taken from the GitHub mirror of the OpenNeuro dataset (created 2026-10-22)."
+    },
+    "aliases": [
+      "ds008970",
+      "OpenNeuro ds008970",
+      "UMR-5T human MRI"
+    ],
+    "links": [
+      {
+        "label": "GitHub mirror (OpenNeuroDatasets)",
+        "url": "https://github.com/OpenNeuroDatasets/ds008970"
+      }
+    ]
+  },
+  {
+    "id": "dizziness-vertigo-mri-ds009047",
+    "name": "Dizziness/Vertigo MRI (ds009047)",
+    "full_name": "A multimodal structural MRI and clinical dataset of adults with dizziness and vertigo (OpenNeuro ds009047)",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Neuro"
+    ],
+    "anatomy": "brain",
+    "organs": [
+      "brain"
+    ],
+    "modality": [
+      "MRI"
+    ],
+    "other_modalities": [
+      "ecg-physiology",
+      "clinical-only"
+    ],
+    "protocols": [
+      "MRI:T1w",
+      "MRI:T2w",
+      "MRI:FLAIR"
+    ],
+    "protocol_note": "One T1-weighted, one T2-weighted and one FLAIR brain MRI per participant; acquisition metadata in BIDS JSON sidecars; field strength and vendors not stated in the README",
+    "multi_sequence": true,
+    "year": 2026,
+    "image_format": [
+      "NIfTI"
+    ],
+    "label_format": [
+      "TSV",
+      "JSON"
+    ],
+    "preprocessing": [
+      "native"
+    ],
+    "images_included": true,
+    "raw_image": true,
+    "size": "477 participants; one T1w, one T2w and one FLAIR MRI each",
+    "n_subjects": 477,
+    "label_types": [
+      "outcome"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [
+      "dizziness",
+      "vertigo"
+    ],
+    "condition_groups": [
+      "unselected-mixed"
+    ],
+    "population": [
+      "adult"
+    ],
+    "setting": [
+      "diagnostic"
+    ],
+    "tasks": [
+      "classification"
+    ],
+    "tags": [
+      "clinical-linkage"
+    ],
+    "license": null,
+    "license_id": "unknown",
+    "commercial_use": "unclear",
+    "access": "open",
+    "host": "OpenNeuro",
+    "url": "https://openneuro.org/datasets/ds009047",
+    "description": "Retrospective cohort of 477 adults with dizziness or vertigo, each with T1-weighted, T2-weighted and FLAIR brain MRI in BIDS format, plus demographics, discharge diagnosis (ICD-10), blood, biochemical and ECG phenotype tables.",
+    "details": {
+      "label_schema": [
+        "participants.tsv: participant-level demographics (ages above 89 top-coded to 89)",
+        "phenotype/clinical.tsv: selected hospitalization and discharge variables; admission_day and discharge_day relative to MRI (day 0); main discharge diagnosis as a standardized English label with ICD-10 code where available",
+        "phenotype/blood.tsv: hematology measurements",
+        "phenotype/biochemical.tsv: biochemical laboratory measurements",
+        "phenotype/ecg.tsv: ECG findings as standardized English findings with ICD-10 codes where applicable",
+        "Missing values coded n/a"
+      ],
+      "file_structure": "BIDS layout: sub-XXX/anat/ with T1w, T2w and FLAIR MRI and JSON sidecars; participants.tsv; phenotype/ folder with clinical.tsv, blood.tsv, biochemical.tsv and ecg.tsv",
+      "label_source": [
+        "clinical-record"
+      ],
+      "label_unit": [
+        "patient"
+      ],
+      "reference_standard": "Main discharge diagnosis from hospital records (ICD-10 coded where available); no imaging-based labels are described",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "third_party_processing": "unclear",
+      "third_party_note": "No licence is stated in the GitHub mirror evidence. OpenNeuro public datasets are usually CC0, but this was not verified for this dataset.",
+      "extra": "Evidence is from the OpenNeuro GitHub mirror (OpenNeuroDatasets/ds009047, created 2026-10-29). Source DICOMs are not included. Scanner identifiers in the JSON sidecars are pseudonymized, institution fields are de-identified, and absolute dates are removed. Field strength and vendors are not stated in the README."
+    },
+    "aliases": [
+      "OpenNeuro ds009047",
+      "Dizziness / Vertigo MRI and Clinical Dataset",
+      "A multimodal structural MRI and clinical dataset of adults with dizziness and vertigo"
+    ],
+    "links": [
+      {
+        "label": "OpenNeuro GitHub mirror",
+        "url": "https://github.com/OpenNeuroDatasets/ds009047"
+      }
+    ]
+  },
+  {
+    "id": "brainloc-brain-v3b-test",
+    "name": "brainloc brain_v3b test",
+    "full_name": "brain_v3b held-out test set (brain-lesion localiser evaluation set, White Circle Halo competition entry)",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Neuro"
+    ],
+    "anatomy": "brain",
+    "organs": [
+      "brain"
+    ],
+    "modality": [
+      "MRI"
+    ],
+    "protocols": [],
+    "protocol_note": "2D brain MRI slices (480x480 PNG) extracted from MSD Task01 BrainTumour, SOOP, ISLES 2022, IXI, MSLesSeg, ARC and ReMIND; each row records its MRI 'sequence', but the README does not list which sequences are included",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "PNG"
+    ],
+    "label_format": [
+      "JSONL",
+      "JSON"
+    ],
+    "preprocessing": [
+      "2d-from-3d",
+      "cropped-resized"
+    ],
+    "images_included": true,
+    "raw_image": false,
+    "size": "1063 2D brain MRI slices (480x480 PNG) from 285 patients; 831 slices with \u22651 lesion box (1248 boxes), 232 lesion-free",
+    "n_subjects": 285,
+    "n_images": 1063,
+    "label_types": [
+      "bounding-box"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [
+      "brain tumor",
+      "glioma",
+      "ischemic stroke",
+      "multiple sclerosis"
+    ],
+    "condition_groups": [
+      "neoplasm",
+      "vascular",
+      "infection-inflammation",
+      "healthy-normal"
+    ],
+    "population": [
+      "adult"
+    ],
+    "setting": [],
+    "tasks": [
+      "detection"
+    ],
+    "tags": [
+      "benchmark",
+      "model-evaluation"
+    ],
+    "license": "CC BY-SA 4.0",
+    "license_id": "CC-BY-SA",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-test",
+    "description": "Held-out evaluation set of 1063 2D brain MRI slices (480x480 PNG) from 285 patients with lesion bounding boxes, assembled from MSD BrainTumour, SOOP, ISLES 2022, IXI, MSLesSeg, ARC and ReMIND for benchmarking brain-lesion localisation models.",
+    "details": {
+      "label_schema": [
+        "gold: lesion bounding boxes per slice as [x, y, w, h] in pixels (empty for lesion-free slices)",
+        "case: patient/case id",
+        "sequence: MRI sequence of the slice",
+        "image: path to PNG slice"
+      ],
+      "file_structure": "eval_set.json (name, row count, case count, sha256 of rows.jsonl); rows.jsonl (one row per slice: image, case, sequence, gold boxes); images/ (480x480 PNG).",
+      "splits": "Test only (held-out split of the brainloc training data, split by case id); 27 patients found to overlap with training under other MSD case ids were removed (earlier revision 3f26396 with 1171 slices / 312 patients kept in history).",
+      "label_unit": [
+        "image",
+        "lesion"
+      ],
+      "reference_standard": "Lesion boxes per slice; how boxes were derived from the source datasets' annotations is not stated. 232 of 1063 slices are lesion-free.",
+      "related": [
+        {
+          "id": "msd-suite",
+          "name": "MSD Task01 BrainTumour",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "289 slices extracted as 480x480 PNG with lesion bounding boxes"
+        },
+        {
+          "id": "soop",
+          "name": "SOOP",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "212 slices extracted as 480x480 PNG with lesion bounding boxes"
+        },
+        {
+          "id": "isles-2022",
+          "name": "ISLES 2022",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "180 slices extracted as 480x480 PNG with lesion bounding boxes"
+        },
+        {
+          "id": "ixi",
+          "name": "IXI",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized"
+          ],
+          "note": "126 slices extracted as 480x480 PNG"
+        },
+        {
+          "id": "mslesseg-2024",
+          "name": "MSLesSeg",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "110 slices extracted as 480x480 PNG with lesion bounding boxes"
+        },
+        {
+          "id": "arc-aphasia-recovery-cohort",
+          "name": "ARC (Aphasia Recovery Cohort)",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "106 slices extracted as 480x480 PNG with lesion bounding boxes"
+        },
+        {
+          "id": "remind",
+          "name": "ReMIND",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "40 slices extracted as 480x480 PNG with lesion bounding boxes"
+        }
+      ],
+      "version": "brain-localiser-eval-v2 contract; revision after removal of 27 overlapping patients",
+      "release_date": "2026-12-05",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "third_party_processing": "permitted",
+      "third_party_note": "Released under CC BY-SA 4.0; 'credit each source as its licence requires' (sources CC BY-SA 4.0, CC0 1.0, CC BY 4.0, CC BY-SA 3.0). README: 'Research use only; not for diagnosis or patient care.'",
+      "extra": "Personal competition entry (White Circle Halo, track ft-hf) by liamchalcroft; evaluation set for model liamchalcroft/brainloc-qwen3.5-4b. Scoring: mAP at IoU 0.30 and 0.50 with patient-clustered bootstrap. Overlap check against training used exact matches and high-pass image correlation."
+    },
+    "aliases": [
+      "brain_v3b held-out test set",
+      "liamchalcroft/brainloc-brain-v3b-test"
+    ],
+    "links": [
+      {
+        "label": "Writeup (HF Space)",
+        "url": "https://huggingface.co/spaces/liamchalcroft/brainloc-demo"
+      },
+      {
+        "label": "Model",
+        "url": "https://huggingface.co/liamchalcroft/brainloc-qwen3.5-4b"
+      }
+    ]
+  },
+  {
+    "id": "brainloc-brain-v3b-train",
+    "name": "brainloc brain_v3b train",
+    "full_name": "brain_v3b localiser training data (brain-lesion localiser training set, White Circle Halo competition entry)",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human",
+      "synthetic"
+    ],
+    "regions": [
+      "Neuro"
+    ],
+    "anatomy": "brain",
+    "organs": [
+      "brain"
+    ],
+    "modality": [
+      "MRI"
+    ],
+    "protocols": [
+      "MRI:T1w",
+      "MRI:T1w-CE",
+      "MRI:T2w",
+      "MRI:FLAIR",
+      "MRI:DWI"
+    ],
+    "protocol_note": "2D slices (480x480 PNG) cut from public 3D brain MRI volumes; per-slice sequence recorded in manifest (sources: MSD Task01 multiparametric MRI, SOOP, ISLES 2022, IXI, MSLesSeg, ARC, ReMIND); exact sequences per source not listed on the page",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "PNG"
+    ],
+    "label_format": [
+      "JSONL",
+      "JSON"
+    ],
+    "preprocessing": [
+      "2d-from-3d",
+      "cropped-resized"
+    ],
+    "images_included": true,
+    "raw_image": false,
+    "size": "4,451 2D brain MRI slices (480x480 PNG): 4,351 brain_v3b train slices from 1,118 patients plus 100 lesion-forger IXI slices; 552 tool-use SFT episodes",
+    "n_subjects": 1118,
+    "n_images": 4451,
+    "label_types": [
+      "bounding-box",
+      "caption"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": true,
+    "paired_text_detail": "552 AI-generated tool-use episodes (system prompt, image, tool calls/outputs, teacher reasoning, answer) from GLM-5.3-Flash and Qwen3.8-27B teachers; RL prompt rows",
+    "conditions": [
+      "glioma",
+      "brain tumor",
+      "ischemic stroke",
+      "chronic stroke",
+      "multiple sclerosis"
+    ],
+    "condition_groups": [
+      "neoplasm",
+      "vascular",
+      "neurodegenerative",
+      "healthy-normal"
+    ],
+    "population": [
+      "adult"
+    ],
+    "setting": [],
+    "tasks": [
+      "detection",
+      "grounding"
+    ],
+    "tags": [
+      "multi-center",
+      "instruction-tuning"
+    ],
+    "license": "CC BY-SA 4.0 (sources under CC BY-SA 4.0 / CC BY-SA 3.0 / CC BY 4.0 / CC0 1.0)",
+    "license_id": "CC0",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-train",
+    "description": "Training set of 4,451 2D brain MRI PNG slices with lesion bounding boxes, drawn from seven public tumour, stroke, MS and healthy-control datasets, plus RL rows and AI-generated tool-use episodes, used to post-train a VLM brain-lesion localiser.",
+    "details": {
+      "label_schema": [
+        "Gold lesion bounding boxes per slice (lesion-free slices have none)",
+        "Per-slice manifest: source, patient, sequence, gold boxes, lesion size, licence",
+        "Stage-2 pools: forged-lesion vs unchanged sham IXI slices",
+        "SFT episodes: tool calls, teacher reasoning and answer boxes"
+      ],
+      "file_structure": "data/brain_v3b/slices/<source>/train/*.png (4,351); manifest_train.jsonl; data/forger/stage2-s0/{forged,static}/*.png (100 IXI slices); runs/datasets/brain_v3b_localiser_train.jsonl (4,351 RL rows); runs/datasets/stage2/forged.jsonl, static.jsonl; runs/warmstart/ws-tf-merged-1/sft.jsonl (552 episodes), sft_meta.jsonl, stats.json",
+      "splits": "Train split of brain_v3b, split by case id; held-out test split published separately (brainloc-brain-v3b-test)",
+      "label_source": [
+        "model-generated"
+      ],
+      "label_readers": "Gold boxes come from the source datasets (derivation not described); SFT episodes written by teacher LLMs and kept only if boxes scored >=0.5 against gold (1.0 on lesion-free slices)",
+      "label_unit": [
+        "image",
+        "lesion"
+      ],
+      "reference_standard": "Gold lesion boxes derived from source-dataset annotations; lesion-free slices include all IXI healthy slices",
+      "related": [
+        {
+          "id": "msd-suite",
+          "name": "Medical Segmentation Decathlon Task01 BrainTumour",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "1,507 2D slices (1,205 lesion / 302 lesion-free) from 337 patients, 480x480 PNG with lesion boxes"
+        },
+        {
+          "id": "soop",
+          "name": "SOOP (OpenNeuro ds004889)",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "783 2D slices from 237 patients with stroke lesion boxes"
+        },
+        {
+          "id": "isles-2022",
+          "name": "ISLES 2022",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "631 2D slices from 163 patients with stroke lesion boxes"
+        },
+        {
+          "id": "ixi",
+          "name": "IXI",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "synthesised"
+          ],
+          "note": "478 lesion-free slices from 106 subjects plus 100 slices passed through a lesion forger (forged or unchanged shams)"
+        },
+        {
+          "id": "mslesseg-2024",
+          "name": "MSLesSeg",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "454 2D slices from 51 patients with MS lesion boxes (figshare 10.6084/m9.figshare.27919209)"
+        },
+        {
+          "id": "arc-aphasia-recovery-cohort",
+          "name": "ARC (OpenNeuro ds004884)",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "352 2D slices from 156 patients with chronic stroke lesion boxes"
+        },
+        {
+          "id": "remind",
+          "name": "ReMIND",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "reformatted-resized",
+            "relabelled"
+          ],
+          "note": "146 2D slices from 68 patients with lesion boxes (via NCI IDC)"
+        },
+        {
+          "id": "brainloc-brain-v3b-test",
+          "name": "brainloc brain_v3b test",
+          "relation": "overlaps",
+          "note": "Companion held-out test split; 27 patients duplicated under other case ids were removed from the test set, and 11 of 161 development patients also appear here under another id"
+        }
+      ],
+      "release_date": "2026-12-05",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "third_party_processing": "permitted",
+      "third_party_note": "Released under CC BY-SA 4.0; 'Credit each source as its licence requires'. README states research use only; not for diagnosis or patient care.",
+      "extra": "Built as an entry to the White Circle Halo competition to post-train liamchalcroft/brainloc-qwen3.5-4b. Row files use absolute paths (/data, /runs). NOVA was never used for training. The SFT reasoning text is AI-generated and may carry provider watermarks."
+    },
+    "aliases": [
+      "brain_v3b localiser training data"
+    ],
+    "links": [
+      {
+        "label": "Test split",
+        "url": "https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-test"
+      },
+      {
+        "label": "Writeup / demo",
+        "url": "https://huggingface.co/spaces/liamchalcroft/brainloc-demo"
+      }
+    ]
   }
 ]

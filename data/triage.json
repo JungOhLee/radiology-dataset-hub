@@ -13065,6 +13065,817 @@
       "reason": "Zenodo record holds simulation results and Python code for a black-box model explanation method (tabular diabetes/breast cancer/air-quality data), with no radiology image data.",
       "date": "2026-12-26",
       "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Reproducibility materials for Reference-dependent tumour–vessel measurements in ",
+      "url": "https://zenodo.org/records/25575135",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only code, derived distance measurements and figures comparing MSD Task08 and VSNet vessel annotations; it states that no raw CT volumes or mask archives are bundled, so it contains neither image data nor a usable label set.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Research data and numerical codes for \"Charged-particle dynamics and quasiperiod",
+      "url": "https://zenodo.org/records/25645167",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds astrophysics numerical data and Python code on black-hole particle dynamics and X-ray binary oscillations, with no medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "SBE Seedling Matrix Plot Dataset 2024-2026",
+      "url": "https://zenodo.org/records/25555138",
+      "decision": "rejected",
+      "reason": "Zenodo record is an ecological seedling census spreadsheet (height/diameter measurements) from the Sabah Biodiversity Experiment with no medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Scalable ultrasound-based detection of hepatic steatosis using label-efficient d",
+      "url": "https://zenodo.org/records/23104750",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only trained Keras models and prediction CSVs for liver ultrasound, so it has no image data and ultrasound is out of scope anyway.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "SERUM COMP AND URINARY CTX‑II AS MARKERS OF CARTILAGE MATRIX BREAKDOWN IN EARLY ",
+      "url": "https://zenodo.org/records/25581396",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only a 160 KB PDF article on serum and urinary biomarkers in knee osteoarthritis, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Shared oxidative phosphorylation-related transcriptional signatures in liver fib",
+      "url": "https://zenodo.org/records/25595074",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a transcriptomics reproducibility archive with processed gene-expression analyses, scripts and figures, and it contains no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Short-term actions of phenylarsine oxide on hepatic carbohydrate metabolism and ",
+      "url": "https://zenodo.org/records/25656888",
+      "decision": "rejected",
+      "reason": "Zenodo record contains only a supplemental DOCX on metabolic fluxes in isolated perfused rat liver — animal subject and no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Simulated X-ray particle tracking velocimetry dataset for direct trajectory reco",
+      "url": "https://zenodo.org/records/25574902",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds simulated micro-CT particle-tracking data of fluid flow through a sintered glass filter, which is materials and fluid-dynamics research rather than medical imaging, so it is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Simulated X-ray projections of round liquid jets (FAViT paper data)",
+      "url": "https://zenodo.org/records/25332233",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds simulated X-ray projections of fluid-dynamics liquid jets (NGA2 simulations), which are non-medical images rather than radiology data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Small lightsheet microscopy test datasets for SPIMprep, SPIMquant and mind-spim-",
+      "url": "https://zenodo.org/records/25588129",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds lightsheet microscopy test data from cleared mouse brains, so it is animal, non-radiology microscopy data and out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Source data for: Endothelial inflammaging of the aging brain is spatially couple",
+      "url": "https://zenodo.org/records/25589139",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only summary statistics tables derived from mouse MERFISH spatial transcriptomics and single-cell RNA-seq data, so it contains no radiology images and is mainly animal data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Study Of The Biological Activity Of Endophytic Microorganisms Isolated From The ",
+      "url": "https://zenodo.org/records/25641041",
+      "decision": "rejected",
+      "reason": "Zenodo record is a single PDF article on endophytic microorganisms from a plant, with no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Supplementary datasets for \"Studies on the Regulation of Hepatic Fatty Acid Meta",
+      "url": "https://zenodo.org/records/25586664",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds RNA-seq supplementary tables from mouse liver samples; it contains no radiology images and the subjects are animals.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Supporting data, locked 12-gene score parameters, and core analysis scripts for ",
+      "url": "https://zenodo.org/records/25621245",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only proteomic tables, gene-score weights and analysis scripts for a breast cancer gene signature, with no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "T2-SPRING in-vivo dataset: test–retest multi-slice multi-echo spin-echo and MPRA",
+      "url": "https://zenodo.org/records/25525279",
+      "decision": "added",
+      "reason": "catalog id t2-spring-invivo-test-retest-mese (auto-added): The official Zenodo record (CC BY 4.0, open) provides in-vivo 3 T brain MRI in NIfTI: test–retest multi-echo spin-echo at four slice orientations plus a defaced MPRAGE from one healthy volunteer, and no such entry is in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "TEKNOFEST-Stroke-Leakage: splits, logits, result tables and grey-PNG model weigh",
+      "url": "https://zenodo.org/records/25516678",
+      "decision": "rejected",
+      "reason": "The Zenodo record ships only model weights, logits, splits and result tables, and states 'No images are included', so it is code/model output rather than image data or a label set for a catalog dataset.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "The Analysis Codes of \"Probiotic Use, NSAID Exposure and Polypharmacy in Multipl",
+      "url": "https://zenodo.org/records/25667494",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only a 140 KB zip of analysis code for a gut microbiome study in multiple sclerosis, and it contains no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "THE ECLECTIC METHOD IN TEACHING ENGLISH TO MEDICAL INSTITUTE STUDENTS: PRINCIPLE",
+      "url": "https://zenodo.org/records/25649513",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a single PDF article on teaching English to medical students and contains no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "The IQ-OTH/NCCD Patient-Level Annotated Lung Cancer Dataset",
+      "url": "https://zenodo.org/records/25638765",
+      "decision": "added",
+      "reason": "catalog id iq-othnccd-patient-level-lung-cancer (auto-added): Official CC BY 4.0 Zenodo record by the original IQ-OTH/NCCD creator reorganising 1,102 lung CT images from 89 patients into patient-level folders with Normal/Benign/Malignant labels; IQ-OTH/NCCD is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Three-posture MRI of rabbit hindlimbs with joint landmarks and automated bone se",
+      "url": "https://zenodo.org/records/23873503",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains MRI of rabbit hindlimbs only (IACUC-approved animal study), and animal-only data is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "X-ray CT data, analyses, finite element meshes and results of a [0/90]s T800S/25",
+      "url": "https://zenodo.org/records/25473271",
+      "decision": "rejected",
+      "reason": "The record is a synchrotron X-ray CT scan of a carbon-fibre/epoxy composite laminate with finite-element meshes, i.e. materials-science data with no human or medical imaging.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Yuldasheva Muhayyokhon Golibjon kizi",
+      "url": "https://zenodo.org/records/25639435",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 207 KB PDF article on HBV/HDV cirrhosis and circadian blood markers, with no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "《青洲先生醫談拔萃》(華岡青洲,日本寫本,千葉大學附屬圖書館亥鼻分館,國書 300055392) / Seishū sensei idan bassui — S",
+      "url": "https://zenodo.org/records/25651917",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a transcription of a historical Japanese medical manuscript (text editions of 50 manuscript frames), not radiology imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Ablation study with progressive and isolated controls under patient-level five-f",
+      "url": "https://plos.figshare.com/articles/dataset/_p_Ablation_study_with_progressive_and_isolated_controls_under_patient-level_five-fold_cross-validation_on_the_CHAOS_CT_dataset_p_/35078297",
+      "decision": "rejected",
+      "reason": "The figshare item is a PLOS ONE results table (Table 1.xls, 9.5 KB) reporting ablation results on CHAOS CT and contains no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "An extensive computed tomographic dataset of extant birds from eastern North Ame",
+      "url": "https://tandf.figshare.com/articles/dataset/An_extensive_computed_tomographic_dataset_of_extant_birds_from_eastern_North_America/35489492",
+      "decision": "rejected",
+      "reason": "The figshare record describes CT scans of about 500 wild birds, so the subjects are animals and out of scope; the record itself holds only a supplementary spreadsheet and a KMZ file, not images.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Comparison of commonly used Alzheimer’s disease MRI data sources. characteristic",
+      "url": "https://plos.figshare.com/articles/dataset/_p_Comparison_of_commonly_used_Alzheimer_s_disease_MRI_data_sources_characteristics_of_the_three_dataset_families_most_frequently_used_in_the_reviewed_literature_Section_2_and_in_this_study_illustrating_the_trade-offs_between_scale_modality/35468239",
+      "decision": "rejected",
+      "reason": "The figshare item is a 5.5 KB table (Table 1.xls) from a PLOS ONE article comparing Alzheimer's MRI data sources and contains no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Comparison with representative, boundary-aware, and lightweight segmentation met",
+      "url": "https://plos.figshare.com/articles/dataset/_p_Comparison_with_representative_boundary-aware_and_lightweight_segmentation_methods_on_the_CHAOS_CT_dataset_p_/35078300",
+      "decision": "rejected",
+      "reason": "The candidate is a PLOS ONE results table (Table 2.xls, 9.5 KB) comparing segmentation methods on CHAOS, not image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Dataset composition. The dataset consists of 433 unique cases. Total scans colum",
+      "url": "https://plos.figshare.com/articles/dataset/_p_Dataset_composition_The_dataset_consists_of_433_unique_cases_Total_scans_column_reports_the_number_of_CT_scans_with_annotated_calcification_in_for_each_artery_category_GT-positive_and_GT-negative_slices_indicate_the_numbers_of_reference_/35122230",
+      "decision": "rejected",
+      "reason": "The figshare record is only a PLOS ONE table (Table 1.xls, 5.5 KB) describing dataset composition and contains no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Dataset for Systematic Review on \"Split-Bolus Single-Pass versus Conventional Mu",
+      "url": "https://figshare.com/articles/dataset/Untitled_Item/35241433",
+      "decision": "rejected",
+      "reason": "The figshare record holds only systematic-review spreadsheets, R scripts and a GRADE table (about 30 KB in total) and contains no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Dataset. De-identified participant-level dataset (demographic, clinical, and MRI",
+      "url": "https://plos.figshare.com/articles/dataset/_p_Dataset_De-identified_participant-level_dataset_demographic_clinical_and_MRI-derived_quantitative_measures_underlying_the_findings_of_this_study_p_/35211829",
+      "decision": "rejected",
+      "reason": "The figshare record holds only a 49 KB XLSX of demographic, clinical and MRI-derived quantitative measures (PLOS ONE supplementary file) and contains no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "De-identified and normalized dataset for CNS-HyperOT (A0090): Pathway-organotrop",
+      "url": "https://figshare.com/articles/dataset/De-identified_and_normalized_dataset_for_CNS-HyperOT_A0090_Pathway-organotropism_hypergraph_modeling_for_NSCLC_brain_metastasis_risk_stratification_and_MRI_triage/35444224",
+      "decision": "rejected",
+      "reason": "The figshare record holds only a 231.5 KB zip of de-identified cohort tables, benchmark summaries and model predictions (genomic/clinical data from cBioPortal) with no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "De-identified dataset containing the clinical, demographic, radiological, and ou",
+      "url": "https://plos.figshare.com/articles/dataset/_p_De-identified_dataset_containing_the_clinical_demographic_radiological_and_outcome_variables_analysed_in_this_study_p_/35122461",
+      "decision": "rejected",
+      "reason": "The figshare record holds only a 12.7 KB SPSS .sav table of clinical, demographic, radiological and outcome variables (a PLOS ONE supplement), with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Derived summary tables and anonymized specialist evaluation dataset for: Leakage",
+      "url": "https://figshare.com/articles/dataset/Derived_summary_tables_and_anonymized_specialist_evaluation_dataset_for_Leakage-controlled_structured_multimodal_clinical_agent_for_brain_metastasis_survival_and_MRI_surveillance_in_non-small_cell_lung_cancer/35151184",
+      "decision": "rejected",
+      "reason": "The figshare record holds only a 22.6 KB zip of derived summary CSV tables and clinician ratings with no image data; upstream cohorts are clinical/genomic data on cBioPortal.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Micro-CT dataset of additively manufactured Ti6Al4V fatigue samples for crack en",
+      "url": "https://scholardata.sun.ac.za/articles/dataset/Micro-CT_dataset_of_additively_manufactured_Ti6Al4V_fatigue_samples_for_crack_enhancement_paired_low-quality_and_high-quality_scans/35155600",
+      "decision": "rejected",
+      "reason": "The title describes micro-CT scans of additively manufactured Ti6Al4V metal fatigue samples, which are industrial materials-science images, not human or medical imaging.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "PCB-CTSeg: a labeled X-ray CT image dataset for pixel-level segmentation of prin",
+      "url": "https://figshare.com/articles/dataset/PCB-CTSeg_a_labeled_X-ray_CT_image_dataset_for_pixel-level_segmentation_of_printed_circuit_board_internal_structures/35044330",
+      "decision": "rejected",
+      "reason": "The figshare record is X-ray CT of manufactured printed circuit boards for industrial non-destructive inspection, which is non-medical imaging and out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "SNOMED-CT codes searched to identify number of assessments, diagnoses, and findi",
+      "url": "https://plos.figshare.com/articles/dataset/_p_SNOMED-CT_codes_searched_to_identify_number_of_assessments_diagnoses_and_findings_related_to_sensorimotor_difficulties_in_the_Connected_Bradford_dataset_p_/35162811",
+      "decision": "rejected",
+      "reason": "The figshare item is a PLOS ONE supplementary table of SNOMED-CT codes (a single 9.5 KB XLS file) with no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Synchrotron Reference Brain Template (SRB 2026a): A 50um Isotropic Template from",
+      "url": "https://rdr.ucl.ac.uk/articles/dataset/Synchrotron_Reference_Brain_Template_SRB_2026a_A_50um_Isotropic_Template_from_a_Cohort_of_Ten_HiP-CT_Scans/34842685",
+      "decision": "added",
+      "reason": "catalog id srb-2026a-synchrotron-reference-brain-template (auto-added): The official UCL figshare record (CC BY 4.0, open download) provides a 50 µm MNI-space human brain template built from ten ex vivo HiP-CT synchrotron X-ray tomography scans, and the catalog has no matching entry.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Infectomics Imaging",
+      "url": "https://registry.opendata.aws/infectomics-imaging/",
+      "decision": "rejected",
+      "reason": "The AWS registry page describes live-cell light-sheet and confocal microscopy of A549 cell lines during viral infection; this is not radiology imaging (CT/MRI/PET/X-ray/DXA) and has no human subjects.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Clinical Scalp and Intracranial EEG",
+      "url": "https://openneuro.org/datasets/ds009262",
+      "decision": "deferred",
+      "reason": "The OpenNeuro page returned no content beyond 'OpenNeuro', and the title points to scalp/intracranial EEG data, which is out of scope. iEEG datasets sometimes include MRI/CT for electrode localization, so the absence of imaging cannot be confirmed.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "Dizziness / Vertigo MRI and Clinical Dataset",
+      "url": "https://openneuro.org/datasets/ds009259",
+      "decision": "deferred",
+      "reason": "The OpenNeuro page returned only the site title ('OpenNeuro') with no dataset description, modalities, size or license, so there is too little evidence to decide or fill an entry.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "Real-World Multiactivity EEG-IMU Dataset for Motion Artifact Removal and Classif",
+      "url": "https://openneuro.org/datasets/ds009136",
+      "decision": "rejected",
+      "reason": "The candidate's title describes an EEG-IMU motion-artifact dataset, which contains no CT/MRI/PET/X-ray/DXA imaging, so it is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "alzheimer-mri-datasets",
+      "url": "https://github.com/AnjaliMahendran/alzheimer-mri-datasets",
+      "decision": "rejected",
+      "reason": "The GitHub repo only documents links to personal Kaggle/Hugging Face re-uploads of Alzheimer MRI JPEG sets; it ships no image data itself (\"No newly collected patient MRI data are distributed\") and the linked sources lack provenance.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ARSPN-medical-data-analysis",
+      "url": "https://github.com/HauwaMuhammadHassan/ARSPN-medical-data-analysis",
+      "decision": "rejected",
+      "reason": "Personal GitHub analysis project containing only a cleaned spreadsheet of tabular records and plots, with no image data, no licence and no provenance for the 'ARSPN' source.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "bad-apple-medical-scan",
+      "url": "https://github.com/ethanuser/bad-apple-medical-scan",
+      "decision": "rejected",
+      "reason": "GitHub repo is code for an art video (Bad Apple!! matched to IXI/TotalSegmentator slices) and ships no new imaging dataset; it only downloads existing catalog data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "brainweb-mri-denoising-benchmark",
+      "url": "https://github.com/achaikalis/brainweb-mri-denoising-benchmark",
+      "decision": "rejected",
+      "reason": "The GitHub repository contains only setup and benchmark code (Jupyter, MINC conversion) for the BrainWeb simulated MRI database and ships no image data of its own.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "brisc-feature-dataset",
+      "url": "https://github.com/alimohamad2005/brisc-feature-dataset",
+      "decision": "added",
+      "reason": "same as catalog id brisc2025: The repo ships only descriptor CSVs, a JSON dictionary and LLM-written summaries computed from a deduplicated 4,550-pair subset of BRISC 2025, whose images are already catalogued; the BRISC 2027 Kaggle re-release page did not load to show anything new.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ChestRay-JN",
+      "url": "https://github.com/TMINUSOMEGA/ChestRay-JN",
+      "decision": "rejected",
+      "reason": "GitHub repository contains only YOLO11 classification code and no image data; it points to the Kaggle Chest X-Ray Images (Pneumonia) dataset already catalogued as chest-x-ray-images-pneumonia.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "DeepUS-Nav",
+      "url": "https://github.com/JerryPlain/DeepUS-Nav",
+      "decision": "added",
+      "reason": "same as catalog id totalsegmentator: The GitHub repo is code for robotic ultrasound navigation. Its new data are simulated ultrasound frames, which are out of scope. Its only radiology data is a 1.5 mm resampled 417-patient subset of TotalSegmentator v2.0.1 CT and labels, which is already in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Dental-X-Ray-Image-Dataset",
+      "url": "https://github.com/RijeshKrishna/Dental-X-Ray-Image-Dataset",
+      "decision": "rejected",
+      "reason": "Personal GitHub repo with 800 normal/abnormal dental X-rays and no provenance (it mentions an unnamed 'original dataset'), no licence and private, owner-approved access only; this is a toy/unofficial set, not an open dataset.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ds008970",
+      "url": "https://github.com/OpenNeuroDatasets/ds008970",
+      "decision": "added",
+      "reason": "catalog id umr-5t-human-mri-ds008970 (auto-added): The OpenNeuro BIDS dataset ds008970 (GitHub mirror README) describes 5 T human brain MRI (T1w, T2w, FLAIR, rs/task BOLD, DWI) from nine participants under CC0, and it is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ds009047",
+      "url": "https://github.com/OpenNeuroDatasets/ds009047",
+      "decision": "added",
+      "reason": "catalog id dizziness-vertigo-mri-ds009047 (auto-added): The OpenNeuro GitHub mirror README describes a new BIDS dataset of T1w, T2w and FLAIR brain MRI from 477 adults with dizziness or vertigo, with clinical phenotype tables, and it is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Fake-Dataset-Factory",
+      "url": "https://github.com/nunnaakshay3-prog/Fake-Dataset-Factory",
+      "decision": "rejected",
+      "reason": "This is a student coursework repo (CSET419) of generative-model code with no licence that re-hosts 64×64 resized copies of the Kaggle pediatric pneumonia set (already catalogued as chest-x-ray-images-pneumonia), so it is a toy set without provenance rather than a new dataset.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Global-Radiology-AI-Audit",
+      "url": "https://github.com/ConfidenceRaymond/Global-Radiology-AI-Audit",
+      "decision": "rejected",
+      "reason": "The repository holds code and audit tables of FDA documents and dataset metadata; its README states that no images or patient data are redistributed, so there is no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "High-Performance-Native-C-CUDA-X-ray-CBCT-Iterative-Reconstruction-Pipeline",
+      "url": "https://github.com/Nboudjem/High-Performance-Native-C-CUDA-X-ray-CBCT-Iterative-Reconstruction-Pipeline",
+      "decision": "rejected",
+      "reason": "The GitHub repository contains only C++/CUDA reconstruction code (for the non-medical Walnut CBCT dataset) and ships no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "LPBF-X-ray-Defect-Segmentation-Dataset",
+      "url": "https://github.com/zxy-data/LPBF-X-ray-Defect-Segmentation-Dataset",
+      "decision": "rejected",
+      "reason": "LPBF (laser powder bed fusion) X-ray defect segmentation is industrial additive-manufacturing imaging of metal parts, not medical/human radiology data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Lung_Radiology_FM_Portal",
+      "url": "https://github.com/prazg/Lung_Radiology_FM_Portal",
+      "decision": "rejected",
+      "reason": "The GitHub repository is a software portal and catalogue of foundation models and links to existing datasets, with only a built-in analytical demo phantom; it distributes no imaging dataset.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Medical-Image-Annotation-Dataset-Quality-Pipeline",
+      "url": "https://github.com/HariVeeraManiKumarVallu/Medical-Image-Annotation-Dataset-Quality-Pipeline",
+      "decision": "rejected",
+      "reason": "The GitHub repository is a code-only quality-control pipeline: it ships metadata CSVs but no images, and it relies on existing Kaggle chest X-ray sets (an NIH sample and a personal upload) rather than releasing new image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "medical-imaging-dataset-auditor",
+      "url": "https://github.com/EZENWAKA19/medical-imaging-dataset-auditor",
+      "decision": "rejected",
+      "reason": "The GitHub repository is a Python tool for auditing medical imaging datasets and contains no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "medical-imaging-leakage-audit",
+      "url": "https://github.com/lokeshreddychirra/medical-imaging-leakage-audit",
+      "decision": "deferred",
+      "reason": "The repository ships no images, only leak-free split and hash files for ten datasets, half of them out of scope (dermatology, fundus, ultrasound, histology, malaria). The companion paper/DOI is not yet available, so it is unclear whether this belongs as an annotation entry or as split notes on catal",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "Medical_Dataset_Management",
+      "url": "https://github.com/pika97/Medical_Dataset_Management",
+      "decision": "rejected",
+      "reason": "The GitHub repository is a Python command-line app for managing synthetic imaging metadata records stored in JSON, and it contains no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "mic-dct",
+      "url": "https://github.com/MIC-DKFZ/mic-dct",
+      "decision": "rejected",
+      "reason": "The GitHub repository contains only tools (a duplicate-check hashing script and the MAP provenance metadata schema/form) under Apache-2.0, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "mri-dataset-pipeline",
+      "url": "https://github.com/simplething4057/mri-dataset-pipeline",
+      "decision": "rejected",
+      "reason": "The GitHub repository is a code-only data-engineering pipeline. It ships only sample sidecar JSON metadata with virtual file paths (8 synthetic subjects) and no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "My-Thesis-BSc-",
+      "url": "https://github.com/akibmiskat/My-Thesis-BSc-",
+      "decision": "rejected",
+      "reason": "The GitHub repository is BSc thesis code only and states that no images are included; it only points to VinDr-Mammo, CBIS-DDSM and INbreast, which are already in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "nz-radiology-clinics-open-data",
+      "url": "https://github.com/markbekhit/nz-radiology-clinics-open-data",
+      "decision": "rejected",
+      "reason": "The repository is a CSV directory of New Zealand radiology clinic locations and services and contains no medical image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "split-leakage-audit",
+      "url": "https://github.com/freakrash/split-leakage-audit",
+      "decision": "rejected",
+      "reason": "The GitHub repository contains only code and results for a split-leakage audit tool and ships no image data; the datasets it audits (MedMNIST+, already in the catalog as medmnist, and Kvasir-SEG) are not redistributed.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "TB-CXR-MultiDataset-Evaluation",
+      "url": "https://github.com/Neeraj15075336256/TB-CXR-MultiDataset-Evaluation",
+      "decision": "rejected",
+      "reason": "The GitHub repository and its Zenodo record contain only code and results for TB chest X-ray classification experiments, and both state that no chest X-ray images are included.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "uldct-denoising-eval",
+      "url": "https://github.com/diogolzago/uldct-denoising-eval",
+      "decision": "rejected",
+      "reason": "The GitHub repository contains only training and evaluation code; the simulated ULDCT data derived from AAPM-Mayo 2016 is not distributed (the reconstruction script is not included either), so there is no image data to catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "vetpets-report-dataset",
+      "url": "https://github.com/Hll-Ho/vetpets-report-dataset",
+      "decision": "rejected",
+      "reason": "The dataset holds veterinary thoracic radiographs of dogs and cats (derived from VetXRay) with synthetic reports, so it is animal-only data and out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "4xmm-dr14-xray-sources",
+      "url": "https://huggingface.co/datasets/juliensimon/4xmm-dr14-xray-sources",
+      "decision": "rejected",
+      "reason": "This is an astronomical X-ray source catalog (XMM-Newton tabular data), not medical radiology imaging.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "A dataset of structural, functional, and diffusion MRI with detailed reading behavior in older adult",
+      "url": "https://doi.org/10.1038/s41597-026-08769-w",
+      "decision": "deferred",
+      "reason": "The Scientific Data paper page returned HTTP 503, so there is no evidence on data location, access terms, size or sequences beyond the title (structural/functional/diffusion MRI in older adults).",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "A dental cone-beam computed tomography dataset with instance-level annotations of 38 anatomical stru",
+      "url": "https://doi.org/10.1038/s41597-026-08868-8",
+      "decision": "deferred",
+      "reason": "The Scientific Data paper on a dental CBCT dataset with 38-structure instance annotations could not be fetched (HTTP 503), so there is no evidence on access, size, host or licence.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "A multimodal dataset of T1-weighted MRI, EEG, fNIRS and symptom assessments from psychiatric patient",
+      "url": "https://doi.org/10.1038/s41597-026-09011-3",
+      "decision": "deferred",
+      "reason": "The Scientific Data paper describing a possibly in-scope T1-weighted MRI dataset of psychiatric patients could not be fetched (HTTP 503), so access, host, size and labels cannot be verified.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "A Paired Head CT-MRI Dataset for Cross-Modality Image Synthesis",
+      "url": "https://doi.org/10.1038/s41597-026-08901-w",
+      "decision": "deferred",
+      "reason": "The Scientific Data paper page failed to load (HTTP 503), so there is no evidence on the data repository, size, access or labels; the paired head CT-MRI set is possibly in scope and does not match any catalog entry.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "afv-v2-fibers",
+      "url": "https://huggingface.co/datasets/praveenperera/afv-v2-fibers",
+      "decision": "rejected",
+      "reason": "The data are model-predicted papyrus fibre traces from CT scans of Herculaneum scrolls (Vesuvius Challenge), a non-medical subject, and the files contain no CT voxels.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "afv-v2-strips",
+      "url": "https://huggingface.co/datasets/praveenperera/afv-v2-strips",
+      "decision": "rejected",
+      "reason": "Derived surface-trace data (sheet strips of papyrus fibres) on micro-CT of Herculaneum scrolls — non-medical, no human subjects and no CT voxels included.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ahsanneural_rare-neurological-diseases-mri-curated-edition",
+      "url": "https://huggingface.co/datasets/jason1966/ahsanneural_rare-neurological-diseases-mri-curated-edition",
+      "decision": "rejected",
+      "reason": "Unofficial HF mirror of a small Kaggle 'curated' MRI image set (2K images, 51 MB, unknown licence) with no stated provenance, original source or labelling details; the original is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "airway-repair-benchmarks",
+      "url": "https://huggingface.co/datasets/pejoy2025/airway-repair-benchmarks",
+      "decision": "added",
+      "reason": "same as catalog id aeropath: The README says the candidate is an unofficial research mirror: its only images are the 27 AeroPath CTAs with airway and lung masks, and AeroPath is already in the catalog; the AirRC masks are pointers onto LUNA16 CTs, which are not redistributed.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ALE-Science-Benchmark",
+      "url": "https://huggingface.co/datasets/A12Lab/ALE-Science-Benchmark",
+      "decision": "rejected",
+      "reason": "Gated HF benchmark for GUI/computer-use agents operating scientific software across many domains; medical-imaging is only one tag and there is no evidence of a radiology image dataset.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Alzheimers-Classification-Dataset",
+      "url": "https://huggingface.co/datasets/kanaadlimaye/Alzheimers-Classification-Dataset",
+      "decision": "rejected",
+      "reason": "Personal Hugging Face re-upload of augmented OASIS brain MRI slices as an image folder for Alzheimer's classification, with no README or provenance; OASIS is already in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "An annotated panoramic radiograph dataset for arch-level tooth-loss classification",
+      "url": "https://doi.org/10.1038/s41597-026-08971-w",
+      "decision": "deferred",
+      "reason": "Scientific Data paper on a panoramic dental radiograph dataset is likely in scope, but the page failed to load (HTTP 503), so there is no evidence on the data host, size, labels or licence.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "anaemia-conjunctival",
+      "url": "https://huggingface.co/datasets/dawahealth/anaemia-conjunctival",
+      "decision": "rejected",
+      "reason": "The candidate is a draft collection of conjunctival eye photographs for anaemia screening, which is not CT, MRI, PET, X-ray or DXA, and its publication is on hold because the source licence is unresolved.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "automedbench-seg-task-data",
+      "url": "https://huggingface.co/datasets/MitakaKuma/automedbench-seg-task-data",
+      "decision": "deferred",
+      "reason": "The README describes an AutoMedBench mirror of several segmentation tasks (kidney, liver, pancreas, aeropath, tsg-multiorgan), but it does not name the exact source datasets, modalities, case counts or licence terms, which are only in the unfetched GitHub dataset-collection doc.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "barley_seed_35_dap_ipk_hsa_mri",
+      "url": "https://huggingface.co/datasets/plantmri/barley_seed_35_dap_ipk_hsa_mri",
+      "decision": "rejected",
+      "reason": "The dataset is an MRI scan of a barley seed (plant phenotyping, IPK/HSA Project MAGDI), not human radiology imaging, so it is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "bench-train",
+      "url": "https://huggingface.co/datasets/milkyroad/bench-train",
+      "decision": "rejected",
+      "reason": "The README describes cystoscopy (endoscopic) still images of the bladder, which are endoscopy rather than radiology, so the dataset is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "bimcv-analysis",
+      "url": "https://huggingface.co/datasets/chn123/bimcv-analysis",
+      "decision": "rejected",
+      "reason": "Personal Hugging Face upload with no README whose tags show text/tabular analysis outputs (Sybil/Pillar/Grad-CAM) on BIMCV, with no evidence of image data or official provenance.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "biomed-measurement-agent-tasks",
+      "url": "https://huggingface.co/datasets/haowjy/biomed-measurement-agent-tasks",
+      "decision": "rejected",
+      "reason": "The candidate is an agent tool-use task benchmark built mostly from animal bone micro-CT, nuclei images and lab data; it is not a human radiology imaging dataset (only 52 eval tasks reuse MSD hippocampus MRI crops).",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "BoneFract: A Bone Fracture Dataset",
+      "url": "https://www.kaggle.com/datasets/ornob22/bonefract-a-bone-fracture-dataset",
+      "decision": "deferred",
+      "reason": "The Kaggle page returned only its title, so provenance, image counts, labels and licence for this personal-account upload cannot be verified.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "Brain Tumor MRI: Duplicate & Leakage Audit",
+      "url": "https://www.kaggle.com/datasets/rajandasguptaml/brain-tumor-mri-duplicate-and-leakage-audit",
+      "decision": "rejected",
+      "reason": "Kaggle personal upload auditing duplicates/leakage in a brain tumor MRI dataset; evidence shows only a title, and it is an unofficial derivative/audit of someone else's data with no provenance shown.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Brain-Figshare-Leaderboard-results",
+      "url": "https://huggingface.co/datasets/tysirai/Brain-Figshare-Leaderboard-results",
+      "decision": "rejected",
+      "reason": "The repository contains only leaderboard results and model predictions (JSON) for the Figshare brain tumor dataset, and its README states that no image is published.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "brain-mri-plane-aware",
+      "url": "https://huggingface.co/datasets/AhmadIshaqai/brain-mri-plane-aware",
+      "decision": "rejected",
+      "reason": "Unofficial personal Hugging Face upload of ~6,000 brain MRI slices (glioma/meningioma/pituitary/no tumor) with template-generated captions; it names no original image source or provenance beyond the uploader's own earlier upload.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "brain-mri-plane-aware-vlm",
+      "url": "https://huggingface.co/datasets/AhmadIshaqai/brain-mri-plane-aware-vlm",
+      "decision": "added",
+      "reason": "same as catalog id brisc2025: The README states it is a re-packaging of the BRISC 2025 images (catalog id brisc2025), adding only class and plane labels combined into generated captions with no new images or expert labels.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "brain-mri-sibling-audit",
+      "url": "https://huggingface.co/datasets/LucasLicht/brain-mri-sibling-audit",
+      "decision": "rejected",
+      "reason": "The README states the repository contains no MRI images, only near-duplicate groups, splits, model predictions and analysis files for the Rahman 2024 Brain Cancer MRI dataset (Mendeley), and that base dataset is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Brain-Tumor-MRI",
+      "url": "https://huggingface.co/datasets/Docty/Brain-Tumor-MRI",
+      "decision": "rejected",
+      "reason": "Unofficial personal Hugging Face re-upload with no provenance: 2,870/394 PNG-style brain MRI slices in four classes matching the Kaggle 'Brain Tumor Classification (MRI)' set, whose original is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "brain-tumor-single-slice-MRI-scan-with-synthetic-ehr-africa",
+      "url": "https://huggingface.co/datasets/saad02/brain-tumor-single-slice-MRI-scan-with-synthetic-ehr-africa",
+      "decision": "rejected",
+      "reason": "An individual's Hugging Face upload of 7,023 unattributed single-slice brain MRI images with 4 class labels, bundled with synthetic EHRs; it appears to be a re-upload of another public brain tumor MRI set, no image source or provenance is given, and that original is not in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "brainloc-brain-v3b-test",
+      "url": "https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-test",
+      "decision": "added",
+      "reason": "catalog id brainloc-brain-v3b-test (auto-added): The HF README documents a derived 2D brain MRI lesion-localisation test set (1063 PNG slices, 285 patients, 1248 boxes) built from seven catalog datasets, with per-source slice counts and CC BY-SA 4.0 licensing.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "brainloc-brain-v3b-train",
+      "url": "https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-train",
+      "decision": "added",
+      "reason": "catalog id brainloc-brain-v3b-train (auto-added): Official HF card documents a CC BY-SA 4.0 training split of 4,451 2D brain MRI PNG slices with lesion boxes, cut from catalogued public datasets (MSD, SOOP, ISLES 2022, IXI, MSLesSeg, ARC, ReMIND); it complements the already-added test split and holds different slices.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "brats2023-gli-validation-data",
+      "url": "https://www.kaggle.com/datasets/namnguynnnn/brats2023-gli-validation-data",
+      "decision": "rejected",
+      "reason": "This is an unofficial personal Kaggle re-upload of the BraTS 2023 adult glioma (GLI) validation data, and the page shows no provenance or content beyond its title; the official release is on Synapse.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "breast-mri-segmentation-dataset",
+      "url": "https://huggingface.co/datasets/flp-r/breast-mri-segmentation-dataset",
+      "decision": "deferred",
+      "reason": "Master's-thesis derivative of Duke Breast Cancer MRI (duke-breast-mri) with co-registered DCE-MRI and manually refined vessel masks, but the README gives no case count, file format, file structure or reader details, so the core fields cannot be filled.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "chandra-x-ray-sources",
+      "url": "https://huggingface.co/datasets/juliensimon/chandra-x-ray-sources",
+      "decision": "rejected",
+      "reason": "This is an astronomy table of Chandra X-ray Observatory sources in tabular parquet form, not medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Chest X-Ray and OCT Medical Image Dataset",
+      "url": "https://www.kaggle.com/datasets/gallo33henrique/chest-x-ray-and-oct-medical-image-dataset",
+      "decision": "added",
+      "reason": "same as catalog id chest-x-ray-images-pneumonia: The title (chest X-ray plus OCT) matches the Kermany 'Labeled Optical Coherence Tomography and Chest X-Ray Images' data, already catalogued as chest-x-ray-images-pneumonia; the evidence is only a page title, but this appears to be a personal Kaggle re-upload.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
     }
   ]
 }

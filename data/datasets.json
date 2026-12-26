@@ -1799,8 +1799,8 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": "25,272 non-contrast head CT exams; download 194.67 GB zip via MIRA/AWS (Kaggle copy 458.97 GB)",
-    "n_studies": 25272,
+    "size": "25,272 non-contrast head CT exams per the source; download 194.67 GB zip via MIRA/AWS (458.97 GB unpacked, same as the Kaggle stage-2 copy): 874,035 DICOM slices in 25,262 studies (21,744 train + 3,518 test)",
+    "n_studies": 25262,
     "label_types": [
       "image-level-class"
     ],
@@ -1851,8 +1851,8 @@
         "subdural - subdural hemorrhage (0/1)",
         "any - present if any of the 5 subtypes is present (0/1)"
       ],
-      "file_structure": "Images are individual axial head-CT slices stored as DICOM (.dcm) files, one file per slice; labels are provided in a long-format CSV (e.g. stage_2_train.csv) with an 'ID' column formatted 'ID_<SOPInstanceUID>_<subtype>' and a binary 'Label' column, so each image contributes 6 rows (5 subtypes + 'any').",
-      "extra": "Per the RSNA challenge, the dataset comprises more than 25,000 annotated cranial CT exams (~870k slices), labeled at the image level by volunteer neuroradiologists from the American Society of Neuroradiology (ASNR); the competition ran in two stages (stage_1 and stage_2 train/test releases). Exact per-image train/test counts could not be verified from a primary source in this session.",
+      "file_structure": "Images are individual axial head-CT slices stored as DICOM (.dcm) files, one file per slice, in two flat folders (MIRA zip: rsna-intracranial-hemorrhage-detection/stage_2_train/ and stage_2_test/); labels are provided in a long-format CSV (stage_2_train.csv) with an 'ID' column formatted 'ID_<SOPInstanceUID>_<subtype>' and a binary 'Label' column, so each image contributes 6 rows (5 subtypes + 'any'); stage_2_sample_submission.csv lists the test image IDs.",
+      "extra": "Per the RSNA challenge, the dataset comprises more than 25,000 annotated cranial CT exams (~870k slices), labeled at the image level by volunteer neuroradiologists from the American Society of Neuroradiology (ASNR); the competition ran in two stages (stage_1 and stage_2 train/test releases). Checked against the downloaded files on 2026-12-26: stage_2_train has 752,803 slices from 21,744 studies (one series each) and 18,938 PatientIDs; stage_2_test has 121,232 slices from 3,518 studies, each with its own PatientID; stage_2_train.csv has 4,516,842 rows (6 per image) and no test labels are included. Header sample (3,000 slices): CT, 512x512, Explicit or Implicit VR Little Endian; SOPClassUID and Manufacturer are empty.",
       "label_source": [
         "radiologist-single",
         "radiologist-consensus"
@@ -1862,9 +1862,10 @@
         "image"
       ],
       "reference_standard": "Expert neuroradiologist reads (no clinical confirmation)",
-      "dicom_headers": null,
+      "dicom_headers": "partially-anonymized",
       "third_party_processing": "unclear",
-      "third_party_note": "RSNA MIRA Dataset Research Use Agreement v2.0 (2025-11-05), read 2026-11-20: research use only; clause 4 bars distributing, publishing or reproducing a copy to others without RSNA's written permission, clause 5 bars sharing the download link, clause 6 bars derivative works, and the closing paragraph says users may not 'retransmit, distribute, publish, commercially exploit or otherwise transfer any material'. No clause names cloud or API services. The older RSNA AI-Challenge-Data wiki wording allowed redistribution with citation; Kaggle copies follow the competition rules."
+      "third_party_note": "RSNA MIRA Dataset Research Use Agreement v2.0 (2025-11-05), read 2026-11-20: research use only; clause 4 bars distributing, publishing or reproducing a copy to others without RSNA's written permission, clause 5 bars sharing the download link, clause 6 bars derivative works, and the closing paragraph says users may not 'retransmit, distribute, publish, commercially exploit or otherwise transfer any material'. No clause names cloud or API services. The older RSNA AI-Challenge-Data wiki wording allowed redistribution with citation; Kaggle copies follow the competition rules.",
+      "splits": "Stage 2: 752,803 training slices (21,744 studies) with labels in stage_2_train.csv / 121,232 test slices (3,518 studies) without released labels; stage_2_sample_submission.csv lists the test IDs (727,392 rows, 6 per image)"
     },
     "links": [
       {
@@ -1875,7 +1876,8 @@
         "label": "RSNA MIRA (official download)",
         "url": "https://mira.rsna.org/dataset/1"
       }
-    ]
+    ],
+    "n_images": 874035
   },
   {
     "id": "rsna-aneurysm",
@@ -1919,16 +1921,16 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": "4,000+ studies (CTA/MRA/MRI); ~200 with segmentation; Kaggle training set 311.25 GB (MIRA size not stated)",
-    "n_subjects": 4348,
-    "n_images": 4348,
+    "size": "MIRA v2.0: 5,041 series / 3,996 studies / 3,251 patients from 21 sites; 178 series with segmentations; zip 242.2 GB (356.3 GB unpacked). Kaggle training set: 4,348 series, 311.25 GB",
+    "n_subjects": 3251,
+    "n_images": 5041,
     "label_types": [
       "image-level-class",
       "landmark",
       "mask"
     ],
     "segmentation": true,
-    "segmentation_detail": "~200 studies include aneurysm segmentations",
+    "segmentation_detail": "178 series have arterial-location segmentations (an image volume and a label map per series, 356 NIfTI files); the label maps are AI-generated vessel-territory maps reviewed by neuroradiologists, not aneurysm-only masks",
     "paired_text": false,
     "paired_text_detail": null,
     "conditions": [
@@ -1951,7 +1953,8 @@
     "tags": [
       "challenge",
       "multi-center",
-      "benchmark"
+      "benchmark",
+      "multi-vendor"
     ],
     "license": "RSNA MIRA Dataset Research Use Agreement v2.0 (2025-11-05) for MIRA downloads: research use only (research to develop products for sale is allowed; other commercial use is prohibited); Kaggle copies follow the competition rules",
     "license_id": "custom-DUA",
@@ -1981,9 +1984,9 @@
         "Modalities labeled per series: CTA, MRA, MRI T2, MRI T1 post-contrast",
         "detection"
       ],
-      "file_structure": "Imaging is DICOM organized in per-series folders keyed by SeriesInstanceUID (mostly single-frame multi-file series, ~7% multi-frame); series-level labels are in train.csv (SeriesInstanceUID, Modality, PatientAge/Sex, 13 location binaries + Aneurysm Present), point annotations in train_localizers.csv, and voxel segmentation masks for a subset stored as separate files.",
-      "splits": "Training: 4,348 series from 4,348 unique patients (exactly one series/modality per patient); ~1,864 (42.9%) contain aneurysms. Test set is hidden/held-out (community-estimated ~2,500 series); no official public validation split.",
-      "extra": "Reference dataset built from CT and MR studies across 18 sites on five continents, annotated by ~60 expert radiologists; a subset (~200 studies) additionally includes voxel-wise aneurysm segmentation masks as companion labels, and localizer point annotations cover ~99.9% of aneurysm-positive series. MIRA v2.0 (2026-10-30, DOI 10.1148/dataset.ica.2026): 5,041 series / 3,251 patients / 3,996 studies from 21 sites (CTA 2,073, MRA 1,483, T2 1,122, T1 post-contrast 363); challenge test sets (2,161 series) not included. Correction: the ~178 segmentations are AI-generated vessel-territory label maps (0 = background, 1-13 = arterial locations, aneurysm included in its parent vessel), not aneurysm-only masks. DICOM header age is rounded to 5 years and PatientID/StudyInstanceUID were anonymized per series at challenge-era sites (group by PatientGroupID/StudyGroupID).",
+      "file_structure": "Kaggle: per-series DICOM folders keyed by SeriesInstanceUID, train.csv (series-level labels), train_localizers.csv (point annotations) and segmentations. MIRA v2.0 zip: dataset.csv (one row per series, 25 columns: SeriesInstanceUID, PatientGroupID, StudyGroupID, age, sex, race, ethnicity, modality, 13 location labels + Aneurysm Present, Site_ID, header PatientID and StudyInstanceUID), dataset_localizers.csv (11 columns: SOPInstanceUID, coordinates, location, size_grade and the grouping IDs), series/<SeriesInstanceUID>/ (1,182,564 .dcm; 1-1,441 files per series, one file for Enhanced MR multi-frame series), segmentations/ (<SeriesInstanceUID>.nii image + <SeriesInstanceUID>_cowseg.nii label map for each of 178 series), kaggle_evaluation/ (the challenge harness with three unlabelled example series), CHECKSUMS.txt (SHA-256 per label file, segmentation file and series) and README.md.",
+      "splits": "Training: 4,348 series from 4,348 unique patients (exactly one series/modality per patient); ~1,864 (42.9%) contain aneurysms. Test set is hidden/held-out (community-estimated ~2,500 series); no official public validation split. MIRA v2.0 has no split column: SITE_19 to SITE_21 (695 series) are the post-challenge cohort, and the challenge public/private test sets are not included.",
+      "extra": "Reference dataset built from CT and MR studies across 18 sites on five continents, annotated by ~60 expert radiologists; a subset (~200 studies) additionally includes voxel-wise aneurysm segmentation masks as companion labels, and localizer point annotations cover ~99.9% of aneurysm-positive series. MIRA v2.0 (2026-10-30, DOI 10.1148/dataset.ica.2026): 5,041 series / 3,251 patients / 3,996 studies from 21 sites (CTA 2,073, MRA 1,483, T2 1,122, T1 post-contrast 363); challenge test sets (2,161 series) not included. Correction: the ~178 segmentations are AI-generated vessel-territory label maps (0 = background, 1-13 = arterial locations, aneurysm included in its parent vessel), not aneurysm-only masks. DICOM header age is rounded to 5 years and PatientID/StudyInstanceUID were anonymized per series at challenge-era sites (group by PatientGroupID/StudyGroupID). Checked against the downloaded files on 2026-12-26: dataset.csv has 5,041 series, 3,251 PatientGroupID, 3,996 StudyGroupID and 21 Site_ID values; the header PatientID / StudyInstanceUID give 4,776 / 4,889 distinct values because they are series-level at SITE_01-SITE_18 (README). Header sample (one file per series): every series is RLE Lossless; 322 are Enhanced MR multi-frame objects; vendors Siemens, GE, Philips, Canon/Toshiba and Hitachi; MR at 1.5T and 3T (a few 1.2T).",
       "label_source": [
         "clinical-record",
         "radiologist-multi",
@@ -2010,6 +2013,11 @@
         "label": "RSNA MIRA (official download)",
         "url": "https://mira.rsna.org/dataset/7"
       }
+    ],
+    "n_studies": 3996,
+    "field_strength": [
+      "1.5T",
+      "3T"
     ]
   },
   {
@@ -2528,7 +2536,7 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": "~3,000 CT studies; Kaggle copy 343.51 GB (MIRA size not stated)",
+    "size": "~3,000 CT studies; download 203.32 GB zip via MIRA (343.51 GB unpacked, same as the Kaggle copy): 2,019 training + 3 example test studies",
     "n_studies": 2019,
     "label_types": [
       "image-level-class",
@@ -2536,7 +2544,7 @@
       "bounding-box"
     ],
     "segmentation": true,
-    "segmentation_detail": "vertebral-level masks for a subset; fracture presence/level labels",
+    "segmentation_detail": "vertebral-level masks (C1-C7, T1-T12) for 87 training studies; fracture presence/level labels",
     "paired_text": false,
     "paired_text_detail": null,
     "conditions": [
@@ -2578,11 +2586,12 @@
         "classification",
         "detection"
       ],
-      "file_structure": "CT scans stored as DICOM slices under train_images/<StudyInstanceUID>/<slice>.dcm (one folder per study); study-level and per-vertebra binary fracture labels in train.csv; per-study vertebra segmentation masks provided as NIfTI (.nii) files in the segmentations/ folder for a subset; slice-level fracture bounding boxes in train_bounding_boxes.csv.",
+      "file_structure": "CT scans stored as DICOM slices under train_images/<StudyInstanceUID>/<slice>.dcm (one folder per study, no series level; 2,019 studies, 711,601 files) and test_images/ (3 example studies, 1,318 files); study-level and per-vertebra binary fracture labels in train.csv; per-study vertebra segmentation masks provided as NIfTI (.nii) files in the segmentations/ folder for a subset (87 files, 512x512, uint8 or uint16); slice-level fracture bounding boxes in train_bounding_boxes.csv.",
       "splits": "~2,019 training studies with public labels; test set images are held out/hidden with no public labels; no official validation split.",
-      "extra": "Segmentation (vertebral-level) masks are provided for only a small subset (~87 studies) and bounding-box fracture annotations only for a subset of training studies, so pixel-level and localization supervision is far sparser than the study-level fracture labels; some scans were defaced for privacy.",
+      "extra": "Segmentation (vertebral-level) masks are provided for only a small subset (87 studies) and bounding-box fracture annotations only for a subset of training studies, so pixel-level and localization supervision is far sparser than the study-level fracture labels; some scans were defaced for privacy. Checked against the downloaded files on 2026-12-26: one study, one series and one patient ID per folder (2,019 each); test.csv lists only the 3 example test studies. Header sample (one file per study): Modality, SOPClassUID and Manufacturer are empty in every study; transfer syntaxes Explicit VR Little Endian, JPEG Lossless or Implicit VR Little Endian; 512x512; slice thickness 0.49-1 mm (median 0.625).",
       "third_party_processing": "unclear",
-      "third_party_note": "RSNA MIRA Dataset Research Use Agreement v2.0 (2025-11-05), read 2026-11-20: research use only; clause 4 bars distributing, publishing or reproducing a copy to others without RSNA's written permission, clause 5 bars sharing the download link, clause 6 bars derivative works, and the closing paragraph says users may not 'retransmit, distribute, publish, commercially exploit or otherwise transfer any material'. No clause names cloud or API services. The older RSNA AI-Challenge-Data wiki wording allowed redistribution with citation; Kaggle copies follow the competition rules."
+      "third_party_note": "RSNA MIRA Dataset Research Use Agreement v2.0 (2025-11-05), read 2026-11-20: research use only; clause 4 bars distributing, publishing or reproducing a copy to others without RSNA's written permission, clause 5 bars sharing the download link, clause 6 bars derivative works, and the closing paragraph says users may not 'retransmit, distribute, publish, commercially exploit or otherwise transfer any material'. No clause names cloud or API services. The older RSNA AI-Challenge-Data wiki wording allowed redistribution with citation; Kaggle copies follow the competition rules.",
+      "dicom_headers": "partially-anonymized"
     },
     "links": [
       {
@@ -5543,7 +5552,7 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": "7,279 CTPA studies (public training set); download 533.68 GB zip via MIRA/AWS (Kaggle copy 980.24 GB)",
+    "size": "7,279 labelled CTPA studies (public training set) + 650 unlabelled test studies; download 533.68 GB zip via MIRA/AWS (980.24 GB unpacked, same as the Kaggle copy)",
     "n_studies": 7279,
     "label_types": [
       "image-level-class"
@@ -5593,8 +5602,8 @@
         "Keys: StudyInstanceUID (exam), SeriesInstanceUID, SOPInstanceUID (slice)",
         "PE present/absent"
       ],
-      "file_structure": "DICOM images are stored as train/<StudyInstanceUID>/<SeriesInstanceUID>/<SOPInstanceUID>.dcm, and every label lives in a single train.csv with one row per slice keyed by those three UID columns (the exam-level labels are repeated across all slices of a study); there are no mask/RTSTRUCT/NIfTI files.",
-      "extra": "Despite the 'segmentation'/PE-annotation framing, the data contains NO pixel masks or bounding boxes: PE is annotated only as a per-slice binary flag (pe_present_on_image) plus 13 exam-level multilabel attributes, and the competition metric enforces a label-consistency hierarchy between the slice-level and exam-level labels; the test set labels are hidden.",
+      "file_structure": "DICOM images are stored as train/<StudyInstanceUID>/<SeriesInstanceUID>/<SOPInstanceUID>.dcm (7,279 studies, one series each, 1,790,594 files; 63-1,083 slices per series) and test/ in the same layout (650 studies, 146,853 files), and every label lives in a single train.csv with one row per slice keyed by those three UID columns (the exam-level labels are repeated across all slices of a study); test.csv has only the three UID columns and sample_submission.csv the 'id'/'label' pairs; there are no mask/RTSTRUCT/NIfTI files.",
+      "extra": "Despite the 'segmentation'/PE-annotation framing, the data contains NO pixel masks or bounding boxes: PE is annotated only as a per-slice binary flag (pe_present_on_image) plus 13 exam-level multilabel attributes, and the competition metric enforces a label-consistency hierarchy between the slice-level and exam-level labels; the test set labels are hidden. Checked against the downloaded files on 2026-12-26: the MIRA zip holds train/ (7,279 studies) and the 650-study test image set without labels. Header sample (one file per series, all 7,929): CT, 512x512, Implicit or Explicit VR Little Endian or JPEG Lossless; PatientID and Manufacturer are empty and SOPClassUID is not a standard UID in every series, so studies cannot be grouped by patient.",
       "label_source": [
         "radiologist-single",
         "radiologist-consensus"
@@ -5605,7 +5614,7 @@
         "study"
       ],
       "reference_standard": "Expert radiologist reads of CTPA (no clinical or pathology confirmation)",
-      "dicom_headers": null,
+      "dicom_headers": "partially-anonymized",
       "third_party_processing": "unclear",
       "third_party_note": "RSNA MIRA Dataset Research Use Agreement v2.0 (2025-11-05), read 2026-11-20: research use only; clause 4 bars distributing, publishing or reproducing a copy to others without RSNA's written permission, clause 5 bars sharing the download link, clause 6 bars derivative works, and the closing paragraph says users may not 'retransmit, distribute, publish, commercially exploit or otherwise transfer any material'. No clause names cloud or API services. The older RSNA AI-Challenge-Data wiki wording allowed redistribution with citation; Kaggle copies follow the competition rules."
     },
@@ -7677,7 +7686,7 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": "~1000 patients (789 gated + 214 non-gated); 28.87 GB (55,165 files on Redivis)",
+    "size": "~1000 patients (789 gated + 214 non-gated); Redivis v1.0 download: 789 gated scans in 787 patient folders and 213 non-gated scan folders; 28.86 GB in 55,165 files",
     "n_studies": 1003,
     "label_types": [
       "mask",
@@ -7722,8 +7731,8 @@
         "Companion per-scan coronary calcium / Agatston scores stored in scores.xlsx",
         "calcium score"
       ],
-      "file_structure": "Two subsets: Gated_release_final/ holds gated coronary CT as DICOM under patient/<id>/<series>/*.dcm with matching OsiriX Apple-plist-format XML contour annotations in calcium_xml/<id>.xml, plus a scores.xlsx; deidentified_nongated/<id>/ holds non-gated chest CT DICOMs with calcium scores but no segmentation XML.",
-      "extra": "Only the gated subset has the calcium-segmentation XML annotations; the non-gated subset provides calcium/Agatston scores only (no contour masks). Annotations are polygon contours in OsiriX plist XML that must be rasterized into masks (class values LAD=1, LCX=2, RCA=3, LCA=4); combined gated+non-gated identifiers total ~971. Patient and scan counts are not stated on the Stanford AIMI or Redivis pages (checked 2026-11-20); published figures differ between sources. The download moved to Redivis; the exact agreement text is shown only after sign-in.",
+      "file_structure": "Two subsets: Gated_release_final/ holds gated coronary CT as DICOM under patient/<id>/<series>/*.dcm with matching OsiriX Apple-plist-format XML contour annotations in calcium_xml/<id>.xml, plus a scores.xlsx; deidentified_nongated/<id>/ holds non-gated chest CT DICOMs with calcium scores but no segmentation XML. On Redivis (v1.0) the files come as two tables: 'gated' = patient/<id>/<series>/*.dcm (40,297 DICOM) plus calcium_xml/<id>.xml, and 'non-gated' = <id>/<series>/*.dcm (14,415 DICOM; 2 scans without a series folder) plus scores.xlsx, so the calcium-score sheet sits with the non-gated table.",
+      "extra": "Only the gated subset has the calcium-segmentation XML annotations; the non-gated subset provides calcium/Agatston scores only (no contour masks). Annotations are polygon contours in OsiriX plist XML that must be rasterized into masks (class values LAD=1, LCX=2, RCA=3, LCA=4); combined gated+non-gated identifiers total ~971. Patient and scan counts are not stated on the Stanford AIMI or Redivis pages (checked 2026-11-20); published figures differ between sources; the Redivis v1.0 files have 789 gated scans (787 patient folders) and 213 non-gated scans. The download moved to Redivis; the exact agreement text is shown only after sign-in. Checked against the downloaded files on 2026-12-26: both tables are uncompressed CT (Explicit VR Little Endian, 512x512); gated scans are Siemens (774 patients) or GE (9), slice thickness 2.5-3 mm; non-gated scans come from Siemens, GE, Canon/Toshiba, Hitachi and Philips scanners, slice thickness 1-5 mm.",
       "label_readers": null,
       "label_unit": [
         "lesion",
@@ -7738,6 +7747,9 @@
         "label": "Redivis (download, v1.0)",
         "url": "https://stanford.redivis.com/datasets/1vm9-30b7p5srg"
       }
+    ],
+    "tags": [
+      "multi-vendor"
     ]
   },
   {
@@ -10473,7 +10485,7 @@
       "TXT"
     ],
     "preprocessing": [
-      "registered-resampled"
+      "8-bit-windowed"
     ],
     "images_included": true,
     "raw_image": false,
@@ -10486,7 +10498,7 @@
       "mask"
     ],
     "segmentation": true,
-    "segmentation_detail": null,
+    "segmentation_detail": "MedSAM2 human-in-the-loop lesion masks for all 3,984 phase volumes (one per image, same grid), added in the March 2025 Hugging Face release",
     "paired_text": false,
     "paired_text_detail": null,
     "conditions": [
@@ -10518,10 +10530,10 @@
       "benchmark",
       "challenge"
     ],
-    "license": null,
+    "license": "CC BY-NC 4.0 (GitHub README 'License'); the README 'Agreement' adds: noncommercial research only; no further copying, publishing or distribution except internal use at a single site",
     "license_id": "CC-BY-NC",
     "commercial_use": "prohibited",
-    "access": "request",
+    "access": "open",
     "host": "GitHub (LMMMEng)",
     "url": "https://github.com/LMMMEng/LLD-MMRI-Dataset",
     "description": "Multi-phase liver MRI for focal liver lesion diagnosis with per-lesion class labels and bounding boxes.",
@@ -10535,15 +10547,21 @@
         "Class - Intrahepatic cholangiocarcinoma / ICC (malignant)",
         "Class - Liver metastases (malignant)",
         "Class - Hepatocellular carcinoma / HCC (malignant)",
-        "Each case has 8 co-registered MRI phases: T2WI, DWI, T1 In Phase, T1 Out Phase, C-pre (non-contrast), C+A (arterial), C+V (venous), C+Delay (delayed)",
+        "Each case has 8 MRI phases, each on its own voxel grid (not co-registered): T2WI, DWI, T1 In Phase, T1 Out Phase, C-pre (non-contrast), C+A (arterial), C+V (venous), C+Delay (delayed)",
         "Per-lesion 3D bounding boxes plus lesion category, stored in Annotation.json (also holds true voxel spacing)",
         "March 2025 update adds pixel-wise segmentation masks (available via Hugging Face)",
         "7-class lesion diagnosis"
       ],
-      "file_structure": "Per-case folders (e.g. images/MR-a/) each hold the 8 phases as separate compressed NIfTI files (T2WI.nii.gz, In Phase.nii.gz, Out Phase.nii.gz, C-pre.nii.gz, C+A.nii.gz, C+V.nii.gz, C+Delay.nii.gz, DWI.nii.gz); an Annotation.json stores spacing + bounding-box + category info, and plain-text label files map case names to integer class ids.",
+      "file_structure": "Per-case folders (e.g. images/MR-a/) each hold the 8 phases as separate compressed NIfTI files (T2WI.nii.gz, In Phase.nii.gz, Out Phase.nii.gz, C-pre.nii.gz, C+A.nii.gz, C+V.nii.gz, C+Delay.nii.gz, DWI.nii.gz); an Annotation.json stores spacing + bounding-box + category info, and plain-text label files map case names to integer class ids. The Hugging Face copy (wanglab/LLD-MMRI-MedSAM2) is flat: images/ with 3,984 NIfTI (498 cases x 8 phases; file names give the case and the phase), labels/ with 3,984 MedSAM2 lesion masks on the same grids, and LLD_MMRI_Annotation.json.",
       "splits": "316 training / 78 validation / 104 test cases (498 total); training labels released, validation/test labels initially withheld for the LLD-MMRI2023 challenge.",
-      "extra": "Distributions include full-volume data, lesion bounding boxes, and pre-cropped lesion patches; released under CC BY-NC 4.0 for noncommercial research only."
-    }
+      "extra": "Distributions include full-volume data, lesion bounding boxes, and pre-cropped lesion patches; released under CC BY-NC 4.0 for noncommercial research only. Checked against the downloaded files on 2026-12-26: Hugging Face copy at revision b7e8da5 (not gated; 7,971 files, 18.7 GB, sha256 verified; the GitHub README now links it, OneDrive and Baidu for download). Images are uint8; in none of the 498 cases do the 8 phases share one matrix (19 in-plane sizes, 16-106 slices, spacing 0.63-1.94 mm in-plane and 2-11 mm between slices), and the LLD-MMRI2023 preprocessing code crops each phase with its own box. The OneDrive/Baidu copies were not checked."
+    },
+    "links": [
+      {
+        "label": "Hugging Face (images + MedSAM2 masks; first download link on GitHub)",
+        "url": "https://huggingface.co/datasets/wanglab/LLD-MMRI-MedSAM2"
+      }
+    ]
   },
   {
     "id": "ct-colonography",
@@ -15601,7 +15619,7 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": "23,248 CTPA studies / 19,402 patients with reports and EHR; 2.13 TB in 23,254 files on Redivis (one per CTPA)",
+    "size": "23,248 CTPA studies / 19,402 patients with reports and EHR; Redivis v1.0 image table: 23,254 files, 2.12 TB (23,248 NIfTI volumes, one per CTPA, + 6 index TSV files)",
     "n_subjects": 19402,
     "n_studies": 23248,
     "label_types": [
@@ -15652,9 +15670,9 @@
         "Label values are True / False / Censored (censored for time-to-event outcomes without complete follow-up)",
         "No pixel-level segmentation or bounding-box annotations; labels are study-level classification/outcome targets"
       ],
-      "file_structure": "CTPA scans distributed as anonymized DICOM; a master cohort CSV holds demographics and all study-level labels; radiology report impression sections in CSV; and linked structured EHR (OMOP/FEMR) as gzipped CSV files, all linked by patient/study identifiers.",
+      "file_structure": "Redivis v1.0 image table ('full'): one gzip NIfTI per CTPA study (23,248 files: 23,240 .nii.gz and 8 named *.gstmp) plus 6 TSV index files; a 'sample' table has 100 volumes; the paper describes the CTPA release as anonymized DICOM. A master cohort CSV holds demographics and all study-level labels; radiology report impression sections in CSV; and linked structured EHR (OMOP/FEMR) as gzipped CSV files, all linked by patient/study identifiers.",
       "splits": "Train 18,945 studies (15,789 patients), Validation 1,089 studies (913 patients), Test 3,214 studies (2,700 patients); total ~23,248 CTPA studies from 19,402 patients.",
-      "extra": "Multimodal dataset (CT + radiology reports + longitudinal structured EHR with 225M+ events); PE diagnosis labels are automatically extracted from reports rather than expert-annotated per-image, and prognosis labels use a Censored value for incomplete follow-up. Per the paper (arXiv 2311.10798), CTPA is released as DICOM with only 10 header tags kept (InstanceNumber, ImagePositionPatient, PixelSpacing, RescaleIntercept, RescaleSlope, WindowCenter, WindowWidth, Manufacturer, PhotometricInterpretation, SliceThickness) - no SeriesDescription or contrast tags; slices with burned-in patient information were removed. Distribution format: the Redivis v1.0 file index lists 23,254 files totalling 2.13 TB, one per CTPA (Redivis API, 2026-11-21), and the Files tab showed .nii.gz volumes on 2026-11-20; the paper describes DICOM with a reduced header set, so re-check the format before relying on DICOM headers.",
+      "extra": "Multimodal dataset (CT + radiology reports + longitudinal structured EHR with 225M+ events); PE diagnosis labels are automatically extracted from reports rather than expert-annotated per-image, and prognosis labels use a Censored value for incomplete follow-up. Per the paper (arXiv 2311.10798), CTPA is released as DICOM with only 10 header tags kept (InstanceNumber, ImagePositionPatient, PixelSpacing, RescaleIntercept, RescaleSlope, WindowCenter, WindowWidth, Manufacturer, PhotometricInterpretation, SliceThickness) - no SeriesDescription or contrast tags; slices with burned-in patient information were removed. Checked against the downloaded files on 2026-12-26: the Redivis v1.0 images are NIfTI only (no DICOM headers): 23,248 int16 volumes, 512x512 (one 1024x1024), 2-904 slices, in-plane spacing 0.29-1.04 mm, slice spacing median 1 mm; 13 volumes have a 4th dimension of 2 and at least one header has an implausible slice spacing. Eight volumes are named with a .gstmp suffix (Google Cloud Storage upload temp names); 2 of these 8 are truncated or corrupt gzip streams as served (the downloaded bytes match the Redivis index).",
       "label_source": [
         "nlp-report",
         "clinical-record"
@@ -16633,10 +16651,10 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": "25,494 abdominal/pelvic CT scans from 18,317 patients",
+    "size": "25,494 abdominal/pelvic CT scans from 18,317 patients per the release README; merlin_data/ holds 25,489 NIfTI volumes (reports_final.xlsx: 25,494 rows / 25,489 scan IDs)",
     "n_subjects": 18317,
-    "n_studies": 25494,
-    "n_images": 25494,
+    "n_studies": 25489,
+    "n_images": 25489,
     "label_types": [
       "report",
       "image-level-class",
@@ -16682,16 +16700,16 @@
         "Released: free-text 'Findings' section of the radiology report for each of the 25,494 scans (reports_final.xlsx), with per-scan train/validation/test split and few-shot flag",
         "Released: zero-shot findings labels (zero_shot_findings_disease_cls.csv), made by regex matching of positive/negative prompts on the Findings text: 1 = positive, 0 = explicitly negated, -1 = not mentioned; the paper evaluates 30 radiologist-selected findings, e.g. ascites, pleural effusion, splenomegaly, appendicitis, lymphadenopathy, free air, metastatic disease, abdominal aortic aneurysm, prostatomegaly, anasarca",
         "Released: multi-disease 5-year prediction labels for a subset of the test set (five_years_disease_task.csv; merlin_split column)",
-        "Released: per-scan metadata (metadata.csv): age, gender, race; CT phase, manufacturer, manufacturer model, kVp, slice thickness, tube current",
+        "Released: per-scan metadata (metadata.csv): age, gender, race; contrast, CT phase, manufacturer, manufacturer model, kVp, slice thickness, tube current",
         "Released (supplementary, Hugging Face): automated TotalSegmentator multi-label anatomical segmentations, labels 1\u2013117 mapped in labels.json, for 23,496 scans",
         "Paper only, not among the released files: EHR ICD-9/ICD-10 diagnosis codes (2,995,293 assigned / 16,553 unique) mapped through PheWAS Phecodes to 1,692 phenotypes (692 used for evaluation); documentation/phenotypes.csv in the GitHub repo is only the phecode vocabulary (phecode, phecode_str)",
         "report-derived findings labels (1 positive / 0 negated / -1 not mentioned)",
         "5-year multi-disease prediction labels (test-set subset)",
         "metadata (age, gender, race, CT phase, scanner, kVp, slice thickness, tube current)"
       ],
-      "file_structure": "merlinabdominalctdataset/ is downloaded with AzCopy from a secure Azure Blob URL issued after DUA approval. It contains: merlin_data/ (25,494 CT volumes as NIfTI .nii, one per exam, named by accession ID; for each exam the DICOM series with the largest slice count was kept, converted to NIfTI, compressed and de-identified); reports_final.xlsx (Findings-section report text, train/validation/test split and few-shot flag per scan); zero_shot_findings_disease_cls.csv (regex-derived findings labels: 1 positive, 0 negated, -1 not mentioned); five_years_disease_task.csv (multi-disease 5-year prediction labels, with a merlin_split column); metadata.csv (age, gender, race; phase, manufacturer, manufacturermodelname, kvp, slicethickness, ma/xraytubecurrent). Supplementary files on the stanfordmimi/Merlin Hugging Face model repo: Merlin_Embeddings.zip (1.45 GiB; one 2048-d MONAI MetaTensor .pt per exam, named by accession ID) and merlin-segmentations.zip (11.7 GB; TotalSegmentator multi-label .nii.gz for 23,496 scans, labels 1\u2013117, labels.json).",
+      "file_structure": "merlinabdominalctdataset/ is downloaded with AzCopy from a secure Azure Blob URL issued after DUA approval. It contains: merlin_data/ (25,489 CT volumes as gzip NIfTI .nii.gz, one per exam, named by accession ID; for each exam the DICOM series with the largest slice count was kept, converted to NIfTI, compressed and de-identified); reports_final.xlsx (Findings-section report text, train/validation/test split and few-shot flag per scan); zero_shot_findings_disease_cls.csv (regex-derived findings labels: 1 positive, 0 negated, -1 not mentioned); five_years_disease_task.csv (multi-disease 5-year prediction labels, with a merlin_split column); metadata.csv (11 columns: study id, Age, Gender, Race, contrast, manufacturer, manufacturermodelname, kvp, slicethickness, xraytubecurrent, phase; 25,414 rows). Supplementary files on the stanfordmimi/Merlin Hugging Face model repo: Merlin_Embeddings.zip (1.45 GiB; one 2048-d MONAI MetaTensor .pt per exam, named by accession ID) and merlin-segmentations.zip (11.7 GB; TotalSegmentator multi-label .nii.gz for 23,496 scans, labels 1\u2013117, labels.json).",
       "splits": "Per-scan train/validation/test assignment (and a few-shot-experiment flag) is provided in reports_final.xlsx. Paper cohort: 60/20/20 split by patient, 15,331 train / 5,060 validation / 5,137 test CTs (25,528 total, vs 25,494 scans in the public release, so released split counts may differ slightly). The five-year disease-prediction task uses only part of the test set, split further in the merlin_split column of five_years_disease_task.csv. The external test cohorts from other institutions used in the paper are not part of this release.",
-      "extra": "Release announced on 23 Sep 2025 in the StanfordMIMI/Merlin README and documentation/download.md (commit 2d3409c); CT images and reports are hosted by the Stanford AIMI Center under a data-use agreement. The paper was posted to arXiv in June 2024 (2406.06512) and published in Nature in 2026 (doi:10.1038/s41586-026-10181-8). The EHR ICD codes and the phenotype labels derived from them via PheWAS Phecodes, used in the paper, are not among the files listed in the official download documentation. Zero-shot findings labels are regex-derived from report text, so -1 (not mentioned) can hide true positives or negatives. The supplementary Merlin_Embeddings.zip and TotalSegmentator merlin-segmentations.zip are hosted on the stanfordmimi/Merlin Hugging Face model repository. Merlin Plus (MICCAI 2026; huggingface.co/datasets/AbdomenAtlas/MerlinPlus, github.com/MrGiovanni/MerlinPlus) is a separate derivative that adds radiologist-created tumor masks across 9 organs, AI-generated organ/sub-structure masks, and longitudinal metadata (patient IDs and scan dates) for the Merlin scans; it requires the original Merlin images from Stanford AIMI.",
+      "extra": "Release announced on 23 Sep 2025 in the StanfordMIMI/Merlin README and documentation/download.md (commit 2d3409c); CT images and reports are hosted by the Stanford AIMI Center under a data-use agreement. The paper was posted to arXiv in June 2024 (2406.06512) and published in Nature in 2026 (doi:10.1038/s41586-026-10181-8). The EHR ICD codes and the phenotype labels derived from them via PheWAS Phecodes, used in the paper, are not among the files listed in the official download documentation. Zero-shot findings labels are regex-derived from report text, so -1 (not mentioned) can hide true positives or negatives. The supplementary Merlin_Embeddings.zip and TotalSegmentator merlin-segmentations.zip are hosted on the stanfordmimi/Merlin Hugging Face model repository. Merlin Plus (MICCAI 2026; huggingface.co/datasets/AbdomenAtlas/MerlinPlus, github.com/MrGiovanni/MerlinPlus) is a separate derivative that adds radiologist-created tumor masks across 9 organs, AI-generated organ/sub-structure masks, and longitudinal metadata (patient IDs and scan dates) for the Merlin scans; it requires the original Merlin images from Stanford AIMI. Checked against the downloaded files on 2026-12-26: the Azure container (2.97 TB) has 25,489 volumes and 5 table/README files, and publishes an MD5 only for those 5 files. All volumes are int16 3D, 512x512, 31-1,460 slices (median 403), 5.56 TB decompressed, at native spacing (in-plane 0.24-0.98 mm, slice 0.5-5 mm in a 3,000-volume sample). reports_final.xlsx repeats a few scan IDs; metadata.csv has no row for 77 scans.",
       "label_source": [
         "nlp-report",
         "model-generated"
@@ -21563,7 +21581,11 @@
     "host": "MIDRC (University of Chicago / Gen3 data commons)",
     "url": "https://www.midrc.org/",
     "description": "MIDRC is an open federated data commons of DICOM chest radiograph and CT (and expanding MRI/oncology) imaging studies with clinical metadata, accessible to registered researchers via the Gen3 data portal under a data use agreement.",
-    "enriched": "2026-11-21"
+    "enriched": "2026-11-21",
+    "details": {
+      "file_structure": "Objects in the Gen3 data commons (data.midrc.org) are mostly one ZIP per DICOM series, stored without compression (a 1,200-zip sample: every member a .dcm stored uncompressed, 1-1,112 files per zip); some objects are single .dcm, .txt or .json files, and annotation objects are gzip NIfTI. Bulk download uses the gen3-client CLI (download-multiple) with a manifest JSON of object GUIDs, exported from the portal's Explorer or built from the Gen3 API (e.g. by LOINC code), and an API key from the portal profile.",
+      "extra": "Checked on downloads made 2026-11-25 and 2026-12-08 (selected CT angiography and open MR cohorts, not the whole commons): the portal API key is valid for 30 days; a small fraction of objects returned HTTP 404 (including 2,510 annotation NIfTI files of the open MR cohorts), and the catalogue md5 of about 3% of the CT objects was stale while the zips themselves passed CRC checks."
+    }
   },
   {
     "id": "parse2022",
@@ -25203,9 +25225,9 @@
         "pancreatic tumor labels",
         "radiology reports"
       ],
-      "file_structure": "Per-case folders named PanTS_XXXXXXXX: CT image as ImageTr|ImageTe/<case>/ct.nii.gz, a radiology report as ReportTr|ReportTe/<case>/report.pdf, and voxel-wise segmentations as LabelTr|LabelTe/<case>/segmentations/<structure>.nii.gz (one separate binary NIfTI mask per structure, e.g. pancreatic_lesion.nii.gz, aorta.nii.gz), with a top-level metadata.xlsx.",
+      "file_structure": "Per-case folders named PanTS_XXXXXXXX: CT image as ImageTr|ImageTe/<case>/ct.nii.gz, a radiology report as ReportTr|ReportTe/<case>/report.pdf, and voxel-wise segmentations as LabelTr|LabelTe/<case>/segmentations/<structure>.nii.gz (one separate binary NIfTI mask per structure, e.g. pancreatic_lesion.nii.gz, aorta.nii.gz), with a top-level metadata.xlsx. The Hugging Face repository BodyMaps/PanTSMini (revision 3b1cd61, downloaded 2026-12-08) holds only the CT images and metadata.xlsx: 10 tar.gz archives (PanTSMini_ImageTr_* x9 for IDs 1-9000, PanTSMini_ImageTe_* x1 for 9001-9901; 345.7 GB) that unpack to PanTS_<8 digits>/ct.nii.gz without an ImageTr/ImageTe level; the masks are a separate download (download_PanTS_label.sh with PanTSMini_Label.tar.gz), and no reports are in that repository.",
       "splits": "Official splits: PanTS-tr (training) = 9,000 volumes (IDs from PanTS_00000001); PanTS-te (in-distribution test) = 901 volumes (IDs from PanTS_00009001). The paper also cites external out-of-distribution test sets (UCSF, Polish, Peking University, RSNA) and a full corpus of 36,390 CT volumes from 145 centers.",
-      "extra": "Labels are distributed as one binary mask file per anatomical structure rather than a single multi-label volume; the integer values above come from the official class_map_abdomenatlas_pants map. The 24 'surrounding structures' = the 28 classes minus pancreas, pancreas_body/head/tail subregions, and the pancreatic_lesion tumor. Known label issues reported on the project's GitHub tracker: cases labelled non-contrast that are contrast-enhanced (issue #5, acknowledged by the maintainers), image/mask affine mismatches and tumour flags without masks (issue #4), and reports shifted by one row for a range of IDs (issue #16): https://github.com/MrGiovanni/PanTS/issues ."
+      "extra": "Labels are distributed as one binary mask file per anatomical structure rather than a single multi-label volume; the integer values above come from the official class_map_abdomenatlas_pants map. The 24 'surrounding structures' = the 28 classes minus pancreas, pancreas_body/head/tail subregions, and the pancreatic_lesion tumor. Known label issues reported on the project's GitHub tracker: cases labelled non-contrast that are contrast-enhanced (issue #5, acknowledged by the maintainers), image/mask affine mismatches and tumour flags without masks (issue #4), and reports shifted by one row for a range of IDs (issue #16): https://github.com/MrGiovanni/PanTS/issues . Checked against the downloaded files on 2026-12-26: all 9,901 volumes are int16 NIfTI at native resolution (in-plane spacing 0.39-5 mm, slice spacing 0.36-10 mm with median 1.25; 1,898 distinct spacings; 8-1,060 slices)."
     },
     "links": [
       {
@@ -25744,8 +25766,8 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": "~4,700 patients (multiple CT series each); Kaggle copy 460.34 GB (MIRA size not stated)",
-    "n_studies": 4274,
+    "size": "~4,700 patients (multiple CT series each); the download (MIRA zip 335.73 GB, 460.34 GB unpacked, same as the Kaggle copy) is the public training set: 3,147 patients / 4,711 series; the hidden test set is not included",
+    "n_studies": 3147,
     "label_types": [
       "image-level-class",
       "mask"
@@ -25807,8 +25829,8 @@
         "active extravasation (healthy/injury)",
         "any-injury label"
       ],
-      "file_structure": "CT volumes are DICOM slices under train_images/{patient_id}/{series_id}/{instance_number}.dcm; patient-level targets are in train.csv, slice-level positive-injury flags in image_level_labels.csv, and per-series metadata (aortic_hu, incomplete_organ) in train_series_meta.csv, while voxel-wise organ segmentation masks are supplied as one NIfTI (.nii) file per series in segmentations/ for only a subset of series.",
-      "extra": "This is a hidden-test code competition (test set not distributed); there is no official train/val split, and the segmentation masks and slice-level injury labels cover only a subset of the training series rather than all of them.",
+      "file_structure": "CT volumes are DICOM slices under train_images/{patient_id}/{series_id}/{instance_number}.dcm (3,147 patients, 4,711 series, 41-1,727 slices per series) and test_images/ (3 one-slice placeholder series); per-series metadata (aortic_hu, incomplete_organ) in train_series_meta.csv; DICOM tags of every image in train_dicom_tags.parquet / test_dicom_tags.parquet; voxel-wise organ segmentation masks as one NIfTI (.nii) file per series in segmentations/ (206 series; float32 or uint16; not in the DICOM orientation). The MIRA zip has the patient-level targets and slice-level injury flags as train_<n>.csv and image_level_labels_<n>.csv at the top level, keeps the Kaggle-era train.csv and image_level_labels.csv in deprecated_files/, and adds a demographics CSV (patient_id, Age, Sex) covering all 3,147 patients.",
+      "extra": "This is a hidden-test code competition (test set not distributed); there is no official train/val split, and the segmentation masks and slice-level injury labels cover only a subset of the training series rather than all of them. Checked against the downloaded files on 2026-12-26: one StudyInstanceUID per patient. Header sample (one file per series, all 4,711): every series is RLE Lossless (as the RSNA wiki says); Modality, SOPClassUID and Manufacturer are empty; 512x512 in 4,539 series and 512xN in the rest; slice thickness 0.5-5 mm.",
       "label_source": [
         "clinical-record",
         "radiologist-multi",
@@ -25822,7 +25844,7 @@
         "voxel"
       ],
       "reference_standard": "Radiologist consensus/majority (AAST-based grades), not surgical confirmation",
-      "dicom_headers": null,
+      "dicom_headers": "partially-anonymized",
       "third_party_processing": "unclear",
       "third_party_note": "RSNA MIRA Dataset Research Use Agreement v2.0 (2025-11-05), read 2026-11-20: research use only; clause 4 bars distributing, publishing or reproducing a copy to others without RSNA's written permission, clause 5 bars sharing the download link, clause 6 bars derivative works, and the closing paragraph says users may not 'retransmit, distribute, publish, commercially exploit or otherwise transfer any material'. No clause names cloud or API services. The older RSNA AI-Challenge-Data wiki wording allowed redistribution with citation; Kaggle copies follow the competition rules."
     },
@@ -25839,7 +25861,8 @@
         "label": "RSNA MIRA (official download)",
         "url": "https://mira.rsna.org/dataset/5"
       }
-    ]
+    ],
+    "n_subjects": 3147
   },
   {
     "id": "advanced-mri-breast-lesions",
@@ -45942,9 +45965,9 @@
         "Liver segmentation \u2014 whole-liver binary masks (0 = background, 1 = liver) stored as DICOM stacks matching image dimensions, for 310 series across 95 patients on 4 series types: axial in-phase, axial opposed-phase, axial precontrast fat-sat T1w, portal-venous fat-sat T1w",
         "series-type classification (17 classes)"
       ],
-      "file_structure": "Two archives: Series_Classification.zip (2,146 series / 105 subjects + SeriesClassificationKey.csv, SequenceTypes.csv) and Segmentation.zip (310 series / 95 subjects + SegmentationKey.csv); segmentation cases organized by DLDS patient ID \u2192 series number \u2192 image/ and mask/ DICOM subfolders.",
+      "file_structure": "Six files on the Zenodo record: Series_Classification.zip (15.5 GB; <subject>/<series>/ with 113,280 .dicom files for 2,146 series of 105 subjects), Segmentation.zip (3.0 GB; <subject>/<series>/ with image/ and mask/ DICOM subfolders for 310 series of 95 subjects, 43,988 .dicom files), SeriesClassificationKey.csv (DLDS, Series, Label; 2,146 rows), SegmentationKey.csv (DLDS, Series, Label; 310 rows), SequenceTypes.csv (Label, Series Description; 17 rows) and DLDS_README.txt.",
       "splits": "No official split in v2; v1 withheld ~25% of labels/masks (26 DLDS IDs, listed in v2) so the original 75/25 train/test design can be reproduced.",
-      "extra": "Paper: Macdonald et al., Radiology: Artificial Intelligence 2023 (DOI 10.1148/ryai.220275); dataset DOI 10.5281/zenodo.7774566. Scanners: 96 Siemens / 9 GE; 54 exams at 1.5T, 51 at 3.0T. Companion dataset: Duke Spleen Data Set. The paper says all image metadata were de-identified with an in-house tool but does not say whether SeriesDescription was kept, so check before using headers for series-type labels.",
+      "extra": "Paper: Macdonald et al., Radiology: Artificial Intelligence 2023 (DOI 10.1148/ryai.220275); dataset DOI 10.5281/zenodo.7774566. Scanners: 96 Siemens / 9 GE; 54 exams at 1.5T, 51 at 3.0T. Companion dataset: Duke Spleen Data Set. The paper says all image metadata were de-identified with an in-house tool but does not say whether SeriesDescription was kept, so check before using headers for series-type labels. Checked against the downloaded files on 2026-12-26: all six files match the Zenodo md5. Images use the .dicom extension and Implicit VR Little Endian; MagneticFieldStrength gives 54 subjects at 1.5T and 51 at 3.0T (as in the paper), but the Manufacturer tag is empty in every series, so the vendor is not recoverable from the headers.",
       "label_source": [
         "radiologist-single"
       ],
@@ -45953,7 +45976,7 @@
         "series",
         "voxel"
       ],
-      "dicom_headers": null,
+      "dicom_headers": "partially-anonymized",
       "third_party_processing": "permitted",
       "third_party_note": "Per the catalog license CC BY-NC-ND 4.0 (non-commercial, no derivatives); no API-specific clause."
     }
@@ -45997,7 +46020,7 @@
     ],
     "images_included": true,
     "raw_image": true,
-    "size": ">5,000 knee MRI exams (train: 4,407 studies / 24,371 series / 819,078 DICOM files)",
+    "size": ">5,000 knee MRI exams (train: 4,407 studies / 24,371 series / 819,078 DICOM files); Kaggle zip 265.0 GB, 569.8 GB unpacked",
     "n_studies": 4407,
     "n_images": 819078,
     "label_types": [
@@ -46007,7 +46030,7 @@
     "segmentation": false,
     "segmentation_detail": null,
     "paired_text": true,
-    "paired_text_detail": "Free-text radiology reports in 12 languages for 4,349 of 4,407 training studies (weak supervision); only 58 training studies carry gold labels",
+    "paired_text_detail": "Free-text radiology report in the Report column of train.csv for all 4,407 training studies (52-4,741 characters); the official page describes 12 languages; 58 training studies also carry gold labels",
     "conditions": [
       "acl tear",
       "mcl tear",
@@ -46036,7 +46059,8 @@
       "challenge",
       "benchmark",
       "multi-center",
-      "multilingual"
+      "multilingual",
+      "multi-vendor"
     ],
     "license": "Competition rules (research use; winning models open-sourced)",
     "license_id": "custom-DUA",
@@ -46048,16 +46072,20 @@
     "details": {
       "label_schema": [
         "12 study-level binary targets: ACL, MCL, medial meniscus, lateral meniscus, medial tibiofemoral OA, lateral OA, patellofemoral OA, joint effusion, synovitis, Baker's (popliteal) cyst, bone contusion, fracture",
-        "Gold labels (two MSK radiologists + adjudicator, severity-thresholded) for only 58 training studies; the other 4,349 studies have free-text radiology reports only",
+        "Gold labels (two MSK radiologists + adjudicator, severity-thresholded) for only 58 training studies; every training study (all 4,407) has a free-text radiology report",
         "Hidden test set annotated by expert MSK radiologists",
         "Series-level metadata: anatomical plane, Fluid_Sensitive and Fat_Suppression flags",
         "12 study-level binary abnormality labels",
         "series-level plane/sequence metadata"
       ],
-      "file_structure": "train.csv (StudyInstanceUID + 12 label columns for gold studies), train_series.csv / test_series.csv (series-level plane/sequence metadata), per-study radiology report text, DICOM folders organized study \u2192 series \u2192 slice, sample_submission.csv (12 probability columns).",
+      "file_structure": "train.csv (4,407 rows: StudyInstanceUID, Report and the 12 finding columns), train_series.csv / test_series.csv (series-level metadata: StudyInstanceUID, SeriesInstanceUID, Fluid_Sensitive, Fat_Suppression, Anatomical_Plane; 24,371 / 15 rows), test.csv and sample_submission.csv (12 probability columns); DICOM under train_series/<StudyInstanceUID>/<SeriesInstanceUID>/*.dcm (4,407 / 24,371 / 819,078) and test_series/ (3 example studies, 15 series, 557 files).",
       "splits": "Train: 4,407 studies (58 gold-labeled + 4,349 report-only). Hidden expert-annotated test set scored via Kaggle code-competition rerun (macro ROC-AUC over the 12 findings).",
-      "extra": "Launched Aug 5, 2026; final submission Oct 22, 2026; $77,000 prizes incl. a first-time efficiency track. Code competition \u2014 submissions run in offline Kaggle notebooks (\u22649 h). Sagittal 9,864 / coronal 8,609 / axial 5,898 training series."
-    }
+      "extra": "Launched Aug 5, 2026; final submission Oct 22, 2026; $77,000 prizes incl. a first-time efficiency track. Code competition \u2014 submissions run in offline Kaggle notebooks (\u22649 h). Sagittal 9,864 / coronal 8,609 / axial 5,898 training series. Checked against the downloaded files on 2026-12-26: the reports are a column of train.csv, not separate files. Header sample (one file from each of 8,000 random series, 3,849 studies): MR, Explicit VR Little Endian; vendors Siemens, Philips, GE, Canon/Toshiba and Hitachi; MagneticFieldStrength by study 1.5T 2,218, 3T 1,406, 1.0-1.2T 25; matrices mostly 256-1024; slice thickness 0.6-6 mm (median 3)."
+    },
+    "field_strength": [
+      "1.5T",
+      "3T"
+    ]
   },
   {
     "id": "uw-madison-gi-tract",
@@ -48882,7 +48910,8 @@
       "classification"
     ],
     "tags": [
-      "benchmark"
+      "benchmark",
+      "multi-vendor"
     ],
     "license": "VinDr-Multiphase Data Use Agreement (text not reviewed)",
     "license_id": "custom-DUA",
@@ -48897,7 +48926,7 @@
         "scan-level contrast phase (4 classes)"
       ],
       "splits": "830 scans training / 358 scans internal test (~70/30, per paper)",
-      "extra": "Paper: Dao et al., Med Phys 2022 (doi 10.1002/mp.15551; arXiv 2203.11206). Sources: Hospital 108 and Hanoi Medical University Hospital PACS. Access: sign the DUA and email it to VinBigData for a download link. The official page blocked automated fetching; counts and access come from the paper and search excerpts of the page.",
+      "extra": "Paper: Dao et al., Med Phys 2022 (doi 10.1002/mp.15551; arXiv 2203.11206). Sources: Hospital 108 and Hanoi Medical University Hospital PACS. Access: sign the DUA and email it to VinBigData; access came as a Google Drive folder shared with the requester's Google account (2026-12). The official page blocked automated fetching; counts and access come from the paper and search excerpts of the page. Checked against the downloaded files on 2026-12-26: 265 studies and 1,188 series as on the dataset page. Header sample (one file per series): CT, 512x512, 16-bit; JPEG 2000 lossless (684 series), Implicit VR Little Endian (482) or Explicit VR Little Endian (22); GE (233 studies) and Toshiba (32); slice thickness 0.5-5 mm (median 1.25).",
       "label_readers": "Two radiologists annotated remotely in VinDr Lab (per-scan reading scheme not stated)",
       "label_unit": [
         "series"
@@ -48905,7 +48934,8 @@
       "reference_standard": "Phase assigned visually by radiologists",
       "dicom_headers": null,
       "third_party_processing": "unclear",
-      "third_party_note": "Access only via a signed DUA that was not publicly readable; no verified clause on external services."
+      "third_party_note": "Access only via a signed DUA that was not publicly readable; no verified clause on external services.",
+      "file_structure": "Delivered after the signed DUA as a shared Google Drive folder: 11 zip archives and 1 CSV (86.5 GB). Unpacked: 11 top folders -> 265 study folders -> 1,188 series folders with 392,560 DICOM files (both .dcm and .dicom extensions occur); the CSV has one row per series (1,188 rows, 3 columns)."
     },
     "aliases": [
       "VinDr abdomen phases"

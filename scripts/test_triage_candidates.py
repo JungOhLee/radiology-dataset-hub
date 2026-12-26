@@ -48,6 +48,20 @@ def out(decision="add", confidence="high", **over):
 CAND = {"name": "New CT Set", "url": "https://zenodo.org/records/1234567", "source": "Zenodo"}
 
 
+def core(e):
+    """What the first (triage) call returns now: the entry without the schema v2 fields."""
+    return {k: v for k, v in e.items() if k not in t.V2_KEYS}
+
+
+def is_v2_call(kw):
+    return "decision" not in kw["output_config"]["format"]["schema"]["properties"]
+
+
+def v2_reply(kw):
+    """The second call's answer: the v2 fields of the default test entry."""
+    return {k: entry()[k] for k in t.V2_KEYS}
+
+
 class Schema(unittest.TestCase):
     def test_every_object_is_strict(self):
         def walk(x, path="root"):
@@ -95,6 +109,24 @@ class Schema(unittest.TestCase):
         self.assertNotIn("splits", e["details"])
         self.assertEqual(e["license_id"], "CC-BY")          # model's licence class kept when text is empty
         self.assertEqual(t.val.entry_errors(e, {e["id"]}), [])
+
+    def test_v2_fields_are_a_separate_schema(self):
+        # one schema with both was refused by the API ("compiled grammar is too large", 2026-12-05)
+        e = t.output_schema()["properties"]["entry"]["anyOf"][0]["properties"]
+        self.assertFalse(set(e) & set(t.V2_KEYS))
+        self.assertEqual(set(t.v2_schema()["properties"]), set(t.V2_KEYS))
+        self.assertLess(len(json.dumps(t.output_schema())), 7000)
+
+    def test_check_schemas_reports_a_refused_schema(self):
+        def factory():
+            def create(**kw):
+                if is_v2_call(kw):
+                    raise RuntimeError("400 The compiled grammar is too large")
+                return types.SimpleNamespace(stop_reason="max_tokens")
+            return types.SimpleNamespace(beta=types.SimpleNamespace(messages=types.SimpleNamespace(create=create)))
+        errs = t.check_schemas(factory, log=lambda *_: None)
+        self.assertEqual(len(errs), 1)
+        self.assertIn("v2 fields", errs[0])
 
     def test_enums_follow_validator(self):
         e = t.output_schema()["properties"]["entry"]["anyOf"][0]["properties"]
@@ -267,7 +299,7 @@ class Run(unittest.TestCase):
         outputs = list(outputs)
 
         def create(**kw):
-            o = outputs.pop(0)
+            o = v2_reply(kw) if is_v2_call(kw) else outputs.pop(0)
             usage = types.SimpleNamespace(input_tokens=tokens[0], output_tokens=tokens[1],
                                           cache_read_input_tokens=0, cache_creation_input_tokens=0)
             if o == "refusal":
@@ -295,10 +327,30 @@ class Run(unittest.TestCase):
 
     def test_add_lands_in_catalog(self):
         cat, triage = list(CAT), {"decisions": []}
-        t.run([CAND], cat, triage, 1, 10, client_factory=self.client([out()]),
+        t.run([CAND], cat, triage, 1, 10, client_factory=self.client([out(entry=core(entry()))]),
               get=lambda u, headers=None: ("text/html", "x"), today=TODAY, log=lambda *_: None)
         self.assertEqual(cat[-1]["id"], "new-ct-set")
+        self.assertEqual(cat[-1]["organs"], ["lung"])         # v2 fields came from the second call
         self.assertEqual(t.val.validate(cat), [])
+
+    def test_failed_v2_call_leaves_no_record(self):
+        cat, triage = list(CAT), {"decisions": []}
+
+        def factory():
+            def create(**kw):
+                if is_v2_call(kw):
+                    raise RuntimeError("boom")
+                u = types.SimpleNamespace(input_tokens=1, output_tokens=1, cache_read_input_tokens=0,
+                                          cache_creation_input_tokens=0)
+                return types.SimpleNamespace(stop_reason="end_turn", usage=u,
+                                             content=[types.SimpleNamespace(type="text", text=json.dumps(out()))])
+            return types.SimpleNamespace(beta=types.SimpleNamespace(messages=types.SimpleNamespace(create=create)))
+        res, _ = t.run([CAND], cat, triage, 1, 10, client_factory=factory,
+                       get=lambda u, headers=None: ("text/html", "x"), today=TODAY, log=lambda *_: None)
+        self.assertEqual(res[0]["status"], "error")
+        self.assertIn("v2 fields", res[0]["reason"])
+        self.assertEqual(triage["decisions"], [])
+        self.assertEqual(len(cat), len(CAT))
 
     def test_same_run_additions_are_shown_and_deduplicated(self):
         cat, triage = list(CAT), {"decisions": []}
@@ -307,8 +359,11 @@ class Run(unittest.TestCase):
 
         def factory():
             def create(**kw):
-                seen.append(kw["messages"][0]["content"])
-                o = outs.pop(0)
+                if is_v2_call(kw):
+                    o = v2_reply(kw)
+                else:
+                    seen.append(kw["messages"][0]["content"])
+                    o = outs.pop(0)
                 u = types.SimpleNamespace(input_tokens=1, output_tokens=1, cache_read_input_tokens=0,
                                           cache_creation_input_tokens=0)
                 return types.SimpleNamespace(stop_reason="end_turn", usage=u,

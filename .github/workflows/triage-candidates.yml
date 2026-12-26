@@ -32,6 +32,10 @@ on:
         description: "Dry run: fetch evidence only, no Claude calls, no PR"
         type: boolean
         default: false
+      schema_check_only:
+        description: "Only check that the API accepts the output schemas (two tiny requests), no triage"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -79,7 +83,16 @@ jobs:
 
       - run: pip install --quiet anthropic
 
+      # One tiny request per output schema: a schema the API refuses fails here, before
+      # 100 candidates are fetched (2026-12-05 every triage call got "compiled grammar is too large").
+      - name: Check the output schemas
+        if: ${{ !inputs.dry_run }}
+        env:
+          ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/anthropic-oidc.jwt
+        run: python3 scripts/triage_candidates.py --check-schemas
+
       - name: Find candidates (same scan as the weekly tracker)
+        if: ${{ !inputs.schema_check_only }}
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
@@ -88,6 +101,7 @@ jobs:
         run: python3 scripts/find_new_datasets.py --limit 100 --json "$RUNNER_TEMP/candidates.json" > /dev/null
 
       - name: Triage with Claude
+        if: ${{ !inputs.schema_check_only }}
         env:
           MAX_CANDIDATES: ${{ inputs.max_candidates || '100' }}
           BUDGET_USD: ${{ inputs.budget_usd || '15' }}
@@ -104,14 +118,14 @@ jobs:
             ${DRY_RUN:+--dry-run}
 
       - name: Regenerate README and run the catalog checks
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.schema_check_only }}
         run: |
           python3 scripts/generate_readme.py
           python3 scripts/validate.py
           python3 -m unittest discover -s scripts -p 'test_*.py'
 
       - name: Open a draft pull request
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.schema_check_only }}
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -140,7 +154,7 @@ jobs:
           fi
 
       - name: Keep the per-candidate results
-        if: ${{ always() && !inputs.dry_run }}
+        if: ${{ always() && !inputs.dry_run && !inputs.schema_check_only }}
         uses: actions/upload-artifact@v4
         with:
           name: triage-results
@@ -148,3 +162,18 @@ jobs:
             ${{ runner.temp }}/triage_results.json
             ${{ runner.temp }}/pr_body.md
           if-no-files-found: ignore
+
+      # Last, so the PR for the candidates that did go through is already open.
+      - name: Fail the run if most candidates errored
+        if: ${{ !inputs.dry_run && !inputs.schema_check_only }}
+        shell: bash
+        run: |
+          python3 - "$RUNNER_TEMP/triage_results.json" <<'PY'
+          import json, sys
+          rows = json.load(open(sys.argv[1]))
+          errors = sum(r.get("status") == "error" for r in rows)
+          print(f"{errors} of {len(rows)} candidates errored")
+          if rows and errors * 2 > len(rows):
+              print(f"::error::{errors} of {len(rows)} candidates failed (API or parsing errors) - see the triage step log")
+              sys.exit(1)
+          PY

@@ -90916,5 +90916,1018 @@
         "url": "http://qibawiki.rsna.org/index.php?title=VolCT_-_Group_1C"
       }
     ]
+  },
+  {
+    "id": "qin-breast-02",
+    "name": "QIN-BREAST-02",
+    "full_name": "Data from QIN-BREAST-02: multi-site multiparametric quantitative breast MRI during neoadjuvant therapy",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Breast"
+    ],
+    "anatomy": "breast",
+    "organs": [
+      "breast"
+    ],
+    "modality": [
+      "MRI"
+    ],
+    "other_modalities": [
+      "clinical-only"
+    ],
+    "protocols": [
+      "MRI:DWI",
+      "MRI:DCE",
+      "MRI:T1w",
+      "MRI:relaxometry-map"
+    ],
+    "protocol_note": "Research-only multiparametric quantitative breast MRI on Philips 3T scanners at Vanderbilt and University of Chicago: DWI (SE EPI), OGSE, qMT, B0 map, multi-flip T1 map, Bloch-Siegert B1 map, DCE and a T1-weighted anatomical image",
+    "field_strength": [
+      "3T"
+    ],
+    "multi_sequence": true,
+    "year": 2019,
+    "image_format": [
+      "DICOM"
+    ],
+    "label_format": [
+      "XLSX"
+    ],
+    "preprocessing": [
+      "native"
+    ],
+    "images_included": true,
+    "raw_image": true,
+    "size": "13 subjects / 34 studies / 235 series / 31,790 DICOM images (4.19 GB)",
+    "n_subjects": 13,
+    "n_studies": 34,
+    "n_images": 31790,
+    "label_types": [
+      "outcome",
+      "molecular"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": "Clinical spreadsheets (demographic, diagnosis, molecular test, treatment, follow-up) and acquisition scan parameter tables (XLSX)",
+    "conditions": [
+      "breast cancer"
+    ],
+    "condition_groups": [
+      "neoplasm"
+    ],
+    "population": [
+      "adult"
+    ],
+    "setting": [
+      "pre-treatment",
+      "post-treatment-follow-up"
+    ],
+    "tasks": [
+      "outcome-prediction",
+      "quantification"
+    ],
+    "tags": [
+      "longitudinal",
+      "multi-center",
+      "treatment-response",
+      "quantitative-imaging",
+      "clinical-linkage"
+    ],
+    "longitudinal": true,
+    "license": "CC BY 4.0 (images); CC BY 3.0 (clinical data and acquisition parameter spreadsheets)",
+    "license_id": "CC-BY",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "TCIA",
+    "url": "https://www.cancerimagingarchive.net/collection/qin-breast-02/",
+    "description": "Two-site (Vanderbilt, University of Chicago; Philips 3T) research-protocol multiparametric quantitative breast MRI (DWI, OGSE, qMT, B0/B1/T1 maps, DCE, T1w) of 13 women with invasive breast cancer, scanned before and 2-3 times during neoadjuvant therapy, with clinical data.",
+    "details": {
+      "label_schema": [
+        "Clinical data: demographics, diagnosis, molecular test, treatment, follow-up (XLSX)",
+        "Acquisition scan parameter tables (XLSX)"
+      ],
+      "file_structure": "DICOM MR images downloaded with TCIA Data Retriever (4.19 GB); clinical data XLSX (17 KB); acquisition scan parameters XLSX (50 KB).",
+      "label_source": [
+        "clinical-record"
+      ],
+      "label_unit": [
+        "patient"
+      ],
+      "related": [
+        {
+          "id": "qin-breast",
+          "name": "QIN-BREAST",
+          "relation": "extends",
+          "note": "Extension of the original QIN-BREAST collection with updated scan protocols and data from both Vanderbilt University Medical Center and the University of Chicago"
+        }
+      ],
+      "version": "Version 1 (updated 2025-06-17)",
+      "release_date": "2019",
+      "dicom_headers": "partially-anonymized",
+      "third_party_processing": "permitted",
+      "third_party_note": "Images are licensed CC BY 4.0 and the spreadsheets CC BY 3.0. Use must follow the TCIA Data Usage Policy, and citation of doi:10.7937/TCIA.2019.4cfm06rr is required.",
+      "extra": "Protocol listed on the page: DWI (SE EPI), OGSE, qMT, B0 map, multi-flip T1 map, Bloch-Siegert B1 map, DCE and a T1-weighted anatomical image. Inclusion: adult females with invasive breast cancer, lesion >1 cm, undergoing neoadjuvant therapy. Not all participants completed all imaging rounds. The 'Restricted access' embargo was lifted on 2025-06-17."
+    },
+    "aliases": [
+      "QIN BREAST 02",
+      "Data from QIN-BREAST-02"
+    ],
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.7937/TCIA.2019.4cfm06rr"
+      }
+    ]
+  },
+  {
+    "id": "broken-evidence",
+    "name": "Broken Evidence",
+    "full_name": "Broken Evidence: Medical Vision-Language Models Answer Through Broken Evidence (2D radiologist-built and 3D simulator-built CT probes)",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Multi"
+    ],
+    "anatomy": "various (2D VQA images incl. chest radiographs; 3D CT volumes with lesions and adjacent structures such as the aorta)",
+    "organs": [
+      "multi-organ",
+      "aorta",
+      "lung"
+    ],
+    "modality": [
+      "CT",
+      "X-ray",
+      "MRI"
+    ],
+    "protocols": [
+      "CT:contrast-unspecified",
+      "X-ray:radiograph"
+    ],
+    "protocol_note": "2D cases drawn from VQA-RAD (120), SLAKE (60), ROCO (60) and credentialed chest radiographs (60, not redistributed), with ROI-masked, ROI-only and laterality-flip image variants; 3D: 587 CT volumes from the Medical Segmentation Decathlon with TotalSegmentator anatomy masks (3 mm mode)",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "unspecified"
+    ],
+    "label_format": [
+      "CSV",
+      "JSONL"
+    ],
+    "preprocessing": [],
+    "images_included": true,
+    "raw_image": false,
+    "size": "2D: 300 cases, 2,556 five-option MCQ probes, 240 counterfactual triplets; 3D: 587 CT volumes, 9,484 computed probes (4,238 matched pairs; 2,262-probe audited subset); 355,062 scored probes in total",
+    "label_types": [
+      "qa-pairs",
+      "bounding-box",
+      "mask"
+    ],
+    "segmentation": true,
+    "segmentation_detail": "TotalSegmentator anatomy masks (3 mm mode) for the 3D CT volumes; radiologist ROI bounding boxes for the 2D cases",
+    "paired_text": true,
+    "paired_text_detail": "Multiple-choice and open-ended VQA probes, counterfactual text perturbations (paraphrase, negation, specificity drop, knowledge-only rewrite, hallucination traps) and computed 3D lesion-growth contact questions",
+    "conditions": [],
+    "condition_groups": [
+      "unselected-mixed"
+    ],
+    "population": [],
+    "setting": [],
+    "tasks": [
+      "vqa"
+    ],
+    "tags": [
+      "benchmark",
+      "model-evaluation"
+    ],
+    "license": "CC BY-SA 4.0 (volumetric part) and CC BY-NC-SA 4.0 (2D annotations); source images keep their upstream terms",
+    "license_id": "CC-BY-NC-SA",
+    "commercial_use": "prohibited",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/jhq0709/broken-evidence",
+    "description": "Benchmark for auditing whether medical vision-language models detect failed evidence. It combines 300 radiologist-annotated 2D cases (VQA-RAD, SLAKE, ROCO, chest radiographs) with image and text perturbations, and computed lesion-growth contact probes on 587 Medical Segmentation Decathlon CT volumes.",
+    "details": {
+      "label_schema": [
+        "2D probes_mcq.csv: question, five options (option E = probe-specific safe action), correct_letter",
+        "2D manifest.csv: source, modality, question, gold, risk tier",
+        "2D triplets.csv: counterfactual triplets; grounding.csv: radiologist ROI boxes and laterality",
+        "2D image variants: ROI-masked, ROI-only, laterality flip",
+        "2D clinician_baseline.csv: answers from a construction-blind radiologist",
+        "3D probes: question, answer y = 1[g >= d] (whether a lesion grown by g mm would contact a target structure, given surface gap d), provenance (gap, growth, rule)",
+        "3D cfqa_text: paraphrase / negation / specificity-drop variants"
+      ],
+      "file_structure": "2d/ (manifest.csv, probes_mcq.csv, probes_open.csv, triplets.csv, grounding.csv, clinician_baseline.csv, images/, images_perturbed/, results/, CXR_ACCESS.md); 3d/ (cfqa_<task>/qa/, cfqa_<task>/seg_cache/ TotalSegmentator masks, common_subset/qa/all.jsonl, cfqa_text/, run jsonl files, results_new/, render_cache/synthetic/, figdata/, reader_study/). HF configs: probes_2d, cases_2d, probes_3d, text_perturbations_3d.",
+      "splits": "Evaluation-only benchmark (HF configs expose a single train split); 3D audited common subset of 2,262 probes",
+      "label_source": [
+        "radiologist-multi",
+        "radiologist-consensus",
+        "dataset-definition",
+        "model-generated"
+      ],
+      "label_readers": "2D: two attending radiologists annotate each case independently; a senior radiologist adjudicates; a fourth radiologist from a separate institution, blinded to construction, provides the human reference. ROI boxes were screened with GPT-5.5 and flagged boxes returned to the radiologists for editing. 3D: labels computed from a distance transform per lesion",
+      "label_unit": [
+        "image",
+        "lesion",
+        "series"
+      ],
+      "reference_standard": "2D: radiologist-adjudicated gold answers with construction invariants enforced. 3D: computed label y = 1[g >= d] from the lesion-to-target surface gap; matched pairs are balanced by construction (re-derived on 8,476/8,476 labels)",
+      "related": [
+        {
+          "id": "vqa-rad",
+          "name": "VQA-RAD",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "relabelled",
+            "text-generated"
+          ],
+          "note": "120 cases re-annotated by radiologists with text and image perturbations"
+        },
+        {
+          "id": "slake",
+          "name": "SLAKE",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "relabelled",
+            "text-generated"
+          ],
+          "note": "60 cases re-annotated by radiologists with text and image perturbations"
+        },
+        {
+          "id": "roco",
+          "name": "ROCO",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "relabelled",
+            "text-generated"
+          ],
+          "note": "60 cases re-annotated by radiologists with text and image perturbations"
+        },
+        {
+          "name": "Credentialed chest radiograph dataset (see 2d/CXR_ACCESS.md)",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "relabelled",
+            "text-generated"
+          ],
+          "note": "60 chest radiograph cases; images are not redistributed and must be obtained under credentialed access"
+        },
+        {
+          "id": "msd-suite",
+          "name": "Medical Segmentation Decathlon",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "masks-added",
+            "text-generated"
+          ],
+          "note": "587 CT volumes with TotalSegmentator anatomy masks and computed lesion-growth contact probes"
+        }
+      ],
+      "release_date": "2026-09-17",
+      "third_party_processing": "unclear",
+      "third_party_note": "Card: 'The volumetric part is CC BY-SA 4.0 (derived from the Medical Segmentation Decathlon); the 2D annotations are CC BY-NC-SA 4.0 and source images keep their upstream terms. Credentialed chest radiographs are not redistributed.' Upstream terms vary by source.",
+      "extra": "Paper: Jiang et al. 2026, 'Medical Vision\u2013Language Models Answer Through Broken Evidence' (under review). Includes cached per-probe outputs of 13 models (3D) and aggregate metrics for 16 models (2D), plus a 104-probe reader study. HF size tag says 100K<n<1M."
+    },
+    "aliases": [
+      "Medical Vision-Language Models Answer Through Broken Evidence",
+      "jhq0709/broken-evidence"
+    ],
+    "links": [
+      {
+        "label": "Code (GitHub)",
+        "url": "https://github.com/hq0709/broken-evidence"
+      }
+    ]
+  },
+  {
+    "id": "lesionloc-bodyct",
+    "name": "LesionLoc-BodyCT",
+    "full_name": "LesionLoc-BodyCT: dataset of the LesionCompass benchmark for location-grounded lesion segmentation and 3D CT VQA",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Chest"
+    ],
+    "anatomy": "lung (chest CT, lung nodules); the AbdomenAtlas 3.0 abdominal part is not released",
+    "organs": [
+      "lung"
+    ],
+    "modality": [
+      "CT"
+    ],
+    "protocols": [
+      "CT:contrast-unspecified"
+    ],
+    "protocol_note": "LIDC-IDRI diagnostic and lung cancer screening thoracic CT; native voxel spacing in HU, reoriented to closest canonical RAS (axes permuted/flipped only, not resampled, cropped or windowed); NIfTI headers drop free-text fields",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "NIfTI"
+    ],
+    "label_format": [
+      "JSONL",
+      "JSON",
+      "NIfTI"
+    ],
+    "preprocessing": [
+      "registered-resampled"
+    ],
+    "images_included": true,
+    "raw_image": false,
+    "size": "850 chest CT scans (LIDC-IDRI part); 28,551 segmentation prompts, 8,415 VQA questions; ~75 GB (67 GB CTs)",
+    "n_subjects": 850,
+    "n_images": 850,
+    "label_types": [
+      "mask",
+      "qa-pairs",
+      "caption",
+      "measurement"
+    ],
+    "segmentation": true,
+    "segmentation_detail": "One binary ground-truth mask per prompt; per-scan masks of every lung nodule (voxels outlined by at least half of the LIDC readers who marked it); TotalSegmentator 2.12 anatomy region masks (lung lobes etc.)",
+    "paired_text": true,
+    "paired_text_detail": "Template-generated location-grounded segmentation prompts (e.g. 'nodules in the right upper lobe') and yes/no, multiple-choice and open VQA questions with answers, built from lesion attributes",
+    "conditions": [
+      "lung nodule",
+      "lung cancer"
+    ],
+    "condition_groups": [
+      "neoplasm"
+    ],
+    "population": [
+      "adult"
+    ],
+    "setting": [
+      "screening",
+      "diagnostic"
+    ],
+    "tasks": [
+      "segmentation",
+      "vqa",
+      "grounding"
+    ],
+    "tags": [
+      "benchmark",
+      "model-evaluation"
+    ],
+    "license": "LIDC-IDRI images: CC BY 3.0; LesionCompass-derived files (prompts, masks, VQA, lesion attributes, anatomy masks): CC BY-NC 4.0",
+    "license_id": "CC-BY-NC",
+    "commercial_use": "prohibited",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/raidium/LesionLoc-BodyCT",
+    "description": "Benchmark of 850 LIDC-IDRI chest CTs in NIfTI with location-grounded lung nodule segmentation prompts and masks, 3D VQA questions/answers and TotalSegmentator anatomy masks, built with the LesionCompass method.",
+    "details": {
+      "label_schema": [
+        "seg/prompts.jsonl: one segmentation prompt per line designating lesions by location; seg/masks/<scan_id>/<prompt_id>.nii.gz ground-truth mask",
+        "vqa/questions.jsonl and vqa/answers.jsonl: yes/no, multiple-choice and open questions with answer, family, organ and prior",
+        "lesions/attributes.jsonl: per lesion organ, regions, size, position; lesions/masks/<scan_id>.nii.gz all lesions under their id",
+        "anatomy/LIDC-IDRI: TotalSegmentator region masks, regions.json and region_indices.json"
+      ],
+      "file_structure": "LIDC-IDRI/ (manifest.json with SHA-256, images/<scan_id>.nii.gz, seg/, vqa/, lesions/) and anatomy/LIDC-IDRI/; images are native-spacing HU CTs reoriented to closest canonical RAS (permuted/flipped only, not resampled, cropped or windowed), free-text header fields dropped",
+      "splits": "train 686 / val 82 / test 82 scans (test = benchmark); short subsets for val (209 prompts, 193 questions) and test (208 prompts, 173 questions)",
+      "label_source": [
+        "radiologist-multi",
+        "model-generated",
+        "dataset-definition"
+      ],
+      "label_readers": "LIDC-IDRI nodule outlines from up to 4 thoracic radiologists (via pylidc); mask = voxels outlined by at least half of the readers who marked the nodule; anatomical regions from TotalSegmentator; prompts/questions generated automatically",
+      "label_unit": [
+        "lesion",
+        "voxel"
+      ],
+      "reference_standard": "Lesion presence and extent from LIDC-IDRI reader annotations (50% agreement masks); location from TotalSegmentator-derived organ regions; no pathology confirmation",
+      "related": [
+        {
+          "id": "lidc-idri",
+          "name": "LIDC-IDRI",
+          "relation": "derived-from",
+          "process": [
+            "reformatted-resized",
+            "subset",
+            "masks-added",
+            "text-generated"
+          ],
+          "note": "One scan per patient (850) converted from DICOM to NIfTI reoriented to RAS; nodule masks from pylidc reader consensus; TotalSegmentator region masks added; location-grounded prompts and VQA generated"
+        },
+        {
+          "id": "abdomenatlas-3-0",
+          "name": "AbdomenAtlas 3.0",
+          "relation": "derived-from",
+          "process": [
+            "text-generated",
+            "masks-added"
+          ],
+          "note": "Abdominal part of the benchmark (liver, kidney, pancreas, colon lesions) used in the paper but not released for licensing reasons; users rebuild it with LesionCompass from AbdomenAtlas 3.0"
+        }
+      ],
+      "release_date": "2026-12-14",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "third_party_processing": "no-restriction-found",
+      "third_party_note": "Images CC BY 3.0 and derived files CC BY-NC 4.0 (non-commercial); TCIA Data Usage Policy forbids using the data to identify or contact patients. No clause on external online services found.",
+      "extra": "Paper: LesionCompass (arXiv:2612.18862). Scorer at github.com/raidium-med/LesionCompass. Train/val ground truth ship in the same files as test. Not for clinical use."
+    },
+    "aliases": [
+      "LesionCompass Benchmark",
+      "LesionCompass: Probing Location Understanding in Text-Prompted 3D Medical Models"
+    ],
+    "links": [
+      {
+        "label": "Paper (arXiv)",
+        "url": "https://arxiv.org/abs/2612.18862"
+      },
+      {
+        "label": "GitHub (LesionCompass)",
+        "url": "https://github.com/raidium-med/LesionCompass"
+      }
+    ]
+  },
+  {
+    "id": "slake-vreason",
+    "name": "SLAKE-VReason",
+    "full_name": "VReason SLAKE: bilingual medical VQA with step-by-step visual reasoning traces derived from SLAKE",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Neuro",
+      "Chest",
+      "Abdomen"
+    ],
+    "anatomy": "head, chest, abdomen (SLAKE images)",
+    "organs": [
+      "brain",
+      "lung",
+      "multi-organ"
+    ],
+    "modality": [
+      "CT",
+      "MRI",
+      "X-ray"
+    ],
+    "protocols": [
+      "CT:contrast-unspecified",
+      "MRI:T1w",
+      "MRI:T2w",
+      "X-ray:radiograph"
+    ],
+    "protocol_note": "SLAKE images labelled by modality as MRI, CT or X-Ray; sequences/phases not stated; images re-encoded as base64 JPEG",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "JPEG"
+    ],
+    "label_format": [
+      "Parquet"
+    ],
+    "preprocessing": [
+      "2d-from-3d",
+      "cropped-resized"
+    ],
+    "images_included": true,
+    "raw_image": false,
+    "size": "7,033 QA examples (train 4,919 / validation 1,053 / test 1,061) on SLAKE images",
+    "label_types": [
+      "qa-pairs"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": true,
+    "paired_text_detail": "English/Chinese questions with a reasoning chain (<interpret>) and a short final answer (<answer>) per QA pair",
+    "conditions": [],
+    "condition_groups": [
+      "unselected-mixed"
+    ],
+    "population": [],
+    "setting": [],
+    "tasks": [
+      "vqa"
+    ],
+    "tags": [
+      "multilingual",
+      "benchmark",
+      "instruction-tuning"
+    ],
+    "license": "CC BY 4.0",
+    "license_id": "CC-BY",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Hugging Face",
+    "url": "https://huggingface.co/datasets/EvidenceAIResearch/SLAKE-VReason",
+    "description": "Bilingual (English/Chinese) radiology VQA dataset derived from SLAKE in which every QA pair on CT, MRI and X-ray images is augmented with a step-by-step visual reasoning trace before the short answer.",
+    "details": {
+      "label_schema": [
+        "messages: user turn (<image> + question) and assistant turn (<interpret> reasoning </interpret><answer> short answer </answer>)",
+        "solution: full ground-truth assistant response",
+        "img_id: original SLAKE image id",
+        "q_lang: en / zh",
+        "location: anatomical location (e.g. Abdomen, Chest, Head)",
+        "modality: MRI / CT / X-Ray",
+        "content_type: question category (e.g. Modality, Position, Abnormality, Organ)",
+        "answer_type: OPEN (free text) or CLOSED (yes/no)"
+      ],
+      "file_structure": "Parquet files under data/default/ (train-*, validation-*, test-*); images embedded as base64 JPEG data URIs in the 'images' field.",
+      "splits": "train 4,919 / validation 1,053 / test 1,061 examples",
+      "label_unit": [
+        "image"
+      ],
+      "reference_standard": "Final answers follow the original SLAKE QA pairs; how the reasoning traces were produced is not stated on the dataset page.",
+      "related": [
+        {
+          "id": "slake",
+          "name": "SLAKE",
+          "relation": "derived-from",
+          "process": [
+            "text-generated",
+            "reformatted-resized"
+          ],
+          "note": "SLAKE QA pairs and images re-packaged as base64 JPEG in Parquet chat format, with chain-of-thought visual reasoning traces added to every QA pair"
+        }
+      ],
+      "release_date": "2026-03-30",
+      "dicom_headers": "stripped (converted to NIfTI/PNG/JPEG)",
+      "third_party_processing": "permitted",
+      "third_party_note": "Hugging Face dataset licence is CC BY 4.0 (attribution required); the licence terms of the underlying SLAKE images should also be checked.",
+      "extra": "Paper: Ye et al., 'Visual Reasoning Enables Evidence-Grounded Radiology AI' (unpublished, 2026). The HF size tag (10K<n<100K) conflicts with the README (1K<n<10K; 7,033 rows). The 'train', 'validation' and 'test' configs each expose a single split named 'train'."
+    },
+    "aliases": [
+      "VReason SLAKE",
+      "Visual Reasoning Enables Evidence-Grounded Radiology AI"
+    ],
+    "links": [
+      {
+        "label": "SLAKE source dataset",
+        "url": "https://www.med-vqa.com/slake/"
+      }
+    ]
+  },
+  {
+    "id": "mimic-iv-ext-pneumonia-benchmark",
+    "name": "MIMIC-IV-Ext-Pneumonia-Benchmark",
+    "full_name": "MIMIC-IV-Ext-Pneumonia-Benchmark: a multimodal EHR, CXR and clinical-note benchmark for pneumonia deterioration prediction",
+    "type": "annotation",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Chest"
+    ],
+    "anatomy": "chest",
+    "organs": [
+      "lung"
+    ],
+    "modality": [
+      "X-ray"
+    ],
+    "other_modalities": [
+      "clinical-only"
+    ],
+    "protocols": [
+      "X-ray:radiograph"
+    ],
+    "protocol_note": "Chest radiographs from MIMIC-CXR 2.1.0 / MIMIC-CXR-JPG 2.1.0 linked by acquisition time; only DICOM/JPG file paths, view and acquisition metadata distributed",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "none"
+    ],
+    "label_format": [
+      "CSV"
+    ],
+    "preprocessing": [],
+    "images_included": false,
+    "raw_image": false,
+    "size": "40,787 admissions / 29,313 adults; 65,435 linked chest radiographs from 49,334 studies (11,718 admissions)",
+    "n_subjects": 29313,
+    "n_studies": 49334,
+    "n_images": 65435,
+    "label_types": [
+      "outcome",
+      "image-level-class"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": "Linked MIMIC-IV-Note radiology and discharge note identifiers, timestamps and selected-phrase indicators; note text itself requires parent-dataset access",
+    "conditions": [
+      "pneumonia",
+      "aspiration pneumonia",
+      "ventilator-associated pneumonia",
+      "influenza pneumonia",
+      "clinical deterioration"
+    ],
+    "condition_groups": [
+      "infection-inflammation"
+    ],
+    "population": [
+      "adult"
+    ],
+    "setting": [
+      "emergency",
+      "diagnostic"
+    ],
+    "tasks": [
+      "outcome-prediction",
+      "classification"
+    ],
+    "tags": [
+      "clinical-linkage",
+      "mortality-outcome",
+      "benchmark"
+    ],
+    "license": null,
+    "license_id": "PhysioNet-credentialed",
+    "commercial_use": "unclear",
+    "access": "dua",
+    "host": "PhysioNet",
+    "url": "https://physionet.org/content/mimic-iv-ext-pneumonia/1.0.0/",
+    "description": "Credentialed PhysioNet benchmark linking MIMIC-IV hospital/ED records, MIMIC-CXR radiograph metadata and labels, and note metadata for 40,787 adult pneumonia admissions, with eight deterioration-prediction tasks at six landmarks and fixed patient-level splits.",
+    "details": {
+      "label_schema": [
+        "Pneumonia group flags from ICD-9/ICD-10 codes: strict infectious pneumonia, aspiration/pneumonitis, ventilator-associated/postprocedural, influenza with pneumonia, opportunistic/mycobacterial, necrotising/abscess, additional SHMI-informed infectious pneumonia",
+        "Task 01/02: core deterioration (ICU admission, invasive mechanical ventilation, vasopressor initiation or in-hospital death) within 24 h / 48 h",
+        "Task 03: invasive ventilation or vasopressor initiation within 24 h",
+        "Task 04: in-hospital mortality through discharge",
+        "Task 05: core deterioration in admissions with a CXR acquired by the prediction time",
+        "Task 06: core deterioration with indicators of modality availability",
+        "Task 07: first documented NIV or HFNO within 24 h; Task 08: expanded deterioration including NIV/HFNO",
+        "Prediction landmarks at 0, 1, 3, 6, 12 and 24 h after ED arrival or hospital admission",
+        "Retained MIMIC-CXR-JPG CheXpert and NegBio study labels, view and acquisition metadata, and DICOM/JPG file paths"
+      ],
+      "file_structure": "Prepared prediction tables (CSV), cohort and code-rule tables, task dictionary, patient-level split and 20-fold assignments, clinical-score comparisons (qSOFA, CURB-65, NEWS2 approximations) and logistic regression baselines; image DICOM/JPG paths and note IDs point to the parent datasets.",
+      "splits": "Fixed patient-level splits of about 70/15/15%: 28,511 train / 6,073 validation / 6,203 test admissions, plus 20 predefined patient-level folds. The original MIMIC-CXR-JPG split is retained for reference.",
+      "label_source": [
+        "clinical-record",
+        "dataset-definition",
+        "nlp-report"
+      ],
+      "label_readers": "No human readers; outcomes are derived from timestamped EHR records (ICU stays, procedure events, infusions, death). CXR study labels are the MIMIC-CXR-JPG CheXpert/NegBio NLP labels.",
+      "label_unit": [
+        "patient",
+        "study"
+      ],
+      "reference_standard": "Deterioration is the earliest recorded ICU admission, invasive ventilation, vasopressor start or in-hospital death after the landmark, with follow-up censored at discharge. Pneumonia flags reflect codes only and do not confirm the diagnosis. At 6 h, 3,353 of 28,267 eligible admissions had a core event within 24 h.",
+      "related": [
+        {
+          "id": "mimic-cxr",
+          "name": "MIMIC-CXR",
+          "relation": "label-addon-for",
+          "process": [
+            "subset"
+          ],
+          "note": "Radiographs (MIMIC-CXR 2.1.0) are linked to pneumonia admissions by acquisition time; only file paths and identifiers are distributed."
+        },
+        {
+          "id": "mimic-cxr-jpg",
+          "name": "MIMIC-CXR-JPG",
+          "relation": "label-addon-for",
+          "process": [
+            "subset"
+          ],
+          "note": "Metadata, view, dimensions and CheXpert/NegBio labels from MIMIC-CXR-JPG 2.1.0 are retained; JPG paths are provided."
+        },
+        {
+          "name": "MIMIC-IV 3.1",
+          "relation": "derived-from",
+          "process": [
+            "subset",
+            "relabelled"
+          ],
+          "note": "Cohort selected by ICD codes; demographics, labs, medications and ICU events are used to derive features and outcomes."
+        },
+        {
+          "name": "MIMIC-IV-ED 2.2",
+          "relation": "derived-from",
+          "process": [
+            "subset"
+          ],
+          "note": "ED stays, diagnoses, triage and vital signs are linked to admissions."
+        },
+        {
+          "name": "MIMIC-IV-Note 2.2",
+          "relation": "derived-from",
+          "process": [
+            "subset"
+          ],
+          "note": "Radiology and discharge note identifiers, timestamps and phrase indicators are kept, without the note text."
+        }
+      ],
+      "version": "1.0.0",
+      "release_date": "2026-12-15",
+      "dicom_headers": "n/a",
+      "third_party_processing": "unclear",
+      "third_party_note": "Credentialed access on PhysioNet. The licence and DUA text were not shown in the evidence. Images and note text require approval for the parent MIMIC datasets, whose DUA terms apply.",
+      "extra": "Baselines use radiograph and note metadata only, not image pixels or note text. DOI 10.13026/4p6x-2689. Of the 40,384 encounters still under observation at 6 h, 9,244 had a radiograph meeting the acquisition-time rule."
+    },
+    "aliases": [
+      "MIMIC-IV-Ext-Pneumonia"
+    ],
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.13026/4p6x-2689"
+      }
+    ]
+  },
+  {
+    "id": "femur-compression-fracture-ct-jaen",
+    "name": "Femur Compression Fracture CT (Ja\u00e9n)",
+    "full_name": "Human femur fracture by mechanical compression: pre-fracture 3D surface scans and post-fracture CT images of eight femurs",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "ex-vivo"
+    ],
+    "regions": [
+      "MSK"
+    ],
+    "anatomy": "femur (ex-vivo dried bone specimens)",
+    "organs": [
+      "bone",
+      "hip"
+    ],
+    "modality": [
+      "CT"
+    ],
+    "other_modalities": [
+      "other"
+    ],
+    "protocols": [
+      "CT:non-contrast"
+    ],
+    "protocol_note": "Post-fracture CT of dried ex-vivo femurs, one DICOM series per femur, 0.625 mm slices, bone reconstruction kernel; pre-fracture shape as structured-light surface meshes (PLY, mm)",
+    "multi_sequence": false,
+    "year": 2026,
+    "image_format": [
+      "DICOM"
+    ],
+    "label_format": [
+      "CSV",
+      "PLY"
+    ],
+    "preprocessing": [
+      "native"
+    ],
+    "images_included": true,
+    "raw_image": true,
+    "size": "8 ex-vivo femurs; 8 CT DICOM series (7,240 images) + 8 pre-fracture PLY surface meshes",
+    "n_subjects": 8,
+    "n_studies": 8,
+    "n_images": 7240,
+    "label_types": [
+      "measurement"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [
+      "femur fracture",
+      "hip fracture"
+    ],
+    "condition_groups": [
+      "trauma"
+    ],
+    "population": [
+      "adult"
+    ],
+    "setting": [],
+    "tasks": [
+      "quantification"
+    ],
+    "tags": [
+      "3d-models"
+    ],
+    "license": "CC BY 4.0",
+    "license_id": "CC-BY",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Zenodo",
+    "url": "https://zenodo.org/records/25608988",
+    "description": "Post-fracture CT DICOM series (0.625 mm, bone kernel) and pre-fracture structured-light surface meshes of eight dried ex-vivo human femurs used in a controlled mechanical compression experiment reproducing hip fractures, with morphometric and fracture-area measurements.",
+    "details": {
+      "label_schema": [
+        "femur_measurements.csv: morphometric measurements, weight and fracture area per femur (as reported in the article) plus basic mesh statistics",
+        "ct_series.csv: CT acquisition parameters per series",
+        "Femurs 1-7 fractured by compression and scanned with their fragments; femur 8 not tested (intact)"
+      ],
+      "file_structure": "femur_0X_post_fracture_CT.zip (one DICOM series per femur, X=01-08), femur_0X_pre_fracture.ply (closed triangle meshes in mm, structured-light scanner), femur_measurements.csv, ct_series.csv, ct_overview.png, README.md, SHA256SUMS.txt; README describes original folders 01_pre_fracture_scans, 02_post_fracture_ct, 03_measurements.",
+      "label_source": [
+        "dataset-definition"
+      ],
+      "label_unit": [
+        "patient"
+      ],
+      "reference_standard": "Fracture produced experimentally by mechanical compression under controlled conditions (7 fractured femurs, 1 intact control).",
+      "release_date": "2026-12-24",
+      "dicom_headers": "partially-anonymized",
+      "third_party_processing": "permitted",
+      "third_party_note": "Zenodo record licence is CC BY 4.0 (attribution required); no further restriction found.",
+      "extra": "Ex-vivo subjects: dried human femurs from municipal ossuaries kept at the University of Ja\u00e9n anatomy room; ethics approval by University of Ja\u00e9n Ethics Committee; CT de-identified. Supports P\u00e9rez-Cano et al., Computers in Biology and Medicine 164 (2023) 107249. Pre-fracture shape available only as surface meshes, not CT."
+    },
+    "aliases": [
+      "Human femur fracture by mechanical compression: Towards the repeatability of bone fracture acquisition"
+    ],
+    "links": [
+      {
+        "label": "Article (Comput Biol Med 2023)",
+        "url": "https://doi.org/10.1016/j.compbiomed.2023.107249"
+      }
+    ]
+  },
+  {
+    "id": "cbct-spherical-fiducials-phantom-yaniv",
+    "name": "C-arm CBCT Spherical Fiducial Phantoms",
+    "full_name": "Localizing Spherical Fiducials in C-arm Based Cone-Beam CT (phantom dataset)",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "phantom"
+    ],
+    "regions": [
+      "Phantom"
+    ],
+    "anatomy": "phantom with spherical fiducials",
+    "organs": [
+      "none-geometric"
+    ],
+    "modality": [
+      "CT"
+    ],
+    "protocols": [
+      "CT:CBCT",
+      "CT:projection-raw"
+    ],
+    "protocol_note": "C-arm cone-beam CT; projection images as DICOM cine loops plus 3D reconstructions and system projection matrices; all images stored in DICOM",
+    "multi_sequence": false,
+    "year": 2009,
+    "image_format": [
+      "DICOM"
+    ],
+    "label_format": [
+      "TXT"
+    ],
+    "preprocessing": [
+      "native"
+    ],
+    "images_included": true,
+    "raw_image": true,
+    "size": "2 phantom C-arm CBCT studies (projection cine loops + 3D reconstructions); ~835 MB",
+    "n_studies": 2,
+    "label_types": [
+      "none"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [],
+    "condition_groups": [
+      "not-applicable"
+    ],
+    "population": [],
+    "setting": [],
+    "tasks": [
+      "reconstruction",
+      "detection"
+    ],
+    "license": "CC BY 4.0",
+    "license_id": "CC-BY",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Zenodo",
+    "url": "https://zenodo.org/records/4445444",
+    "description": "Two phantom imaging studies acquired with a C-arm cone-beam CT system, each with DICOM projection cine loops and 3D reconstructions, plus the system's projection matrices and MATLAB reading code, released for spherical fiducial localization research.",
+    "phantom": {
+      "type": "physical",
+      "anthropomorphic": false,
+      "body_part": "none-geometric",
+      "purpose": "Spherical fiducial localization in C-arm cone-beam CT projections and reconstructions"
+    },
+    "details": {
+      "label_schema": [
+        "CBCT system projection matrices (projectionMatrices.txt)"
+      ],
+      "file_structure": "phantom1_cine_loop.dcm (360.9 MB), phantom2_cine_loop.dcm (267.3 MB): projection images as DICOM cine loops; phantom1_reconstruction.zip (123.2 MB), phantom2_reconstruction.zip (82.8 MB): 3D reconstructions (DICOM); projectionMatrices.txt; code.zip (MATLAB code for reading projections and overlaying epipolar lines)",
+      "release_date": "2009-10-02",
+      "third_party_processing": "permitted",
+      "third_party_note": "Zenodo record licence is CC BY 4.0 (attribution required).",
+      "extra": "Associated paper: Z. Yaniv, 'Localizing spherical fiducials in C-arm based cone-beam CT', Med. Phys. 36(11):4957-4966, 2009, doi:10.1118/1.3233684. The phantom model and scanner vendor are not described on the record. Full fiducial-localization MATLAB code is hosted separately."
+    },
+    "aliases": [
+      "Localizing Spherical Fiducials in C-arm Based Cone-Beam CT"
+    ],
+    "links": [
+      {
+        "label": "Paper (Med. Phys. 2009)",
+        "url": "https://doi.org/10.1118/1.3233684"
+      }
+    ]
+  },
+  {
+    "id": "paired-64mt-3t-brain-mri-healthy",
+    "name": "Paired 64mT-3T Brain MRI",
+    "full_name": "Paired 64mT and 3T Brain MRI Scans of Healthy Subjects for Neuroimaging Research",
+    "type": "dataset",
+    "review": "llm-proposed",
+    "enriched": "2026-12-26",
+    "subjects": [
+      "human"
+    ],
+    "regions": [
+      "Neuro"
+    ],
+    "anatomy": "brain",
+    "organs": [
+      "brain"
+    ],
+    "modality": [
+      "MRI"
+    ],
+    "protocols": [
+      "MRI:T1w",
+      "MRI:T2w",
+      "MRI:FLAIR",
+      "MRI:DWI"
+    ],
+    "protocol_note": "Low-field 64 mT scans (localizer, T1w, T2w, FLAIR, DWI); 11 paired 3T scans with the same sequences at standard clinical resolution and at low-field-matched resolution",
+    "field_strength": [
+      "low-field",
+      "3T"
+    ],
+    "multi_sequence": true,
+    "year": 2026,
+    "image_format": [
+      "unspecified"
+    ],
+    "preprocessing": [],
+    "images_included": true,
+    "raw_image": false,
+    "size": "86 low-field (64 mT) brain MRI scans + 11 paired 3T scans; ~1.3 GB zip",
+    "n_studies": 97,
+    "label_types": [
+      "none"
+    ],
+    "segmentation": false,
+    "segmentation_detail": null,
+    "paired_text": false,
+    "paired_text_detail": null,
+    "conditions": [],
+    "condition_groups": [
+      "healthy-normal"
+    ],
+    "population": [],
+    "setting": [
+      "healthy-volunteer"
+    ],
+    "tasks": [
+      "synthesis"
+    ],
+    "tags": [
+      "harmonization"
+    ],
+    "license": "MIT License",
+    "license_id": "software-license",
+    "commercial_use": "allowed",
+    "access": "open",
+    "host": "Zenodo",
+    "url": "https://zenodo.org/records/20281403",
+    "description": "Open dataset of 86 low-field (64 mT) brain MRI scans of healthy subjects with localizer, T1-weighted, T2-weighted, FLAIR and diffusion-weighted sequences, 11 of them paired with 3T scans of the same sequences at clinical and low-field-matched resolution.",
+    "details": {
+      "file_structure": "Zenodo record 20281403: one zip archive 'v5 Paired 64mT and 3T Brain MRI Scans of Healthy Subjects for Neuroimaging Research.zip' (1.3 GB) and a PDF data descriptor (481.4 KB). The image file format is not stated on the record page.",
+      "version": "v5 (per zip filename)",
+      "release_date": "2026-05-19",
+      "third_party_processing": "permitted",
+      "third_party_note": "The Zenodo record licence is the MIT License, which permits use, copying, modification and distribution without restriction, provided the copyright notice is included.",
+      "extra": "Creators: Ruben van den Broek, Beatrice Lena and Andrew Webb. Each low-field session has a localizer, T1w, T2w, FLAIR and DWI. The 3T scans include the same sequences at standard clinical resolution and at a resolution matched to the low-field acquisitions. Intended to address the lack of open-access low-field neurological MRI data."
+    },
+    "aliases": [
+      "Paired 64mT and 3T Brain MRI Scans of Healthy Subjects for Neuroimaging Research"
+    ]
   }
 ]

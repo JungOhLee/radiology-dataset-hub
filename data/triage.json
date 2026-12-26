@@ -12261,6 +12261,810 @@
       "reason": "animal/preclinical subjects — out of scope (catalog policy 2026-11-15: human imaging only)",
       "date": "2026-11-16",
       "by": "claude-opus-5-5 (catalog enrichment)"
+    },
+    {
+      "name": "QIN-BREAST-02",
+      "url": "https://www.cancerimagingarchive.net/collection/qin-breast-02/",
+      "decision": "added",
+      "reason": "catalog id qin-breast-02 (auto-added): The official TCIA collection page describes 13 breast cancer patients with longitudinal multiparametric 3T MRI in DICOM under CC BY 4.0, and only the parent QIN-BREAST collection is in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "MICS-Bench",
+      "url": "https://github.com/HiLab-git/MICS-Bench",
+      "decision": "rejected",
+      "reason": "The GitHub repository holds only benchmark code and model adapters; it ships no image data and points users to the existing source datasets (MSD, WORD, FLARE, Shenzhen, etc.).",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "broken-evidence",
+      "url": "https://huggingface.co/datasets/jhq0709/broken-evidence",
+      "decision": "added",
+      "reason": "catalog id broken-evidence (auto-added): The official Hugging Face card describes an open radiology VQA and hallucination benchmark: 300 radiologist-built 2D cases from VQA-RAD, SLAKE, ROCO and chest radiographs, plus 587 Medical Segmentation Decathlon CT volumes with computed 3D probes. No catalog entry covers it.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "cxr-concept-scaling-research-artifacts",
+      "url": "https://huggingface.co/datasets/stanfordmimi/cxr-concept-scaling-research-artifacts",
+      "decision": "deferred",
+      "reason": "The Hugging Face record is gated, has no README and is tagged only tabular/text CSV, so it is unclear whether it holds any images or labels a catalog chest X-ray dataset; the evidence is too thin to decide.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "FORA",
+      "url": "https://huggingface.co/datasets/Forithmus/FORA",
+      "decision": "deferred",
+      "reason": "The Hugging Face tags point to a gated chest X-ray report dataset from Forithmus (publisher of MR-RATE), but there is no README, so image counts, sources, labels and splits cannot be filled.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "LesionLoc-BodyCT",
+      "url": "https://huggingface.co/datasets/raidium/LesionLoc-BodyCT",
+      "decision": "added",
+      "reason": "catalog id lesionloc-bodyct (auto-added): Official raidium Hugging Face release of the LesionLoc-BodyCT benchmark (850 LIDC-IDRI chest CTs reoriented to NIfTI with location-grounded lesion segmentation prompts, masks and VQA); derived benchmark not yet in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "MSK-CRAFT",
+      "url": "https://huggingface.co/datasets/TokyoTechMagicYang/MSK-CRAFT",
+      "decision": "deferred",
+      "reason": "The HF page shows only tags (MSK VQA/agent benchmark, licence 'other', gated, arXiv 2612.16092) with no README, so the source datasets, modalities, size and terms cannot be determined.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "PANORAMA_1",
+      "url": "https://huggingface.co/datasets/visheshtanwar26/PANORAMA_1",
+      "decision": "added",
+      "reason": "same as catalog id panorama: The README describes this as a personal mirror of the official PANORAMA public training/development cohort (DIAG/Radboud Zenodo plus panorama_labels), and PANORAMA is already in the catalog.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "PedGlioNet",
+      "url": "https://huggingface.co/datasets/ChipYTY/PedGlioNet",
+      "decision": "added",
+      "reason": "same as catalog id brats-peds: The README states the archive repackages unchanged BraTS-PEDs pediatric images and annotations, plus BraTS 2021 adult data (catalog id brats-2021), alongside study splits, model-predicted masks and paper materials, so its pediatric core is the catalog's brats-peds.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "segmamba",
+      "url": "https://huggingface.co/datasets/ChipYTY/segmamba",
+      "decision": "rejected",
+      "reason": "The repository holds code, model checkpoints and prediction outputs for BraTS 2023 brain tumour segmentation; it ships no image data, and the BraTS images must be downloaded separately from Synapse.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "SLAKE-VReason",
+      "url": "https://huggingface.co/datasets/EvidenceAIResearch/SLAKE-VReason",
+      "decision": "added",
+      "reason": "catalog id slake-vreason (auto-added): Official Hugging Face release of a bilingual radiology VQA set derived from the catalog dataset SLAKE, adding step-by-step visual reasoning traces to 7,033 QA pairs (CT/MRI/X-ray) under CC BY 4.0; it is a new derived set, not a mirror.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "FHCC-PTRC-MELANOMA",
+      "url": "https://www.cancerimagingarchive.net/collection/fhcc-ptrc-melanoma/",
+      "decision": "rejected",
+      "reason": "The TCIA page lists only H&E whole-slide pathology images (SVS/SCN/OME-TIFF) plus clinical data, with no CT, MRI, PET or X-ray imaging, so it is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "MIMIC-IV-Ext-Pneumonia-Benchmark: a multimodal EHR, CXR and clinical-note benchm",
+      "url": "https://physionet.org/content/mimic-iv-ext-pneumonia/1.0.0/",
+      "decision": "added",
+      "reason": "catalog id mimic-iv-ext-pneumonia-benchmark (auto-added): The official PhysioNet page describes a credentialed benchmark that links 65,435 MIMIC-CXR images to pneumonia admissions with deterioration outcome labels and patient-level splits; it ships labels only, so it is added as an annotation on MIMIC-CXR.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Rad-Halo: An Expert-Annotated Benchmark for Detecting Hallucinations and Omissio",
+      "url": "https://physionet.org/content/rad-halo/1.0.0/",
+      "decision": "rejected",
+      "reason": "The PhysioNet page states that Rad-Halo contains text only, without images: it is a sentence-level annotation of MIMIC-IV-Note radiology reports, so it does not label an image dataset.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "SCAI-SCI Gait Dataset: Motion Capture of Overground Walking in Adults with Spina",
+      "url": "https://physionet.org/content/scai-sci-gait/1.0.0/",
+      "decision": "rejected",
+      "reason": "The PhysioNet page describes a gait dataset of motion-capture C3D trials, force-plate and EMG signals, and SMPL body-model sequences from video; it contains no CT, MRI, PET, X-ray or DXA images, so it is outside the catalog's scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "VitalDB - AnesLLM: a dataset and benchmark based on real intraoperative anaesthe",
+      "url": "https://physionet.org/content/vitaldb-anesllm/1.0/",
+      "decision": "rejected",
+      "reason": "The PhysioNet page describes intraoperative vital-sign time series, lab values and anaesthetic decision labels derived from VitalDB, with no radiology images.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ACOUSLIC-AI : Abdominal Circumference Operator-agnostic UltraSound measurement i",
+      "url": "https://zenodo.org/records/12697994",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains prenatal ultrasound blind-sweep frames, and ultrasound is out of the catalog's modality scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Analysis plans and sample tables fixed before analysis: two reanalyses of public",
+      "url": "https://zenodo.org/records/25668146",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds analysis plans, sample tables and code for reanalyses of public GEO transcriptome series (rodent expression data), so it contains no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ANATOMICAL VARIATIONS OF THE CORONARY ARTERIES AND THEIR CLINICAL SIGNIFICANCE I",
+      "url": "https://zenodo.org/records/25607469",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only a single PDF of a narrative review article on coronary artery variations and contains no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ARTIC-10 Pre- and Post-Intervention Dataset and Country-Level Summaries: Virtual",
+      "url": "https://zenodo.org/records/25607170",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only questionnaire (ARTIC-10) survey data and summary CSVs from a VR training study, with no radiology images.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ARTIFICIAL INTELLIGENCE AND THREE-DIMENSIONAL IMAGING IN THE DIAGNOSTICS OF DENT",
+      "url": "https://zenodo.org/records/24417805",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 5-page PDF of a narrative review article on AI and CBCT in dentistry, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ATLAS Human Liver Cells ctPred and l-ctPred models",
+      "url": "https://zenodo.org/records/25618983",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds scPrediXcan single-cell gene-expression prediction models and weight databases for liver cell types, so it contains no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Auditing lesion supervision and scalar-control concordance in mammographic multi",
+      "url": "https://zenodo.org/records/25421027",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a 724 KB supplementary archive of aggregate results, protocols and code for a study on CBIS-DDSM and CMMD; it contains no image data or reusable label set.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "BenchNano Models: code, configurations, trained weights and results",
+      "url": "https://zenodo.org/records/25548126",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only code, model weights and results for analysing scanning electron microscopy images of microplastics, so it is non-medical, non-radiology data with no images included.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Beyond Average Dice — Data and code for a critical review of fusion ablations an",
+      "url": "https://zenodo.org/records/25505441",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only literature-review metric tables and Python scripts (593.7 KB) and explicitly excludes scans, segmentation masks and weights, so it contains no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Bidirectional value-of-information brain MRI surveillance for breast cancer CNS ",
+      "url": "https://zenodo.org/records/25440506",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only a 12.6 MB archive of clinical and cBioPortal tables (MSK-CHORD, METABRIC, China cohort timelines) plus derived model results, with no MRI image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Breast cancer mortality in Brazil, 2000–2024: aggregated data and reproducible a",
+      "url": "https://zenodo.org/records/25646124",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only aggregated breast cancer mortality statistics and analysis code from SIM/DATASUS, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "CAN FOUR BLOOD SAMPLES A DAY CHARACTERISE CIRCADIAN IMMUNE RHYTHMS IN CIRRHOSIS?",
+      "url": "https://zenodo.org/records/25639176",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a PDF article on a simulation study of blood-sample cosinor analysis and has no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Catalytic zinc geometry in horse liver alcohol dehydrogenase: data and code",
+      "url": "https://zenodo.org/records/25537438",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds protein crystallography data (PDB mmCIF structures of horse liver alcohol dehydrogenase) and analysis code, not medical radiology images.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "CIRCADIAN DISRUPTION OF THE HORMONAL AND IMMUNE AXIS IN VIRAL LIVER CIRRHOSIS: A",
+      "url": "https://zenodo.org/records/25639564",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a narrative review paper (a single PDF) on circadian hormonal and immune disruption in cirrhosis and contains no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Clinical and Diagnostic Features of Acute Appendicitis in Young Adults",
+      "url": "https://zenodo.org/records/25583282",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 121 KB PDF review article on appendicitis and no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "CLINICAL AND DIAGNOSTIC FEATURES OF METABOLIC DYSFUNCTION-ASSOCIATED STEATOTIC L",
+      "url": "https://zenodo.org/records/25607906",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only a single PDF of a narrative review article on MASLD in type 2 diabetes, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "CLINICAL AND PATHOGENETIC SIGNIFICANCE OF ALTERED CATECHOLAMINE METABOLISM AND S",
+      "url": "https://zenodo.org/records/25583437",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only a 206 KB PDF of a review article on catecholamine metabolism in ischemic heart disease and atrial fibrillation, with no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Code and Curated Empirical Benchmark Tables for: White-Matter Sub-Bundle Connect",
+      "url": "https://zenodo.org/records/25666876",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds analysis code and curated CSV benchmark tables derived from existing glioma cohorts, with no image data apart from one anonymized 2D atlas slice cache.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Code and data for: A Reconstruction-Independent Detection Law for MR Electrical ",
+      "url": "https://zenodo.org/records/25508992",
+      "decision": "rejected",
+      "reason": "Zenodo record contains code, simulated full-wave field computations and figure source data for an MR-EPT methods paper rather than an imaging dataset, and access is restricted with an anonymous creator.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Code and Data for: What Do AI Shape Priors Add to Sparse Cine MRI? A Benchmark o",
+      "url": "https://zenodo.org/records/25668026",
+      "decision": "rejected",
+      "reason": "The Zenodo record ships only code, PCA shape models and 3D meshes (PLY/STL) of reconstructions derived from ACDC, with no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Code and derived data for \"Conditional Transfer of Flat-Field Noise Calibration ",
+      "url": "https://zenodo.org/records/25592327",
+      "decision": "rejected",
+      "reason": "Zenodo record holds only analysis code and derived noise statistics from industrial (HBM package) cone-beam CT; raw projections and reconstructed volumes are explicitly not included, and the subjects are not medical.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "COGNITIVE IMPAIRMENT IN CHILDREN WITH SEQUELAE OF TRAUMATIC BRAIN INJURY",
+      "url": "https://zenodo.org/records/25305906",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds a single PDF of a narrative review on paediatric TBI cognition and contains no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "CONCEPT-COSTS. Compendium of Healthcare Costs in Spain (CONCEPT-COSTS Database)",
+      "url": "https://zenodo.org/records/25528634",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a CSV/HTML database of Spanish healthcare unit costs, with no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "CONTEMPORARY APPROACHES TO RISK STRATIFICATION AND PROGNOSTIC ASSESSMENT IN PATI",
+      "url": "https://zenodo.org/records/25476858",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only a narrative-review PDF on acute coronary syndrome risk stratification and contains no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Correspondence table between UNFCCC CRF and EXIOBASE industry sectors",
+      "url": "https://zenodo.org/records/25560854",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a greenhouse-gas emissions correspondence table (UNFCCC CRF to EXIOBASE industries) with no medical imaging data, so it is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "COVID-19 AND NON-ALCOHOLIC FATTY LIVER DISEASE: PATHOPHYSIOLOGICAL INTERACTIONS,",
+      "url": "https://zenodo.org/records/25609215",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a single PDF of a review article on COVID-19 and NAFLD, with no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Cross-cohort reproducibility of doxorubicin-induced transcriptomic responses in ",
+      "url": "https://zenodo.org/records/25549290",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only derived transcriptomic results and analysis code from iPSC-derived cardiomyocyte GEO datasets, with no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "CT stream and river 2018 segmentation supervised and labeled multidataset (SSL)",
+      "url": "https://zenodo.org/records/25606702",
+      "decision": "rejected",
+      "reason": "The record has an empty description, and 'CT stream and river' points to Connecticut hydrography segmentation data, not medical imaging; there is no evidence of radiology images.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Danum 50-Ha Compiled Seedling Growth Census 2020-2026",
+      "url": "https://zenodo.org/records/25554932",
+      "decision": "rejected",
+      "reason": "The Zenodo record is an ecological seedling growth census (XLSX tables of plant height, diameter and leaf counts from a Borneo forest plot) and contains no medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Data and code for \"Evaluating DayCent simulations of tillage and amendment respo",
+      "url": "https://zenodo.org/records/25576075",
+      "decision": "rejected",
+      "reason": "Zenodo record contains agricultural soil-carbon DayCent model data and code (CT here means conventional tillage), with no medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Data and code for \"How many regions must be imaged to constrain directional ther",
+      "url": "https://zenodo.org/records/25648872",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a numerical thermal-conductivity study of segmented rock geometries (Berea, Grosmont, Fontainebleau), not human medical imaging, and the source CT volumes are not redistributed.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Data and code for \"Major-element geochemistry reveals volcanic contributions and",
+      "url": "https://zenodo.org/records/25655788",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds geochemistry data and code on black shales, with no medical or radiology imaging, so it is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Data and code for \"Volumetric Pulse-Echo Tissue Sensing for Histotripsy Treatmen",
+      "url": "https://zenodo.org/records/25656178",
+      "decision": "rejected",
+      "reason": "Zenodo record contains histotripsy ultrasound pulse-echo recordings from tissue-mimicking phantoms and swine, which makes it ultrasound and animal data and so out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Data and code for \"Why repeatable spectral peaks can be ambiguous targets for as",
+      "url": "https://zenodo.org/records/25656772",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds geological well-log, XRD and XRF data with Python code for astronomical tuning in paleoclimate research, not medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Data and code for Asian mangrove thermal-group suitability models",
+      "url": "https://zenodo.org/records/25573349",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds mangrove species-distribution modelling data and code (occurrence tables, climate rasters), not medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Data and code for: Automated registry–publication linkage rules for counting cli",
+      "url": "https://zenodo.org/records/25606053",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds clinical-trial registry and publication-linkage data and code (IntoValue cohorts) with no medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Data and figure reproduction code for \"The time course of co-speech gesture prod",
+      "url": "https://zenodo.org/records/25590785",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds derived MEG analysis data and figure code; it explicitly states that raw MEG and MRI recordings are not included, so it contains no radiology images.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Data Repository: Defining the Fibroinflammatory Architecture of Human Chronic Li",
+      "url": "https://zenodo.org/records/25534963",
+      "decision": "rejected",
+      "reason": "Zenodo record contains spatial multiomics (CosMx zarr objects) and reference tables for liver disease, with no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Database of South China Pre-flood Season Onset Dates and Different Types of El N",
+      "url": "https://zenodo.org/records/25649632",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a meteorological dataset of CSV tables (South China pre-flood season onset dates and El Niño classifications) and contains no medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "dataset of the article: Peripheral Nervous System Complications Following Liver ",
+      "url": "https://zenodo.org/records/25554703",
+      "decision": "rejected",
+      "reason": "Zenodo record is a restricted-access clinical dataset for a retrospective liver-transplant neuropathy study with no files listed and no evidence of radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Datenrepositorium Krankheitslage-Deutschland.de: WIdO-Ergebnisse für die Krankhe",
+      "url": "https://zenodo.org/records/14500672",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only epidemiological burden-of-disease tables (CSV prevalence and severity data from German health insurance claims) and PDFs, with no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Deep Learning versus Intensity-Based Classification of Jawbone Density on CBCT C",
+      "url": "https://zenodo.org/records/24693700",
+      "decision": "deferred",
+      "reason": "The Zenodo record only gives the study abstract and a single 4.0 MB 'zenodo_deposit.zip' with no file listing, so it is unclear whether CBCT images are included or only code and results.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "DIAGNOSIS AND INTENSIVE TREATMENT OF VENTILATOR-ASSOCIATED PNEUMONIA IN PATIENTS",
+      "url": "https://zenodo.org/records/25595950",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a narrative review article PDF on ventilator-associated pneumonia in stroke and no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "DNA-Verified Preclinical Cancer Model Identity, Lymphoma Overgrowth, and Genetic",
+      "url": "https://zenodo.org/records/25650113",
+      "decision": "rejected",
+      "reason": "The Zenodo record ships only JSON/TSV errata tables on preclinical PDX/organoid cancer models (genomic identity corrections) and contains no radiology images.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "EARLY PROSTHETIC LOADING OF CALCIUM-INCORPORATED NANOSTRUCTURED (XPEED) VERSUS S",
+      "url": "https://zenodo.org/records/25291402",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 286 KB PDF of a clinical study article on dental implants and no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ECM_Remodelling: annotated single-cell objects for human (Bassez et al.) and mou",
+      "url": "https://zenodo.org/records/25288739",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only processed single-cell RNA-seq Seurat objects (.rds) from human and mouse TNBC, with no radiology images.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Electron-tomography-informed super-resolved X-ray nanotomography of hierarchical",
+      "url": "https://zenodo.org/records/22751124",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains electron tomography and X-ray nanotomography of porous materials, which are non-medical materials-science images and not human radiology data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "ERA5 hourly 2m temperature for New York State's power system zones and neighbori",
+      "url": "https://zenodo.org/records/25615925",
+      "decision": "rejected",
+      "reason": "The Zenodo record is ERA5 climate reanalysis temperature data for power system zones, with no medical imaging content.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Executive function and cognitive-communication after acquired brain injury in Ar",
+      "url": "https://zenodo.org/records/25613128",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only scoping-review screening and charting spreadsheets plus a PRISMA flow diagram, with no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "FALCON-SIL: FAults on Transmission Lines with CONventional and High SIL Configur",
+      "url": "https://zenodo.org/records/25339190",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds simulated power transmission-line fault waveforms (CT here means current transformer), not medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Gesundheitsberichterstattung - Daten zu nichtübertragbaren Erkrankungen",
+      "url": "https://zenodo.org/records/24099416",
+      "decision": "rejected",
+      "reason": "The Zenodo record from the Robert Koch-Institut contains only tabular epidemiological health-reporting indicators (TSV, metadata, PDF) on non-communicable diseases, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "GraphMeXplain: Supporting datasets for Breast cancer and AML",
+      "url": "https://zenodo.org/records/25598920",
+      "decision": "rejected",
+      "reason": "The Zenodo record gives no description and only two zip files named for breast cancer and AML supporting a graph-explainability method, with nothing showing radiology images (AML data is typically omics or pathology), so it is likely out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Human femur fracture by mechanical compression: pre-fracture 3D surface scans an",
+      "url": "https://zenodo.org/records/25608988",
+      "decision": "added",
+      "reason": "catalog id femur-compression-fracture-ct-jaen (auto-added): Official Zenodo record (CC BY 4.0, open) with post-fracture CT DICOM series of eight ex-vivo dried human femurs, plus surface scans and measurements; not in the catalog and in scope as ex-vivo human CT.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "IMPACT OF IRON DEFICIENCY ANEMIA ON CARDIOVASCULAR FUNCTION AND MODERN APPROACHE",
+      "url": "https://zenodo.org/records/25554633",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 7-page PDF of a narrative review article on iron deficiency anemia and contains no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "INDICATIONS FOR THE USE OF MICRO-IMPLANTS AND MICROSCREWS IN ORTHODONTIC TREATME",
+      "url": "https://zenodo.org/records/24427125",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 138 KB PDF of a narrative literature review on orthodontic miniscrews, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "INFLAMMATORY ACTIVITY AND CARTILAGE DEGRADATION IN EARLY KNEE OSTEOARTHRITIS: TH",
+      "url": "https://zenodo.org/records/25607707",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 3-page article PDF (2943-2945.pdf) describing a knee OA study and ships no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "INNOVATIVE APPROACHES TO THE DIAGNOSIS AND SURGICAL TREATMENT OF ACUTE INTESTINA",
+      "url": "https://zenodo.org/records/25612895",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 264 KB PDF of a narrative review on acute intestinal obstruction and states that no new patient data were collected, so there is no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "INTEGRATING GRAPH MODELS INTO CONVOLUTIONAL NETWORKS FOR OBJECT SEGMENTATION: A ",
+      "url": "https://zenodo.org/records/25664012",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a single PDF review paper on graph models in CNN segmentation, with no imaging data and nothing radiology-related.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "K-LDCT: analysis code and de-identified case-level metrics for 2100 clinical low",
+      "url": "https://zenodo.org/records/25557608",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only analysis code and a case-level metrics table, with no CT images; the images are available only on formal request to the author and are not part of the release.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "LINC03112 putative microprotein: computational analyses and human brain DIA prot",
+      "url": "https://zenodo.org/records/25664378",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds proteomics DIA-NN reports and computational analysis materials for a microprotein study and contains no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Localizing Spherical Fiducials in C‐arm Based Cone‐Beam CT",
+      "url": "https://zenodo.org/records/4445444",
+      "decision": "added",
+      "reason": "catalog id cbct-spherical-fiducials-phantom-yaniv (auto-added): The official Zenodo record (CC BY 4.0, open) provides DICOM C-arm cone-beam CT projection cine loops and 3D reconstructions of two phantom studies, and no catalog entry covers it.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Lungenkrebs-Datenelemente – MiHUB (Datenelement-Katalog)",
+      "url": "https://zenodo.org/records/25619458",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a catalog of clinical data elements and terminology mappings for the lung-cancer patient pathway (2.1 MB zip), with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "MODERN ASPECTS OF ULTRASOUND DIAGNOSIS OF PANCREATIC HEAD CANCER",
+      "url": "https://zenodo.org/records/25603707",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a single PDF article about ultrasound diagnosis, so it has no image data and ultrasound is out of scope.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "MORPHOFUNCTIONAL CHANGES OF PERIODONTAL TISSUES DURING ORTHODONTIC TREATMENT: AN",
+      "url": "https://zenodo.org/records/24426964",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only a 138.7 KB PDF of a narrative review article on orthodontic periodontal changes, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Mouse AKI single-cell and single-nucleus resource with pseudobulk data and explo",
+      "url": "https://zenodo.org/records/25580988",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a mouse acute kidney injury single-cell/single-nucleus RNA-seq pseudobulk resource with no radiology images, so it is both animal-only and non-imaging.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Multispecies conifer sapwood taper, sapwood volume, and leaf area database and e",
+      "url": "https://zenodo.org/records/25566878",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a forestry database of conifer sapwood, leaf area and climate tables with code and figures, and it contains no human radiology imaging.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Nourish the Mind: Data, code book, and analytic code for an umbrella review of n",
+      "url": "https://zenodo.org/records/25616487",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only extraction spreadsheets, a citation matrix and analysis code for a nutrition umbrella review, with no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Open 3D cancer models reproduce a Nature model-fidelity result, resolved by canc",
+      "url": "https://zenodo.org/records/25583063",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a transcriptomic model-fidelity analysis (TSV table, Python scripts, markdown) of organoids, xenografts and cell lines, with no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "OSTEOMYELITIS OF THE JAWS: PATHOGENESIS, PATHOLOGICAL ANATOMY, CLASSIFICATION, C",
+      "url": "https://zenodo.org/records/25116428",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 133 KB PDF review article on jaw osteomyelitis and no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "OVERLOOKED CERVICAL COMPRESSION IN PATIENTS WITH LUMBAR STENOSIS: DIAGNOSTIC CHA",
+      "url": "https://zenodo.org/records/25583556",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 117 KB PDF review article on tandem spinal stenosis and no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Paired 64mT and 3T Brain MRI Scans of Healthy Subjects for Neuroimaging Research",
+      "url": "https://zenodo.org/records/20281403",
+      "decision": "added",
+      "reason": "catalog id paired-64mt-3t-brain-mri-healthy (auto-added): The official Zenodo record (open, MIT licence) provides 86 healthy-subject 64 mT brain MRI scans (T1w, T2w, FLAIR, DWI) with 11 paired 3T scans, and no catalog entry covers this dataset.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Patient Specific 3D Printable Mandibular Osteoma Model for Surgical Rehearsal an",
+      "url": "https://zenodo.org/records/24484542",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a single STL surface mesh of one patient's mandible derived from CBCT, with no CBCT images or other image data included.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "PedOmicsBench: A Multi-Omics Benchmark for Paediatric Cancer with Controls for L",
+      "url": "https://zenodo.org/records/25529864",
+      "decision": "rejected",
+      "reason": "The Zenodo record is a paediatric cancer multi-omics benchmark (RNA expression, methylation, copy number, mutations, fusions) built from OpenPedCan and contains no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "PET RANO 1.0 and RANO 2.0 response assessment in VORAFET study",
+      "url": "https://zenodo.org/records/25478030",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds only tabular clinical and radiological variables (MRI volumes, PET TBR) from the VORAFET vorasidenib low-grade glioma study, with no image data and restricted access.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "PLASTIK CHIQINDILARNI KIMYOVIY USULLAR BILAN QAYTA ISHLASH TEXNOLOGIYALARI: MEXA",
+      "url": "https://zenodo.org/records/25666596",
+      "decision": "rejected",
+      "reason": "The Zenodo record is an Uzbek-language PDF article on chemical recycling of plastic waste, with no medical imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "PROGNOSTICATION OF PROSTHODONTIC TREATMENT OUTCOMES BASED ON IMPLANT STABILITY D",
+      "url": "https://zenodo.org/records/25304969",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a single PDF of a literature review on prosthodontic implant outcomes and no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Protein structure dataset and residue-level identifiers for geometric cohorts",
+      "url": "https://zenodo.org/records/25664176",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds protein-structure identifiers and residue lists taken from X-ray crystallography PDB entries, not radiology imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "PSYCHOLOGICAL STATUS, QUALITY OF LIFE, AND ACTIVE PREVENTION STRATEGIES IN PATIE",
+      "url": "https://zenodo.org/records/25514800",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a PDF article reporting psychometric questionnaire results in microvascular angina patients, with no imaging data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Public PDF Accessibility Benchmark 2026: Structural Tagging, 240-DPI Contrast (\"",
+      "url": "https://zenodo.org/records/25660457",
+      "decision": "rejected",
+      "reason": "The Zenodo record holds PDF accessibility audit CSVs and scripts, with no medical or radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "QUANTITATIVE IMAGING CRITERIA OF SPINAL CANAL STENOSIS: FROM RADIOGRAPHIC INDICE",
+      "url": "https://zenodo.org/records/25578361",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 157 KB PDF review article on spinal canal stenosis measurement criteria, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "QUANTITATIVE T2 MAPPING MRI IN THE DETECTION OF EARLY HYALINE CARTILAGE DAMAGE I",
+      "url": "https://zenodo.org/records/25583645",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 117.6 KB PDF of a conference/journal paper (783-785.pdf) and no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "RADIOLOGICAL DIAGNOSIS AND MINIMALLY INVASIVE VERIFICATION OF NON-PALPABLE BREAS",
+      "url": "https://zenodo.org/records/24537581",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a 4-page PDF article giving a secondary analysis of dissertation abstracts, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "REASSESSMENT OF THE GRACE RISK SCORE FOR GUIDING CLINICAL MANAGEMENT AND RISK ST",
+      "url": "https://zenodo.org/records/25501316",
+      "decision": "rejected",
+      "reason": "The Zenodo record contains only a single PDF review article on GRACE risk scoring in acute coronary syndrome, with no image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
+    },
+    {
+      "name": "Replication data and code for \"Folded Hadamard A2D2E: Query-Efficient Main-Effec",
+      "url": "https://zenodo.org/records/25459201",
+      "decision": "rejected",
+      "reason": "Zenodo record holds simulation results and Python code for a black-box model explanation method (tabular diabetes/breast cancer/air-quality data), with no radiology image data.",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
     }
   ]
 }

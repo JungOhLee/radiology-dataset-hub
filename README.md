@@ -42,13 +42,13 @@ This hub is built around **dataset selection**:
 
 <!-- AUTOGEN:START -->
 
-**829 datasets** · 424 CT · 393 MRI · 91 PET · 187 X-ray · 504 native DICOM/NIfTI · 98 with reports/text · 446 with segmentation labels
+**854 datasets** · 432 CT · 418 MRI · 94 PET · 191 X-ray · 524 native DICOM/NIfTI · 100 with reports/text · 458 with segmentation labels
 
 Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-thorax) · [Cardiac](#cardiac) · [Vascular](#vascular) · [Abdominal](#abdominal) · [Pelvic & Prostate](#pelvic-prostate) · [Musculoskeletal](#musculoskeletal) · [Breast](#breast) · [Head & Neck](#head-neck) · [Dental & Maxillofacial](#dental-maxillofacial) · [Whole-Body](#whole-body) · [Unspecified / various body parts](#unspecified-various-body-parts) · [Phantoms (non-anatomical)](#phantoms-non-anatomical) · [Data Repositories & Portals](#data-repositories-portals)
 
-**Legend** — Format: 🟢 native raw (DICOM/NIfTI/NRRD) · 🟡 derived (PNG/JPEG). Text = paired reports/captions/QA (i.e. image–text / multimodal) · Seg = segmentation masks · Protocols = MRI sequences / CT phases / PET tracers (✅ multi-sequence when not itemised). 🏷 = label/annotation set for another dataset's images. Access: OPEN = direct download · REGISTRATION = free account · DUA = data-use agreement · REQUEST = apply for access. **Datasets covering several body regions (168) appear under each region.**
+**Legend** — Format: 🟢 native raw (DICOM/NIfTI/NRRD) · 🟡 derived (PNG/JPEG). Text = paired reports/captions/QA (i.e. image–text / multimodal) · Seg = segmentation masks · Protocols = MRI sequences / CT phases / PET tracers (✅ multi-sequence when not itemised). 🏷 = label/annotation set for another dataset's images. Access: OPEN = direct download · REGISTRATION = free account · DUA = data-use agreement · REQUEST = apply for access. **Datasets covering several body regions (177) appear under each region.**
 
-### 🧠 Neuro (Brain & Spine)  <sub>(248)</sub>
+### 🧠 Neuro (Brain & Spine)  <sub>(258)</sub>
 
 | Dataset | Modality | Year | Format | Text | Seg | Protocols | Access | Size |
 | --- | --- | --- | --- | :-: | :-: | :-: | --- | --- |
@@ -60,9 +60,11 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [Clinical Brain MRI Motion Artifact Paired Dataset](https://figshare.com/articles/dataset/A_clinical_brain_MRI_dataset_of_naturally_occurring_motion_artifacts_with_paired_artifact-free_images/30978316) | MRI | 2026 | 🟡 unspecified | — | — | T1w, T1w-CE, T2w, FLAIR | OPEN | 5,143 paired 2D slices from 731 patients and 147 paired 3D volumes from 146 patients; ~16 GB |
 | [Dizziness/Vertigo MRI (ds009259)](https://openneuro.org/datasets/ds009259) | MRI | 2026 | 🟢 NIfTI | — | — | T1w, T2w, FLAIR | OPEN | 477 participants (age 30-89, 290 F / 187 M); one T1w, one T2w and one FLAIR MRI each (1,431 NIfTI images); ~6.6 GB |
 | [FOMO260K](https://doi.org/10.57967/hf/8670) | MRI | 2026 | 🟢 NIfTI | — | — | T1w, T1w-CE, T2w, FLAIR … | OPEN | 260,927 MRI scans / 77,589 sessions / 55,378 subjects from 910 public sources |
+| [FUH Lumbar Axial MRI](https://data.mendeley.com/datasets/wjxkrkxhb8) | MRI | 2026 | 🟢 DICOM, PNG | — | ✅ | T2w | OPEN | 500 patients / 500 axial examinations; one 2.87 GB zip |
 | [MISTIE III Brain Segmentation](https://physionet.org/content/mistie-iii-brain-segmentation/) | CT | 2026 | 🟡 NIfTI, PNG | — | ✅ | contrast-unspecified, CTA | DUA | 10 defaced head CT volumes from 10 participants with manual and automated brain masks, plus PNG mask overlays and pass/fail ratings for 5,062 scans from 499 participants; download size not stated |
 | [MRI-PairedField](https://doi.org/10.5281/zenodo.22816860) | MRI | 2026 | 🟡 NIfTI | — | — | T1w, T2w, FLAIR | OPEN | 518 volume records / 161 paired cases / 259 same-contrast image pairs; 424 public NIfTI volumes (~20.36 GB), 94 ADNI volumes not redistributed |
 | [MRIxFields2026](https://huggingface.co/datasets/MRIxFields-Consortium/MRIxFields2026) | MRI | 2026 | 🟢 NIfTI | — | — | T1w, T2w, FLAIR | DUA | 2,539 MRI acquisitions / 1,095 participants (paired cohort: 40 healthy volunteers x 5 field strengths, 600 acquisitions; unpaired cohort: 1,055 participants, 1,939 acquisitions) |
+| [MS3SEG](https://doi.org/10.6084/m9.figshare.30393475) | MRI | 2026 | 🟢 DICOM, NIfTI | — | ✅ | T1w, T2w, FLAIR | OPEN | 100 patients, 4 series each (single timepoint); about 2,000 annotated axial FLAIR slices; 6.74 GB |
 | [MedForge-90K](https://huggingface.co/datasets/RichardChenZH/MedForge-90K) | MRI, X-ray | 2026 | 🟡 other | ✅ | ✅ | T1w-CE, radiograph | OPEN | 95,276 images: 31,990 real (9,998 brain MRI, 12,000 chest X-ray, 9,992 fundus) + 63,286 deepfakes from 10 editors (32,394 edit, 30,892 remove); 22.5 GB |
 | [MedRCube](https://huggingface.co/datasets/Flmc/MedRCube) | X-ray, CT, MRI | 2026 | 🟡 other | ✅ | — | radiograph, contrast-unspecified | OPEN | 7,626 multiple-choice VQA samples from 36 source datasets |
 | [MedVIGIL](https://huggingface.co/datasets/jhq0709/MedVIGIL) | CT, MRI, X-ray | 2026 | 🟡 JPEG, PNG | ✅ | — | radiograph, contrast-unspecified, T1w, T2w | OPEN | 240 cases (VQA-RAD 120, SLAKE 60, ROCO 60); 2,002 MCQ probes + 2,002 open-ended twins; 180 counterfactual triplets; 240 source images + 540 perturbed images (full benchmark 300 cases incl. 60 credentialed CXR cases not released here) |
@@ -78,6 +80,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [Perle AI Multimodal CT Radiology Reports](https://huggingface.co/datasets/Perle-ai/multimodal-ct-radiology-reports) | CT | 2026 | 🟢 DICOM | ✅ | — | non-contrast, arterial, portal-venous, contrast-unspecified | DUA | 10 subjects, 171 series, 32,225 DICOM instances |
 | [RSNA 2025 Aneurysm 26-class Seg Labels](https://huggingface.co/datasets/spc819/rsna2025-aneurysm-26class-seg) 🏷 | CT, MRI | 2026 | 🟡 none | — | ✅ | CTA, MRA, T1w-CE, T2w | OPEN | 4,344 label volumes (uint8 NIfTI, one per SeriesInstanceUID) for the 4,348-series Kaggle training set: 4,317 in the converted axial image space + 27 multiframe MR series in dcm2niix coronal/sagittal space; ~1.3 GB |
 | [RadM-Bench](https://huggingface.co/datasets/Elizabeth123/RadM-Bench) | CT, MRI, X-ray | 2026 | 🟡 PNG, JPEG, other | ✅ | — | contrast-unspecified, radiograph | OPEN | 720 cases (360 RadEdu Eurorad teaching cases + 360 RealClin Chinese routine clinical cases; 80 per subspecialty) |
+| [SENORA-MRI](https://zenodo.org/records/20773721) | MRI | 2026 | 🟢 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | 103 participants, up to 8 sequences each; 23 manual lesion masks; 5.0 GB |
 | [SLAKE-VReason](https://huggingface.co/datasets/EvidenceAIResearch/SLAKE-VReason) | CT, MRI, X-ray | 2026 | 🟡 JPEG | ✅ | — | contrast-unspecified, T1w, T2w, radiograph | OPEN | 7,033 QA examples (train 4,919 / validation 1,053 / test 1,061) on SLAKE images |
 | [SNRAware ULF MRI](https://huggingface.co/datasets/tj-rnd/snraware-ulf-mri_paper) | MRI | 2026 | 🟢 raw-data, NumPy | — | — | kspace-raw, T1w, T2w, PD | OPEN | 25 low-field acquisitions (10 ACR phantom, 10 knee, 3 wrist, 2 brain) as raw MRD2 with complex input and SNRAware-denoised arrays, plus 3 T T1/T2/PD brain reference arrays of one participant; ~8.3 GB |
 | [T2-SPRING in-vivo dataset](https://zenodo.org/records/25525279) | MRI | 2026 | 🟢 NIfTI | — | — | T2w, relaxometry-map, T1w | OPEN | 1 healthy volunteer, one scanning session: 4 MS-MESE slice orientations acquired twice (test and retest, labelled ses-1/ses-2) as 16-echo 4D NIfTI (8 magnitude + 8 phase) plus 1 defaced 3D MPRAGE; ~844 MB |
@@ -88,6 +91,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [UTSW-Glioma](https://www.cancerimagingarchive.net/collection/utsw-glioma/) | MRI | 2026 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR | OPEN | 625 patients / 6,349 series; 22.9 GB |
 | [brainloc brain_v3b](https://huggingface.co/datasets/liamchalcroft/brainloc-brain-v3b-train) | MRI | 2026 | 🟡 PNG | — | — | T1w, T1w-CE, T2w, FLAIR … | OPEN | 5,514 2D brain MRI slices (480x480 PNG): train 4,351 slices from 1,118 patients (4,852 lesion boxes) plus 100 lesion-forger IXI slices; held-out test 1,063 slices from 285 patients (1,248 boxes; 232 lesion-free); 552 AI-generated tool-use SFT episodes. Patient counts are source case ids (MSD Task01 lists some patients under two ids). |
 | [BCBM-RadioGenomics](https://www.cancerimagingarchive.net/collection/bcbm-radiogenomics/) | MRI | 2025 | 🟡 NIfTI | — | ✅ | T1w-CE | OPEN | 268 T1 post-contrast MRI studies / 165 patients (3,089 series); 10.72 GB |
+| [BIND](https://bdsp.io/content/n1vba1x5qt62frfjem65/) | MRI, CT, PET | 2025 | 🟢 NIfTI | ✅ | — | T1w, T2w, FLAIR, DWI … | DUA | 38,942 individuals, 108,737 clinical encounters, 1,791,935 images (1,724,300 MRI, 54,154 CT, 5,720 PET, 655 SPECT) |
 | [BRISC2025](https://www.kaggle.com/datasets/briscdataset/brisc2025) | MRI | 2025 | 🟡 JPEG | — | ✅ | T1w-CE | OPEN | 6,000 contrast-enhanced T1-weighted MRI images across axial, sagittal, and coronal planes |
 | [BraTS-Lighthouse 2025](https://www.synapse.org/Synapse:syn64153130) | MRI | 2025 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR | REGISTRATION | 11 tasks. New 2025 data: BraTS-METS 2025 with 1,296 training / 179 validation / 305 test pre- and post-treatment metastasis cases, and a 150-case Lighthouse test set (75 metastases, 25 gliomas, 25 meningiomas, 25 meningioma-RT). Most other segmentation tasks reuse earlier BraTS training/validation data. |
 | [Brain-Mets-Lung-MRI-Path-Segs](https://www.cancerimagingarchive.net/collection/brain-mets-lung-mri-path-segs/) | MRI | 2025 | 🟡 NIfTI, TIFF | — | ✅ | T1w-CE, FLAIR | OPEN | 19.21 GB; 103 patients (111 imaging-pathology pairs) |
@@ -97,6 +101,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [FLARE-Task4-MRI-FM](https://huggingface.co/datasets/FLARE-MedFM/FLARE-Task4-MRI-FM) | MRI | 2025 | 🟢 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | REGISTRATION | 10,000+ unlabeled 3D MRI volumes for pretraining, plus smaller labeled downstream sets |
 | [Germinoma MRI/CT Dataset](https://doi.org/10.1038/s41597-025-04596-7) | MRI, CT | 2025 | 🟢 DICOM, NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | 65 patients; 63 CT and 50 MRI studies |
 | [Head CTA Aneurysm DICOM Dataset](https://zenodo.org/records/15697196) | CT | 2025 | 🟢 DICOM | — | ✅ | CTA | OPEN | 172 head CTA series (90 controls, 82 aneurysm cases); 25.58 GB (Dataset.zip) |
+| [LSS MRI AISSLab](https://data.mendeley.com/datasets/rgb77xm3jf) | MRI | 2025 | 🟢 DICOM, PNG | — | ✅ | T2w | OPEN | 500 patients / 500 examinations, 8,500 sagittal slices, 2,979 foraminal boxes (469 patients); 2.04 GB zip |
 | [Low-Field Infant Brain MRI (0.35 T)](https://doi.org/10.57760/sciencedb.10690) | MRI | 2025 | 🟢 NIfTI | — | ✅ | T2w | DUA | 100 infants (54 female, 46 male), one axial T2w scan each (14-16 slices) |
 | [MR-RATE](https://huggingface.co/datasets/Forithmus/MR-RATE) | MRI | 2025 | 🟢 NIfTI | ✅ | ✅ | T1w, T1w-CE, T2w, FLAIR … | REGISTRATION | 705,254 MRI volumes from 98,334 studies of 83,425 patients (~8-38 TB across repositories) |
 | [MU-Glioma-Post](https://www.cancerimagingarchive.net/collection/mu-glioma-post/) | MRI | 2025 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR | OPEN | 11 GB; 203 patients (596 timepoints) |
@@ -106,6 +111,8 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [Nigerian Brain MRI](https://doi.org/10.25663/brainlife.pub.61) | MRI | 2025 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR | DUA | 88 participants (31 dementia, 22 Parkinson's disease, 35 controls); 761 anatomical sequences; >15 GB including derivatives |
 | [OpenMind](https://huggingface.co/datasets/AnonRes/OpenMind) | MRI | 2025 | 🟢 NIfTI | — | ✅ | T1w, T2w | OPEN | ~114K MRI images (1.04 TB) curated from 800 OpenNeuro datasets across 30+ scanners |
 | [Paired 3T-7T MRI Hippocampal Subfields](https://doi.org/10.1038/s41597-025-04586-9) | MRI | 2025 | 🟢 DICOM, NIfTI | — | ✅ | T1w, T2w, fMRI, DWI | OPEN | 20 healthy volunteers, each with paired 3T and 7T scans |
+| [Paired Head CT-MRI](https://zenodo.org/records/17486320) | CT, MRI | 2025 | 🟡 NIfTI | — | — | T1w, T1w-CE, contrast-unspecified | OPEN | 120 patients: 240 CT volumes (soft + sharp kernel) and 180 T1-w MRI volumes; 40.1 GB |
+| [Pituitary Adenoma Multimodal MRI (ds006248)](https://openneuro.org/datasets/ds006248) | MRI | 2025 | 🟢 NIfTI | — | ✅ | T1w, T1w-CE, T2w, DWI | OPEN | 50 patients, up to 10 sequences each (310 anatomical volumes plus 88 ADC/eADC maps); 6.9 GB |
 | [Pituitary NET MRI (UCL)](https://doi.org/10.6084/m9.figshare.27894084) | MRI | 2025 | 🟡 NIfTI | — | ✅ | T1w-CE, T2w | OPEN | 136 patients (T1w-CE for all, co-registered T2w for most) |
 | [PreCT-160K](https://huggingface.co/datasets/Luffy503/PreCT-160K) | CT | 2025 | 🟢 NIfTI | — | — | contrast-unspecified | OPEN | ~160,000 CT volumes; ~5.63TB |
 | [RSNA 2025 Aneurysm Detection](https://www.kaggle.com/competitions/rsna-intracranial-aneurysm-detection) | CT, MRI | 2025 | 🟢 DICOM | — | ✅ | CTA, MRA, T1w-CE, T2w | REGISTRATION | MIRA v2.0: 5,041 series / 3,996 studies / 3,251 patients from 21 sites; 178 series with segmentations; zip 242.2 GB (356.3 GB unpacked). Kaggle training set: 4,348 series, 311.25 GB |
@@ -134,6 +141,8 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [IMed-361M](https://huggingface.co/datasets/General-Medical-AI/IMed-361M) | CT, MRI, X-ray, PET | 2024 | 🟡 PNG, NumPy | — | ✅ | contrast-unspecified, CTA, T1w, T1w-CE … | REGISTRATION | 287 GB; ~6.4M image-mask pairs with 361 million masks |
 | [ISLES 2024](https://isles-24.grand-challenge.org/) | CT, MRI | 2024 | 🟡 NIfTI | — | ✅ | non-contrast, CTA, perfusion, DWI | REGISTRATION | ~150 training cases; 99.01 GB on Zenodo |
 | [Learn2Reg](https://learn2reg.grand-challenge.org/) | CT, MRI, PET | 2024 | 🟡 NIfTI | — | ✅ | T1w, FLAIR, non-contrast, contrast-unspecified … | OPEN | Multiple task datasets (e.g., OASIS 416 brain MR scans, extended NLST lung CT, ThoraxCBCT, Abdomen CT-CT 30/20, Abdomen MR-CT, Hippocampus MR 263/131, whole-body PSMA PET/CT ~597 scans) |
+| [MMCSD](https://www.synapse.org/Synapse:syn63903115) | MRI, CT | 2024 | 🟡 NIfTI | — | — | T1w, T2w, contrast-unspecified | REGISTRATION | 250 patients, 5 series each (1,250 NIfTI files, about 7.3 GB) |
+| [MOTUM](https://doi.org/10.12751/g-node.tvzqc5) | MRI | 2024 | 🟢 DICOM, NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR | OPEN | 67 patients (29 high-grade glioma, 38 brain metastasis), 4 sequences each; 939 MiB |
 | [MSLesSeg 2024](https://iplab.dmi.unict.it/mfs/ms-les-seg/) | MRI | 2024 | 🟡 NIfTI | — | ✅ | T1w, T2w, FLAIR | REGISTRATION | ~90 patients, ~150 MRI timepoints (1-5 per patient) |
 | [MedPix-2.0](https://huggingface.co/datasets/architojha/medpix-2.0-dataset) | CT, MRI, X-ray | 2024 | 🟡 JPEG | ✅ | — | T1w, T2w, contrast-unspecified, radiograph | OPEN | 2,050 image-text case items |
 | [MedTrinity-25M](https://huggingface.co/datasets/UCSC-VLAA/MedTrinity-25M) | CT, MRI, X-ray | 2024 | 🟡 JPEG, PNG | ✅ | — | contrast-unspecified, radiograph | REGISTRATION | ~25M images (18M accessible image-text pairs) across 10 modalities |
@@ -155,7 +164,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [Meningioma-SEG-CLASS](https://www.cancerimagingarchive.net/collection/meningioma-seg-class/) | MRI | 2023 | 🟢 DICOM | — | ✅ | T1w, T1w-CE, FLAIR | DUA | 96 patients (180 studies, 674 series, 47,520 images, 9.39 GB) |
 | [Pretreat-MetsToBrain-Masks](https://www.cancerimagingarchive.net/collection/pretreat-metstobrain-masks/) | MRI | 2023 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR | OPEN | 200 subjects (1000 studies), 1.7 GB |
 | [Queensland Twin Adolescent Brain (QTAB)](https://openneuro.org/datasets/ds004146) | MRI | 2023 | 🟢 NIfTI | — | — | T1w, T2w, FLAIR, SWI … | OPEN | 417 subjects (twin pairs), ~683 GB, 27718 files; two timepoints |
-| [RHUH-GBM](https://www.cancerimagingarchive.net/collection/rhuh-gbm/) | MRI | 2023 | 🟢 DICOM, NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | DUA | 40 patients; ~600 series, 37,425 DICOM images (15.96 GB) plus 2.9 GB NIfTI |
+| [RHUH-GBM](https://www.cancerimagingarchive.net/collection/rhuh-gbm/) | MRI | 2023 | 🟢 DICOM, NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | 40 patients; ~600 series, 37,425 DICOM images (15.96 GB) plus 2.9 GB NIfTI |
 | [ReMIND](https://www.cancerimagingarchive.net/collection/remind/) | MRI | 2023 | 🟡 DICOM | — | ✅ | T1w, T1w-CE, T2w, FLAIR | OPEN | 114 subjects; 43.6 GB (preop MRI 4 sequences, 301 intraop MRI series, 320 intraop 3D US series) |
 | [SA-Med2D-20M](https://huggingface.co/datasets/OpenGVLab/SA-Med2D-20M) | CT, MRI, X-ray | 2023 | 🟡 PNG | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | ~16M images / 20M masks (16M version publicly released), 353 GB |
 | [SAROS](https://github.com/UMEssen/SAROS-dataset) | CT | 2023 | 🟡 none | — | ✅ | contrast-unspecified | OPEN | 882 subjects, 900 whole-body CT series, ~13,000 sparsely annotated axial slices |
@@ -173,6 +182,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [ISLES 2022](https://zenodo.org/records/7153326) | MRI | 2022 | 🟡 NIfTI | — | ✅ | DWI, FLAIR | OPEN | 250 training cases |
 | [LUMIERE](https://springernature.figshare.com/articles/dataset/The_LUMIERE_Dataset/16944846) | MRI | 2022 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR | OPEN | 91 patients, 638 study dates, 2487 MRI images (~32.5 GB imaging ZIP) |
 | [MR-ART](https://openneuro.org/datasets/ds004173) | MRI | 2022 | 🟡 NIfTI | — | — | T1w | OPEN | 148 healthy adults, up to 3 T1-weighted scans each (8 participants miss one motion scan) |
+| [MS Brain MRI (Baghdad)](https://data.mendeley.com/datasets/8bctsm8jz7/1) | MRI | 2022 | 🟢 NIfTI | — | ✅ | T1w, T2w, FLAIR | OPEN | 60 patients, 3 sequences and 3 lesion masks each; 745 MB |
 | [NAKO](https://transfer.nako.de/transfer/) | MRI | 2022 | 🟢 DICOM | — | — | T1w, FLAIR, SWI, MRA … | REQUEST | ~30,000 imaging participants (of 205,000 total cohort) |
 | [RSNA 2022 Cervical Spine Fracture](https://www.kaggle.com/competitions/rsna-2022-cervical-spine-fracture-detection) | CT | 2022 | 🟢 DICOM | — | ✅ | non-contrast | REGISTRATION | ~3,000 CT studies; download 203.32 GB zip via MIRA (343.51 GB unpacked, same as the Kaggle copy): 2,019 training + 3 example test studies |
 | [RadImageNet](https://www.radimagenet.com/) | CT, MRI | 2022 | 🟡 PNG, JPEG | — | — | contrast-unspecified, T1w, T2w | REQUEST | ~1.35 million annotated images from 131,000+ patients (CT, MRI, ultrasound) |
@@ -187,7 +197,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [BrainPTM 2021](https://brainptm-2021.grand-challenge.org/) | MRI | 2021 | 🟡 unspecified | — | ✅ | T1w, DWI | DUA | 75 cases (60 training with annotations, 15 test without) |
 | [FeTA](https://www.synapse.org/Synapse:syn25649159) | MRI | 2021 | 🟡 NIfTI | — | ✅ | T2w | DUA | ~80 subjects (FeTA 2021) |
 | [FeTS 2021/2022](https://fets-ai.github.io/Challenge/) | MRI | 2021 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR | REGISTRATION | — |
-| [GLIS-RT](https://www.cancerimagingarchive.net/collection/glis-rt/) | CT, MRI | 2021 | 🟢 DICOM | — | ✅ | T1w-CE, FLAIR, contrast-unspecified | OPEN | 230 patients (28.26 GB) |
+| [GLIS-RT](https://www.cancerimagingarchive.net/collection/glis-rt/) | CT, MRI | 2021 | 🟢 DICOM | — | ✅ | T1w-CE, FLAIR, contrast-unspecified | REQUEST | 230 patients (28.26 GB) |
 | [Large IA Segmentation](https://zenodo.org/records/6801398) | CT | 2021 | 🟡 unspecified | — | ✅ | CTA | REQUEST | 1,476 3D CTA images: internal 1,338 (1,489 aneurysms, 6 institutions) + external 138 (101 aneurysms, 2 institutions); download size not stated |
 | [MSSEG-2](https://portal.fli-iam.irisa.fr/msseg-2/) | MRI | 2021 | 🟡 NIfTI | — | ✅ | FLAIR | REGISTRATION | 100 patients, 2 time-points each |
 | [MUG500+](https://figshare.com/articles/dataset/MUG500_Repository/9616319) | CT | 2021 | 🟢 NRRD | — | ✅ | contrast-unspecified | OPEN | 500 healthy skulls + 29 craniotomy skulls with implants; 210.02 GB |
@@ -211,7 +221,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [VerSe](https://github.com/anjany/verse) | CT | 2020 | 🟢 NIfTI | — | ✅ | contrast-unspecified | OPEN | 374 CT scans / ~4,500 vertebrae |
 | [fastMRI Brain](https://fastmri.med.nyu.edu) | MRI | 2020 | 🟢 HDF5, DICOM | — | — | T1w, T1w-CE, T2w, FLAIR … | DUA | 6,970 brain MRI volumes |
 | [ACRIN-DSC-MR-Brain](https://www.cancerimagingarchive.net/collection/acrin-dsc-mr-brain/) | MRI, CT | 2019 | 🟢 DICOM | — | — | T1w, T2w, FLAIR, DWI … | REQUEST | 123 subjects / 566 studies / 7,629 series / 717,070 images (86.89 GB) |
-| [ACRIN-FMISO-Brain](https://www.cancerimagingarchive.net/collection/acrin-fmiso-brain/) | PET, MRI, CT | 2019 | 🟢 DICOM | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | 96 GB |
+| [ACRIN-FMISO-Brain](https://www.cancerimagingarchive.net/collection/acrin-fmiso-brain/) | PET, MRI, CT | 2019 | 🟢 DICOM | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | REQUEST | 96 GB |
 | [Crowds-Cure-2018](https://www.cancerimagingarchive.net/analysis-result/crowds-cure-2018/) 🏷 | CT | 2019 | 🟡 none | — | — | contrast-unspecified | OPEN | 4,756 bi-directional lesion measurements on CT scans of 324 patients from 13 TCIA collections; label files 5.76 MB |
 | [EDEN2020 Healthy Brain MRI](https://zenodo.org/records/3994749) | MRI | 2019 | 🟢 NIfTI | — | — | T1w, FLAIR, SWI, MRA … | OPEN | 15 healthy adult subjects (~6.6 GB, one zip per subject) |
 | [OASIS-3](https://sites.wustl.edu/oasisbrains/) | MRI, PET | 2019 | 🟢 NIfTI, DICOM | — | ✅ | T1w, T2w, FLAIR, perfusion … | DUA | 1378 participants |
@@ -219,7 +229,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [iSeg](https://iseg2019.web.unc.edu) | MRI | 2019 | 🟡 Analyze | — | ✅ | T1w, T2w | DUA | iSeg-2019: 39 subjects (multi-site) |
 | [ABCD Study](https://nda.nih.gov/abcd) | MRI | 2018 | 🟢 NIfTI, DICOM | — | — | T1w, T2w, DWI, DTI … | DUA | ~11,880 children |
 | [BigBrain FDG PET Brain Phantom](https://zenodo.org/records/8045458) | PET, MRI, CT | 2018 | 🟢 NIfTI, raw-data, MAT | — | ✅ | FDG, T1w | OPEN | 1 digital phantom (uptake, attenuation map, CT, MRI and tissue-class volumes); ~3.1 GB across 7 files |
-| [Brain-Tumor-Progression](https://www.cancerimagingarchive.net/collection/brain-tumor-progression/) | MRI | 2018 | 🟡 DICOM | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | 3.16 GB |
+| [Brain-Tumor-Progression](https://www.cancerimagingarchive.net/collection/brain-tumor-progression/) | MRI | 2018 | 🟡 DICOM | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | REQUEST | 3.16 GB |
 | [CPTAC-GBM](https://www.cancerimagingarchive.net/collection/cptac-gbm/) | MRI, CT | 2018 | 🟢 DICOM | — | — | T1w, T1w-CE, T2w, FLAIR … | REGISTRATION | 41.1 GB radiology (192.6 GB with histopathology) |
 | [CQ500](http://headctstudy.qure.ai/dataset) | CT | 2018 | 🟢 DICOM | — | — | non-contrast | OPEN | 491 head CT scans; unofficial Kaggle mirror 40.89 GB |
 | [Calgary-Campinas CC-359](https://www.ccdataset.com) | MRI | 2018 | 🟢 NIfTI, raw-data | — | ✅ | T1w, kspace-raw | REGISTRATION | 359 T1w volumes (+ raw k-space subset) |
@@ -237,11 +247,11 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [CRL Fetal Brain Atlas](http://crl.med.harvard.edu/research/fetal_brain_atlas/) | MRI | 2017 | 🟡 NIfTI | — | ✅ | T2w | OPEN | Atlas derived from MRI of 81 healthy fetuses (19-39 GA weeks); per-gestational-week template and label volumes (~weeks 21-38) |
 | [HCP Young Adult](https://www.humanconnectome.org/study/hcp-young-adult) | MRI | 2017 | 🟢 NIfTI | — | ✅ | T1w, T2w, fMRI, DWI | REGISTRATION | 1206 subjects |
 | [Healthy Brain Network (HBN)](https://fcon_1000.projects.nitrc.org/indi/cmi_healthy_brain_network/) | MRI | 2017 | 🟢 NIfTI | — | — | T1w, T2w, DWI, fMRI | DUA | 5,000+ target subjects; thousands of MRI datasets released (8,000+ total participants enrolled) |
-| [LGG-1p19qDeletion](https://www.cancerimagingarchive.net/collection/lgg-1p19qdeletion/) | MRI | 2017 | 🟢 DICOM | — | ✅ | T1w, T2w | OPEN | 2.8 GB |
+| [LGG-1p19qDeletion](https://www.cancerimagingarchive.net/collection/lgg-1p19qdeletion/) | MRI | 2017 | 🟢 DICOM | — | ✅ | T1w, T2w | REQUEST | 2.8 GB |
 | [M-CRIB](https://github.com/DevelopmentalImagingMCRI/M-CRIB_atlas) | MRI | 2017 | 🟡 NIfTI | — | ✅ | T1w, T2w | OPEN | 10 neonates (individual images plus group T1/T2 templates) |
 | [TCGA-LGG-Mask](https://www.cancerimagingarchive.net/analysis-result/tcga-lgg-mask/) 🏷 | MRI | 2017 | 🟡 none | — | ✅ | T1w, T2w, T1w-CE, FLAIR | OPEN | 406 ROI masks / 108 patients (81 with all four sequences); clinical data and VASARI scores for 188 patients |
 | [WMH Segmentation Challenge](https://wmh.isi.uu.nl/) | MRI | 2017 | 🟢 NIfTI | — | ✅ | FLAIR, T1w | REGISTRATION | 60 training subjects |
-| [IvyGAP](https://www.cancerimagingarchive.net/collection/ivygap/) | MRI | 2016 | 🟢 DICOM | — | — | ✅ | OPEN | 139.98 GB |
+| [IvyGAP](https://www.cancerimagingarchive.net/collection/ivygap/) | MRI | 2016 | 🟢 DICOM | — | — | ✅ | REQUEST | 139.98 GB |
 | [KORA-MRI](https://www.helmholtz-munich.de/en/epi/cohort/kora) | MRI | 2016 | 🟢 DICOM | — | — | cine, T1w, relaxometry-map, MRA | DUA | ~400 participants (whole-body MRI sub-study of KORA-FF4) |
 | [Rhineland Study](https://www.rheinland-studie.de/en/) | MRI | 2016 | 🟢 DICOM | — | — | T1w, FLAIR, DTI, fMRI … | REQUEST | ~20,000-participant target (>10,000 enrolled) |
 | [Tromsø Study](https://uit.no/research/tromsostudy) | DXA, MRI | 2016 | 🟢 DICOM | — | — | whole-body, regional, T1w | REQUEST | Tens of thousands of participants across seven survey waves (DXA and brain MRI collected in sub-samples) |
@@ -255,11 +265,11 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [QIN-BRAIN-DSC-MRI](https://www.cancerimagingarchive.net/collection/qin-brain-dsc-mri/) | MRI | 2015 | 🟡 DICOM | — | ✅ | T1w-CE, perfusion | DUA | 49 subjects / 52 studies / 349 series / 116,778 images; 30.76 GB |
 | [QIN-GBM-Treatment-Response](https://www.cancerimagingarchive.net/collection/qin-gbm-treatment-response/) | MRI | 2015 | 🟢 DICOM | — | — | T1w, T1w-CE, T2w, FLAIR … | DUA | 54 patients / 106 studies / 1,942 series / 589,314 images; 33.51 GB |
 | [GBM-MR-NER-Outcomes](https://www.cancerimagingarchive.net/analysis-result/gbm-mr-ner-outcomes/) 🏷 | MRI | 2014 | 🟢 DICOM | — | — | T1w-CE, perfusion | DUA | 45 patients; feature maps 52 subjects / 156 series / 1,239 images (48.02 MB); clinical/genomic/radiologist XLSX (33.48 kB) |
-| [REMBRANDT](https://www.cancerimagingarchive.net/collection/rembrandt/) | MRI | 2014 | 🟢 DICOM | — | — | T1w, T1w-CE, T2w, FLAIR | OPEN | 10.59 GB |
-| [TCGA-GBM](https://www.cancerimagingarchive.net/collection/tcga-gbm/) | MRI, CT, X-ray | 2014 | 🟢 DICOM | — | — | T1w, T1w-CE, T2w, FLAIR … | OPEN | 73.51 GB |
+| [REMBRANDT](https://www.cancerimagingarchive.net/collection/rembrandt/) | MRI | 2014 | 🟢 DICOM | — | — | T1w, T1w-CE, T2w, FLAIR | REQUEST | 10.59 GB |
+| [TCGA-GBM](https://www.cancerimagingarchive.net/collection/tcga-gbm/) | MRI, CT, X-ray | 2014 | 🟢 DICOM | — | — | T1w, T1w-CE, T2w, FLAIR … | REQUEST | 73.51 GB |
 | [TCGA-GBM-QI-Radiogenomics](https://www.cancerimagingarchive.net/analysis-result/tcga-gbm-qi-radiogenomics/) 🏷 | MRI | 2014 | 🟡 none | — | ✅ | — | OPEN | 55 patients; AIM segmentations ~596 KB plus segmentation summary XLS (~123 KB); corresponding TCGA-GBM MR images 51 subjects / 103 series / 5,549 images (1.86 GB) |
 | [TCGA-GBM-Radiogenomics](https://www.cancerimagingarchive.net/analysis-result/tcga-gbm-radiogenomics/) 🏷 | MRI | 2014 | 🟡 none | — | — | — | OPEN | 75 patients; 29.92 KB XLSX (image subset used: 71 subjects, 136 studies, 1,454 series, 197,546 DICOM images, 23.11 GB) |
-| [TCGA-LGG](https://www.cancerimagingarchive.net/collection/tcga-lgg/) | MRI, CT | 2014 | 🟢 DICOM | — | — | T1w, T1w-CE, T2w, FLAIR … | OPEN | 42.92 GB |
+| [TCGA-LGG](https://www.cancerimagingarchive.net/collection/tcga-lgg/) | MRI, CT | 2014 | 🟢 DICOM | — | — | T1w, T1w-CE, T2w, FLAIR … | REQUEST | 42.92 GB |
 | [The Maastricht Study](https://www.demaastrichtstudie.nl/research/data-guidelines) | MRI | 2014 | 🟢 DICOM | — | — | T1w, FLAIR, DWI | REQUEST | ~10,000 participants (deep-phenotyping cohort target) |
 | [UK Biobank Imaging](https://www.ukbiobank.ac.uk/) | MRI, DXA | 2014 | 🟢 DICOM, NIfTI | — | — | T1w, FLAIR, SWI, DWI … | REQUEST | ~100,000 participants imaged; abdominal MRI-derived phenotypes for 40,000+ |
 | [Whitehall II Imaging Sub-study](https://www.dementiasplatform.uk/) | MRI | 2014 | 🟢 DICOM, NIfTI | — | — | T1w, FLAIR, SWI, DTI … | REQUEST | ~800 participants (brain MRI sub-study of the Whitehall II cohort) |
@@ -301,7 +311,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [UCSF-BMSR](https://imagingdatasets.ucsf.edu/dataset/1) | MRI | — | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, FLAIR | DUA | 560 brain MRIs / 412 patients; 5136 annotated brain metastases |
 | [UCSF-PCNSL](https://registry.opendata.aws/ucsf-pcnsl/) | MRI | — | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, FLAIR, DWI | REQUEST | 150 patients |
 
-### 🫁 Chest & Thorax  <sub>(227)</sub>
+### 🫁 Chest & Thorax  <sub>(232)</sub>
 
 | Dataset | Modality | Year | Format | Text | Seg | Protocols | Access | Size |
 | --- | --- | --- | --- | :-: | :-: | :-: | --- | --- |
@@ -318,8 +328,9 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [CT-SpatialVQA](https://huggingface.co/datasets/Mashrafi2827/CT-SpatialVQA) 🏷 | CT | 2026 | 🟡 none | ✅ | — | contrast-unspecified | OPEN | 9,077 QA pairs on 1,601 CT volumes (CT-RATE validation split) |
 | [CT2Echo](https://stanford.redivis.com/datasets/f22z-912w589ky) | CT | 2026 | 🟡 unspecified | — | — | non-contrast, contrast-unspecified | DUA | 50 CT studies with 68 echocardiography-derived targets; 6.41 GB |
 | [CT2XR Projections](https://huggingface.co/datasets/qureaiorg/ct2xr-projections) | X-ray | 2026 | 🟡 PNG | — | — | radiograph | OPEN | 22,124 synthetic PA radiographs (each with 4 aligned 512x512 images) from 22,124 CT-RATE volumes / 14,538 patients; ~7.9 GB |
-| [CancerVerse](https://huggingface.co/datasets/BodyMaps/CancerVerse) | CT | 2026 | 🟢 NIfTI | ✅ | ✅ | non-contrast, arterial, portal-venous, contrast-unspecified | OPEN | 24,168 CT volumes from 13,863 patients (staged release; stage 1: 22,865 volumes with reports); about 3.04 TB on Hugging Face |
+| [CancerVerse](https://huggingface.co/datasets/BodyMaps/CancerVerse) | CT | 2026 | 🟢 NIfTI | ✅ | ✅ | non-contrast, arterial, portal-venous, contrast-unspecified | OPEN | 24,422 CT volumes from 14,599 patients, 22,344 studies (version 3.5.1, October 2026); about 3 TB, tumor annotations about 40 GB extracted |
 | [CheXmask-U](https://physionet.org/content/chexmask-u/1.0.0/) 🏷 | X-ray | 2026 | 🟡 none | — | ✅ | radiograph | OPEN | Annotations for 657,566 chest X-rays (112,120 ChestX-ray8; 187,825 CheXpert; 243,334 MIMIC-CXR-JPG; 96,287 PadChest; 18,000 VinDr-CXR); 39.9 GB uncompressed |
+| [DoseRAD2026](https://huggingface.co/datasets/LMUK-RADONC-PHYS-RES/DoseRAD2026) | CT, MRI | 2026 | 🟡 MHA | — | — | contrast-unspecified | OPEN | 75 public training patients (39 thoracic, 36 abdominal), about 864 GB with dose maps; 40 test patients withheld until March 2030 |
 | [FLARE26-MLLM-3D](https://huggingface.co/datasets/FLARE-MedFM/FLARE26-MLLM-3D) | CT | 2026 | 🟡 NIfTI | ✅ | ✅ | contrast-unspecified | REGISTRATION | ~374 GB; thousands of 3D CT volumes with paired reports/QA |
 | [GritWorks Rheumatology Case Pack](https://huggingface.co/datasets/Gritworks/rheumatology-clinical-case-pack) | X-ray | 2026 | 🟡 PNG | ✅ | — | radiograph | OPEN | 30 X-rays (1024x1024 PNG) from 10 patients; 36 visits, 16 lab reports (99 pages), 19 radiology reports, 590 lab results, 99 vital-sign readings and 10 clinician-approved case write-ups |
 | [IQ-OTH/NCCD Patient-Level](https://zenodo.org/records/25638765) | CT | 2026 | 🟡 JPEG | — | — | contrast-unspecified | OPEN | 1,102 CT images / 89 patients (41 normal, 15 benign, 33 malignant); ~151 MB |
@@ -367,6 +378,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [RadVLM Instruction Dataset](https://physionet.org/content/radvlm-instruction-dataset/1.0.0/) 🏷 | X-ray | 2025 | 🟡 none | ✅ | — | radiograph | DUA | 719,675 image–instruction instances (PhysioNet release; full RadVLM set 1,115,021 incl. CheXpert/PadChest-derived data not released) |
 | [ReXGradient-160K](https://huggingface.co/datasets/rajpurkarlab/ReXGradient-160K) | X-ray | 2025 | 🟡 PNG | ✅ | — | radiograph | REGISTRATION | 273,004 images from 160,000 studies of 109,487 patients across 79 sites (3 U.S. health systems) |
 | [ReXGroundingCT](https://huggingface.co/datasets/rajpurkarlab/ReXGroundingCT) | CT | 2025 | 🟢 NIfTI | ✅ | ✅ | non-contrast | REGISTRATION | 3,142 non-contrast chest CT scans; 8,028 text-to-segmentation pairs; 16,301 annotated entities |
+| [ReXVQA](https://huggingface.co/datasets/rajpurkarlab/ReXVQA) | X-ray | 2025 | 🟡 none | ✅ | — | radiograph | REGISTRATION | 558,912 public question-answer pairs by the split table (train 489,523 / validation 34,500 / public test 34,889); the page headline says 653,834; 1.58 GB JSON |
 | [Symile-MIMIC](https://physionet.org/content/symile-mimic/1.0.0/) | X-ray | 2025 | 🟡 NumPy | — | — | radiograph | DUA | 11,622 admissions / 9,573 patients (one CXR, one ECG and up to 50 blood labs per admission) |
 | [SynthRAD2025](https://synthrad2025.grand-challenge.org/) | CT, MRI | 2025 | 🟡 MHA | — | ✅ | CBCT, contrast-unspecified | REGISTRATION | ~900 paired MR-CT cases (Task 1) and ~1500 paired CBCT-CT cases (Task 2) from 5 European university medical centers |
 | [TotalSegmentator-MRI](https://zenodo.org/records/14710732) | MRI | 2025 | 🟢 NIfTI | — | ✅ | ✅ | OPEN | 616 MRI images (~5.1 GB compressed archive) |
@@ -392,6 +404,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [MedTrinity-25M](https://huggingface.co/datasets/UCSC-VLAA/MedTrinity-25M) | CT, MRI, X-ray | 2024 | 🟡 JPEG, PNG | ✅ | — | contrast-unspecified, radiograph | REGISTRATION | ~25M images (18M accessible image-text pairs) across 10 modalities |
 | [OmniMedVQA](https://huggingface.co/datasets/foreverbeliever/OmniMedVQA) | CT, MRI, X-ray | 2024 | 🟡 PNG | ✅ | — | contrast-unspecified, radiograph | OPEN | 118,010 images / 127,995 QA items from 73 source datasets |
 | [PadChest-GR](https://bimcv.cipf.es/bimcv-projects/padchest-gr/) | X-ray | 2024 | 🟡 PNG | ✅ | — | radiograph | DUA | 4,555 CXR studies (3,099 abnormal, 1,456 normal); 7,037 positive and 3,422 negative finding sentences; ~46 GB |
+| [Pediatric Thoracic dMRI](https://doi.org/10.5061/dryad.vmcvdnczf) | MRI | 2024 | 🟢 DICOM | — | ✅ | cine | OPEN | 141 healthy children; 282 3D volumes (end expiration and end inspiration), 2,820 3D masks; 0.64 GB |
 | [RaDialog Instruct Dataset](https://physionet.org/content/radialog-instruct-dataset/) 🏷 | X-ray | 2024 | 🟡 none | ✅ | — | radiograph | DUA | — |
 | [RadGenome-ChestCT](https://huggingface.co/datasets/RadGenome/RadGenome-ChestCT) | CT | 2024 | 🟡 none | ✅ | ✅ | non-contrast | REGISTRATION | 25,692 CT volumes with 665K grounded report regions + 1.3M VQA |
 | [SAX-NeRF X3D](https://huggingface.co/datasets/CaiYuanhao/SAX-NeRF) | CT | 2024 | 🟡 other | — | — | contrast-unspecified, projection-raw | OPEN | 15 scenes: 8 human (chest, abdomen, pancreas, pelvis, head, jaw, foot, aneurism) and 7 non-human ('leg' = CT of a lobster, carp, bonsai, teapot, backpack, box, engine); per scene one reference volume + 50 training and 50 held-out simulated projections; 15 pickles, ~5.5 GB |
@@ -399,6 +412,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [VoComni](https://huggingface.co/datasets/Luffy503/VoComni) | CT | 2024 | 🟢 NIfTI | — | ✅ | — | OPEN | 20,000 CT volumes; ~1.7TB |
 | [AIIB23](https://codalab.lisn.upsaclay.fr/competitions/13238) | CT | 2023 | 🟢 NIfTI | — | ✅ | non-contrast | REGISTRATION | — |
 | [AeroPath](https://github.com/raidionics/AeroPath) | CT | 2023 | 🟢 NIfTI | — | ✅ | contrast-unspecified | OPEN | 27 CT scans (~5 GB) |
+| [CHAIMELEON](https://chaimeleon.eu/) | CT, MRI, X-ray, PET | 2023 | 🟢 DICOM, NIfTI | — | — | mammography, T2w, DWI | REQUEST | 31 overlapping collections; the April 2024 snapshots hold 1,254 lung, 1,238 breast, 909 prostate, 775 colon and 360 rectum cancer patients |
 | [CXLSeg](https://physionet.org/content/chest-x-ray-segmentation/1.0.0/) | X-ray | 2023 | 🟡 JPEG | ✅ | ✅ | radiograph | DUA | 243,324 frontal chest X-ray images (segmented image + lung mask, 224x224 JPEG) |
 | [CXR-LT](https://physionet.org/content/cxr-lt-iccv-workshop-cvamd/) 🏷 | X-ray | 2023 | 🟡 none | — | — | radiograph | DUA | Labels for 377,110 MIMIC-CXR-JPG images: 26 findings (2023) / 45 findings (2024); 406-report manually annotated gold-standard subset |
 | [CheXmask](https://physionet.org/content/chexmask-cxr-segmentation-data/) 🏷 | X-ray | 2023 | 🟡 none | — | ✅ | radiograph | OPEN | 676,803 anatomical segmentation masks (v0.1) across 6 chest X-ray datasets; 37.7 GB uncompressed (v0.1) |
@@ -444,6 +458,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [STOIC2021](https://stoic2021.grand-challenge.org/) | CT | 2021 | 🟢 MHA | — | — | contrast-unspecified | REGISTRATION | 2,000 public training CT scans (from a 10,735-patient cohort) |
 | [VinDr-BodyPartXR](https://vindr.ai/datasets/bodypartxr) | X-ray | 2021 | 🟢 DICOM | — | — | radiograph | DUA | 16,093 X-ray images |
 | [VinDr-CXR](https://physionet.org/content/vindr-cxr/) | X-ray | 2021 | 🟢 DICOM | — | — | radiograph | DUA | 18,000 images (15,000 train / 3,000 test) |
+| [WORC](https://xnat.health-ri.nl/data/projects/worc) | MRI, CT | 2021 | 🟢 NIfTI | — | ✅ | T1w, T2w, portal-venous, contrast-unspecified | OPEN | 930 patients, 930 scans (504 MRI, 426 CT) |
 | [psCBCT AAPM Thoracic](https://zenodo.org/records/5035494) | CT | 2021 | 🟡 unspecified | — | ✅ | CBCT, contrast-unspecified | OPEN | Train archive 16.1 GB + test archive 4.3 GB; each planning CT/OAR case augmented into 23 paired CT/psCBCT/OAR sets |
 | [4D CBCT Phantom Data Set](https://zenodo.org/records/10303690) | CT | 2020 | 🟡 unspecified | — | — | CBCT, 4D | OPEN | 6 time-resolved (4D) CBCT scans; 4d_cbct_boosting.zip (5.9 GB) |
 | [ACRIN-NSCLC-FDG-PET](https://www.cancerimagingarchive.net/collection/acrin-nsclc-fdg-pet/) | PET, CT, X-ray | 2020 | 🟢 DICOM | — | — | FDG, contrast-unspecified, radiograph | OPEN | 145.5 GB |
@@ -533,7 +548,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [MESA](https://biolincc.nhlbi.nih.gov/studies/mesa/) | MRI, CT | 2000 | 🟢 DICOM | — | — | cine, non-contrast | REQUEST | 6,814 participants |
 | [LIDC-annot-NLST501](https://www.cancerimagingarchive.net/analysis-result/lidc-annot-nlst501/) 🏷 | CT | — | 🟢 DICOM | — | ✅ | low-dose | OPEN | 501 NLST low-dose chest CT scans / 501 patients (152 cancer, 349 non-cancer); 4 independent reads per scan; 23,099 lesions; 6,505 segmented nodules in 2,004 mask files; 13.65 GB |
 
-### 🫀 Cardiac  <sub>(63)</sub>
+### 🫀 Cardiac  <sub>(65)</sub>
 
 | Dataset | Modality | Year | Format | Text | Seg | Protocols | Access | Size |
 | --- | --- | --- | --- | :-: | :-: | :-: | --- | --- |
@@ -542,6 +557,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [MOSXAV](https://huggingface.co/datasets/xilin-x/MOSXAV) | X-ray | 2026 | 🟡 JPEG | — | ✅ | fluoroscopy-DSA | OPEN | 42 X-ray angiography sequences / 1,905 JPEG frames at 512x512 in MOSXAV.zip (trainval 30 sequences, 1,417 frames, 472 annotated; test 12 sequences, 488 frames, all annotated); ~108 MB |
 | [MedRCube](https://huggingface.co/datasets/Flmc/MedRCube) | X-ray, CT, MRI | 2026 | 🟡 other | ✅ | — | radiograph, contrast-unspecified | OPEN | 7,626 multiple-choice VQA samples from 36 source datasets |
 | [RadM-Bench](https://huggingface.co/datasets/Elizabeth123/RadM-Bench) | CT, MRI, X-ray | 2026 | 🟡 PNG, JPEG, other | ✅ | — | contrast-unspecified, radiograph | OPEN | 720 cases (360 RadEdu Eurorad teaching cases + 360 RealClin Chinese routine clinical cases; 80 per subspecialty) |
+| [iHEALTH 0.55T Heart](https://zenodo.org/records/23089164) | MRI | 2026 | 🟢 DICOM, raw-data | — | — | cine, relaxometry-map, kspace-raw | OPEN | 110 volunteers (72.5 GB) |
 | [CIED-CXR](https://physionet.org/content/cardiac-implantable-device-cxr/1.0.0/) | X-ray | 2025 | 🟡 PNG | — | ✅ | radiograph | DUA | 13,393 images: 2,321 chest radiographs + 11,072 smartphone photos of them / 896 patients |
 | [FLARE-Task4-MRI-FM](https://huggingface.co/datasets/FLARE-MedFM/FLARE-Task4-MRI-FM) | MRI | 2025 | 🟢 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | REGISTRATION | 10,000+ unlabeled 3D MRI volumes for pretraining, plus smaller labeled downstream sets |
 | [MedVision](https://huggingface.co/datasets/YongchengYAO/MedVision) | CT, MRI, PET, X-ray | 2025 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | 29K 3D images / 11.2M 2D slices (~1TB complete) |
@@ -558,6 +574,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [IMed-361M](https://huggingface.co/datasets/General-Medical-AI/IMed-361M) | CT, MRI, X-ray, PET | 2024 | 🟡 PNG, NumPy | — | ✅ | contrast-unspecified, CTA, T1w, T1w-CE … | REGISTRATION | 287 GB; ~6.4M image-mask pairs with 361 million masks |
 | [MBAS 2024](https://zenodo.org/records/19120533) | MRI | 2024 | 🟡 NIfTI | — | ✅ | LGE | OPEN | 100 annotated 3D LGE-MRI scans (70 training + 30 testing) released on Zenodo (~1.5 GB); part of a 200-scan multi-centre challenge cohort |
 | [ARCADE](https://arcade.grand-challenge.org/) | X-ray | 2023 | 🟡 PNG | — | ✅ | fluoroscopy-DSA | OPEN | 1,500 training + 1,500 validation images (segmentation & stenosis tasks) plus 300 test images per task |
+| [CHMMOTv1](https://data.mendeley.com/datasets/3d8bwn2fsh/4) | MRI | 2023 | 🟢 DICOM | — | — | relaxometry-map | OPEN | 124 patients, 210 MRI image files (series) |
 | [CMRxRecon](https://cmrxrecon.github.io/) | MRI | 2023 | 🟢 MAT, NIfTI | — | ✅ | cine, relaxometry-map, kspace-raw | REGISTRATION | 300 subjects |
 | [DAP Atlas](https://github.com/alexanderjaus/AtlasDataset) | CT | 2023 | 🟡 none | — | ✅ | contrast-unspecified | OPEN | 533 whole-body CT scans (from AutoPET), 142 anatomical structures |
 | [SA-Med2D-20M](https://huggingface.co/datasets/OpenGVLab/SA-Med2D-20M) | CT, MRI, X-ray | 2023 | 🟡 PNG | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | ~16M images / 20M masks (16M version publicly released), 353 GB |
@@ -665,7 +682,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [ARIC](https://sites.cscc.unc.edu/aric/) | MRI, PET | 1993 | 🟢 DICOM | — | — | T1w, T2w, FLAIR, DWI … | DUA | 15,792 participants enrolled (1987-89); brain MRI in subsets (~1,900 at visit 3 and ~1,900 in ARIC-NCS) and amyloid PET in a smaller subset (ARIC-PET) |
 | [Coronary Angiography SYNTAX](https://huggingface.co/datasets/MesserMMP/coronary-angiography-syntax) | X-ray | — | 🟢 DICOM | ✅ | — | fluoroscopy-DSA | OPEN | ~985 GB total; main-cohort DICOM studies plus two holdouts: Philips 97 studies (880 projections) and Siemens 20 studies (187 projections) |
 
-### 🫃 Abdominal  <sub>(166)</sub>
+### 🫃 Abdominal  <sub>(175)</sub>
 
 | Dataset | Modality | Year | Format | Text | Seg | Protocols | Access | Size |
 | --- | --- | --- | --- | :-: | :-: | :-: | --- | --- |
@@ -678,14 +695,16 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [CREDO-CT](https://huggingface.co/datasets/omenyuan/CREDO) | CT | 2026 | 🟡 TIFF, raw-data | — | — | non-contrast, low-dose, contrast-unspecified, projection-raw | OPEN | 12,186 reference slices / 146 cases (48 CQ500 head: 2,515 slices; 49 chest: 2,924; 49 abdomen/pelvis: 6,747), each with simulated degraded images and projections; train 116 cases / 9,780 slices, paper_test 15 / 1,134, additional validation 15 / 1,272; ~703 GiB, 479,187 files |
 | [CT-PEGCT-Diag](https://doi.org/10.57760/sciencedb.37604) | CT | 2026 | 🟢 NIfTI | — | ✅ | non-contrast | OPEN | 642 non-enhanced CT scans / 642 pediatric patients |
 | [CT2Echo](https://stanford.redivis.com/datasets/f22z-912w589ky) | CT | 2026 | 🟡 unspecified | — | — | non-contrast, contrast-unspecified | DUA | 50 CT studies with 68 echocardiography-derived targets; 6.41 GB |
-| [CancerVerse](https://huggingface.co/datasets/BodyMaps/CancerVerse) | CT | 2026 | 🟢 NIfTI | ✅ | ✅ | non-contrast, arterial, portal-venous, contrast-unspecified | OPEN | 24,168 CT volumes from 13,863 patients (staged release; stage 1: 22,865 volumes with reports); about 3.04 TB on Hugging Face |
+| [CancerVerse](https://huggingface.co/datasets/BodyMaps/CancerVerse) | CT | 2026 | 🟢 NIfTI | ✅ | ✅ | non-contrast, arterial, portal-venous, contrast-unspecified | OPEN | 24,422 CT volumes from 14,599 patients, 22,344 studies (version 3.5.1, October 2026); about 3 TB, tumor annotations about 40 GB extracted |
 | [ColonVessels](https://zenodo.org/records/17407158) | CT | 2026 | 🟢 NRRD | — | ✅ | arterial, portal-venous | OPEN | 60 contrast-enhanced abdominal CT studies (50 dual-phase arterial + venous, 10 venous-only; 110 CT volumes); 27.81 GB |
 | [DeepTumorVQA v2](https://huggingface.co/datasets/tumor-vqa/DeepTumorVQA_2.0) | CT | 2026 | 🟡 NIfTI, PNG | ✅ | — | contrast-unspecified | OPEN | 438K QA pairs: 10,000-question benchmark on 991 CT volumes (NIfTI, ~70 GB) plus 428,050 training QA on 8,334 CTs (CTs linked upstream); 20K+20K agent trajectories |
+| [DoseRAD2026](https://huggingface.co/datasets/LMUK-RADONC-PHYS-RES/DoseRAD2026) | CT, MRI | 2026 | 🟡 MHA | — | — | contrast-unspecified | OPEN | 75 public training patients (39 thoracic, 36 abdominal), about 864 GB with dose maps; 40 test patients withheld until March 2030 |
 | [FLARE26-MLLM-3D](https://huggingface.co/datasets/FLARE-MedFM/FLARE26-MLLM-3D) | CT | 2026 | 🟡 NIfTI | ✅ | ✅ | contrast-unspecified | REGISTRATION | ~374 GB; thousands of 3D CT volumes with paired reports/QA |
 | [Gastric-X](https://huggingface.co/datasets/HaoChen2/Gastric-X) | CT | 2026 | 🟢 NIfTI, PNG | ✅ | ✅ | non-contrast, arterial, portal-venous, delayed | REGISTRATION | 1,403 patients; 4,897 CT phases (~155 GB) |
 | [KUB-StoneX](https://figshare.com/articles/dataset/_b_KUB-StoneX_b_Annotated_Kidney-Ureter-Bladder_X-ray_Dataset_with_Expert_Stone_Segmentations_and_Radiomic_Features/32049369) | X-ray | 2026 | 🟡 unspecified | — | ✅ | radiograph | OPEN | 2,570 AP KUB radiographs / 1,703 patients; 19.3 GB zip |
 | [MedVIGIL](https://huggingface.co/datasets/jhq0709/MedVIGIL) | CT, MRI, X-ray | 2026 | 🟡 JPEG, PNG | ✅ | — | radiograph, contrast-unspecified, T1w, T2w | OPEN | 240 cases (VQA-RAD 120, SLAKE 60, ROCO 60); 2,002 MCQ probes + 2,002 open-ended twins; 180 counterfactual triplets; 240 source images + 540 perturbed images (full benchmark 300 cases incl. 60 credentialed CXR cases not released here) |
 | [Merlin Plus](https://github.com/MrGiovanni/MerlinPlus) | CT | 2026 | 🟡 none | ✅ | ✅ | portal-venous, arterial, non-contrast | OPEN | 1,193 radiologist-created tumor masks (9 organs) + 44-class AI organ masks for the 25,494 Merlin CT scans (18,317 patients); 3,830 patients with 2+ scans; no images included |
+| [OpenSwissHCC](https://zenodo.org/records/21992461) | MRI | 2026 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, DWI … | OPEN | 132 patients, one MRI examination each (about 14.6 GB) |
 | [PanTrack](https://huggingface.co/datasets/mrokuss/PanTrack) | CT | 2026 | 🟢 NIfTI | — | ✅ | portal-venous | OPEN | 161 portal-venous CT scans / 45 patients (2-11 scans per patient, mean 3.6); 292 annotated lesion instances |
 | [Perle AI Multimodal CT Radiology Reports](https://huggingface.co/datasets/Perle-ai/multimodal-ct-radiology-reports) | CT | 2026 | 🟢 DICOM | ✅ | — | non-contrast, arterial, portal-venous, contrast-unspecified | DUA | 10 subjects, 171 series, 32,225 DICOM instances |
 | [RadGenome-Anatomy](https://huggingface.co/datasets/EvidenceAIResearch/radgenome-anatomy) | X-ray, CT | 2026 | 🟡 JPEG | — | ✅ | radiograph, non-contrast | OPEN | 25,692 CT studies (24,128 train / 1,564 validation) → 25,693 PA + 25,693 lateral 384x384 projections; 10,790,646 anatomy masks + 513,860 region masks |
@@ -694,6 +713,8 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [SlicePoint Hospitals](https://huggingface.co/datasets/slicepoint/slicepoint-hospitals) | CT | 2026 | 🟡 NIfTI | — | ✅ | non-contrast, arterial, portal-venous | OPEN | 580 CT cases in 7 simulated hospitals (hospital_a 100, hospital_b to hospital_g 80 each) drawn from 536 distinct TotalSegmentator scans (40 repeat and 4 cross-site perturbed copies); 64 AAA by each hospital's own rule; ~15.2 GB |
 | [SwissPancreas](https://huggingface.co/datasets/AbdomenAtlas/SwissPancreas) | CT | 2026 | 🟡 unspecified | ✅ | — | contrast-unspecified | OPEN | 684 CT-report pairs (445 with pancreatic tumors) |
 | [TAM-ARa Phantom CT/CBCT](https://zenodo.org/records/18927128) | CT | 2026 | 🟢 DICOM | — | — | non-contrast, CBCT | OPEN | 3 acquisitions (CT supine, CBCT supine, CBCT upright); ~65 MB |
+| [TotalSegmentator Liver Lesions MR](https://zenodo.org/records/20272348) | MRI, CT | 2026 | 🟢 NIfTI | — | ✅ | T1w, T1w-CE, arterial, portal-venous | OPEN | 750 image volumes with masks (20.5 GB) |
+| [TotalSegmentator Liver Segments MR](https://zenodo.org/records/20746820) | MRI | 2026 | 🟢 NIfTI | — | ✅ | — | OPEN | 115 MR volumes with masks (1.1 GB) |
 | [VietPET-RoI](https://huggingface.co/datasets/b00l26/VietPET-RoI) | PET, CT | 2026 | 🟡 NumPy | ✅ | — | FDG, contrast-unspecified | OPEN | 200 patients / 600 CT-PET region pairs / 1,960 ROIs; ~135 GiB |
 | [AAA 4D-CTA (10 patients)](https://zenodo.org/records/15477710) | CT | 2025 | 🟢 NRRD | — | ✅ | CTA, 4D | OPEN | 10 patients with ECG-gated 4D-CTA (typically 10 frames each) and one aneurysm wall surface model per patient, plus one synthetic ground-truth case; 0.08 GB (81.8 MB) |
 | [AbdomenAtlas 2.0](https://github.com/BodyMaps/AbdomenAtlas2.0) | CT | 2025 | 🟢 NIfTI | — | ✅ | contrast-unspecified | OPEN | 10,135 CT scans from 89 hospitals; 15,130 tumor masks; 5,893 control scans (~400 GB) |
@@ -741,12 +762,15 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [PANORAMA](https://panorama.grand-challenge.org/) | CT | 2024 | 🟢 NIfTI | — | ✅ | portal-venous | REGISTRATION | ~2,238 CECT training scans (two centers) plus 194 MSD and 80 NIH external cases; ~197 GB |
 | [PLC-CECT](https://doi.org/10.57760/sciencedb.12207) | CT | 2024 | 🟢 NIfTI | — | ✅ | non-contrast, arterial, portal-venous, delayed | OPEN | 361 subjects (278 primary liver cancer: 94 HCC, 99 ICC, 85 cHCC-CCA; 83 non-liver-cancer controls); 1,444 3D CECT volumes; ~42 GB |
 | [PanSegData](https://osf.io/kysnj/) | MRI | 2024 | 🟢 NIfTI | — | ✅ | T1w, T2w | OPEN | 767 MRI (385 T1W + 382 T2W; 499 participants, 5 centers) |
+| [Pediatric Thoracic dMRI](https://doi.org/10.5061/dryad.vmcvdnczf) | MRI | 2024 | 🟢 DICOM | — | ✅ | cine | OPEN | 141 healthy children; 282 3D volumes (end expiration and end inspiration), 2,820 3D masks; 0.64 GB |
 | [SAX-NeRF X3D](https://huggingface.co/datasets/CaiYuanhao/SAX-NeRF) | CT | 2024 | 🟡 other | — | — | contrast-unspecified, projection-raw | OPEN | 15 scenes: 8 human (chest, abdomen, pancreas, pelvis, head, jaw, foot, aneurism) and 7 non-human ('leg' = CT of a lobster, carp, bonsai, teapot, backpack, box, engine); per scene one reference volume + 50 training and 50 held-out simulated projections; 15 pickles, ~5.5 GB |
 | [VAREPOP-APOLLO](https://www.cancerimagingarchive.net/collection/varepop-apollo/) | CT, MRI, PET, X-ray | 2024 | 🟢 DICOM | — | — | contrast-unspecified, other, radiograph, fluoroscopy-DSA | OPEN | 41 subjects, 279 studies, 1,549 series, 235,421 images (129.1 GB), version 3 |
 | [VoComni](https://huggingface.co/datasets/Luffy503/VoComni) | CT | 2024 | 🟢 NIfTI | — | ✅ | — | OPEN | 20,000 CT volumes; ~1.7TB |
 | [WAW-TACE](https://zenodo.org/records/12741586) | CT | 2024 | 🟢 NIfTI | — | ✅ | non-contrast, arterial, portal-venous, delayed | OPEN | 233 patients, 854 CT volumes, 377 tumor masks (48.2 GB) |
 | [ATLAS](https://atlas-challenge.u-bourgogne.fr/) | MRI | 2023 | 🟢 NIfTI | — | ✅ | T1w-CE | REGISTRATION | 90 T1 contrast-enhanced MRI scans (60 train / 30 test) from 90 unresectable HCC patients |
 | [Adrenal-ACC-Ki67-Seg](https://www.cancerimagingarchive.net/collection/adrenal-acc-ki67-seg/) | CT | 2023 | 🟢 DICOM | — | ✅ | contrast-unspecified | OPEN | 53 patients; 65 studies; 177 series; 18,255 images; ~9.9 GB |
+| [CHAIMELEON](https://chaimeleon.eu/) | CT, MRI, X-ray, PET | 2023 | 🟢 DICOM, NIfTI | — | — | mammography, T2w, DWI | REQUEST | 31 overlapping collections; the April 2024 snapshots hold 1,254 lung, 1,238 breast, 909 prostate, 775 colon and 360 rectum cancer patients |
+| [CHMMOTv1](https://data.mendeley.com/datasets/3d8bwn2fsh/4) | MRI | 2023 | 🟢 DICOM | — | — | relaxometry-map | OPEN | 124 patients, 210 MRI image files (series) |
 | [CT-Phantom4Radiomics](https://www.cancerimagingarchive.net/collection/ct-phantom4radiomics/) | CT | 2023 | 🟢 DICOM | — | ✅ | contrast-unspecified | OPEN | 1 physical phantom; 238 CT series with 8 parameter variations (476 series incl. SEG, 78,452 images); 42.49 GB |
 | [Colorectal-Liver-Metastases](https://www.cancerimagingarchive.net/collection/colorectal-liver-metastases/) | CT | 2023 | 🟢 DICOM | — | ✅ | portal-venous | OPEN | 197 patients; CT: 197 series, 9.3 GB (IDC v25 index) |
 | [DAP Atlas](https://github.com/alexanderjaus/AtlasDataset) | CT | 2023 | 🟡 none | — | ✅ | contrast-unspecified | OPEN | 533 whole-body CT scans (from AutoPET), 142 anatomical structures |
@@ -783,6 +807,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [SLAKE](https://www.med-vqa.com/slake/) | X-ray, CT, MRI | 2021 | 🟡 JPEG | ✅ | ✅ | radiograph, contrast-unspecified, T1w, T2w | OPEN | 642 images with 14,028 QA pairs |
 | [T2-weighted Kidney MRI Segmentation](https://zenodo.org/records/5153568) | MRI | 2021 | 🟡 unspecified | — | ✅ | T2w | OPEN | 100 T2-weighted abdominal MRI scans (50 healthy controls, 50 CKD patients; 10 subjects scanned 5 times in one session); ~153 MB |
 | [VinDr-BodyPartXR](https://vindr.ai/datasets/bodypartxr) | X-ray | 2021 | 🟢 DICOM | — | — | radiograph | DUA | 16,093 X-ray images |
+| [WORC](https://xnat.health-ri.nl/data/projects/worc) | MRI, CT | 2021 | 🟢 NIfTI | — | ✅ | T1w, T2w, portal-venous, contrast-unspecified | OPEN | 930 patients, 930 scans (504 MRI, 426 CT) |
 | [CT-ORG](https://www.cancerimagingarchive.net/collection/ct-org/) | CT | 2020 | 🟢 NIfTI | — | ✅ | non-contrast, contrast-unspecified, low-dose | OPEN | 140 CT (119 train / 21 test) |
 | [LDCT-and-Projection-data](https://www.cancerimagingarchive.net/collection/ldct-and-projection-data/) | CT | 2020 | 🟢 DICOM, raw-data | — | — | non-contrast, low-dose, contrast-unspecified, projection-raw | OPEN | 299 patient exams + 1 phantom: chest 99 (256.81 GB), liver/abdomen 100 (604.12 GB), head 99 (462.77 GB, restricted) |
 | [MOOD](https://www.synapse.org/mood) | MRI, CT | 2020 | 🟢 NIfTI | — | ✅ | T2w, contrast-unspecified | REGISTRATION | ~800 brain MRI + ~600 abdominal CT scans |
@@ -834,9 +859,10 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [MrOS](https://mrosonline.ucsf.edu/) | CT, DXA, X-ray | 2000 | 🟢 DICOM | — | — | whole-body, regional, non-contrast, radiograph | DUA | 5,994 men (aged 65+) |
 | [NHANES DXA](https://wwwn.cdc.gov/nchs/nhanes/dxa/dxa.aspx) | DXA | 1999 | 🟡 none | — | — | whole-body, regional | OPEN | ~30,000+ participants with whole-body DXA (1999-2006 cycles); additional femur/spine bone-density and visceral-fat DXA in later cycles |
 | [Health ABC](https://agingresearchbiobank.nia.nih.gov/studies/healthabc/) | CT, DXA | 1997 | 🟢 DICOM | — | — | non-contrast, whole-body | DUA | 3,075 older adults (aged 70-79 at baseline) |
+| [EuCanImage](https://eucanimage.eu/) | MRI, CT, X-ray | — | 🟢 DICOM | — | — | mammography | REQUEST | 23 collections; per-collection counts add up to 19,876 subjects, 19,879 studies and 113,047 series |
 | [Fenland Study](https://studies.epi.ims.cam.ac.uk/fenland/data-sharing) | DXA | — | 🟡 other | — | — | whole-body | REQUEST | ~12,435 participants |
 
-### ⬇️ Pelvic & Prostate  <sub>(85)</sub>
+### ⬇️ Pelvic & Prostate  <sub>(88)</sub>
 
 | Dataset | Modality | Year | Format | Text | Seg | Protocols | Access | Size |
 | --- | --- | --- | --- | :-: | :-: | :-: | --- | --- |
@@ -849,7 +875,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [CT-PEGCT-Diag](https://doi.org/10.57760/sciencedb.37604) | CT | 2026 | 🟢 NIfTI | — | ✅ | non-contrast | OPEN | 642 non-enhanced CT scans / 642 pediatric patients |
 | [CT2Echo](https://stanford.redivis.com/datasets/f22z-912w589ky) | CT | 2026 | 🟡 unspecified | — | — | non-contrast, contrast-unspecified | DUA | 50 CT studies with 68 echocardiography-derived targets; 6.41 GB |
 | [CTSpinoPelvic1K](https://huggingface.co/datasets/OpenSpineConsortium/CTSpinoPelvic1K) | CT | 2026 | 🟡 NIfTI | — | ✅ | contrast-unspecified | OPEN | 802 CT/label pairs (abdominopelvic CT colonography volumes); ~195 GB |
-| [CancerVerse](https://huggingface.co/datasets/BodyMaps/CancerVerse) | CT | 2026 | 🟢 NIfTI | ✅ | ✅ | non-contrast, arterial, portal-venous, contrast-unspecified | OPEN | 24,168 CT volumes from 13,863 patients (staged release; stage 1: 22,865 volumes with reports); about 3.04 TB on Hugging Face |
+| [CancerVerse](https://huggingface.co/datasets/BodyMaps/CancerVerse) | CT | 2026 | 🟢 NIfTI | ✅ | ✅ | non-contrast, arterial, portal-venous, contrast-unspecified | OPEN | 24,422 CT volumes from 14,599 patients, 22,344 studies (version 3.5.1, October 2026); about 3 TB, tumor annotations about 40 GB extracted |
 | [FleXray Data](https://huggingface.co/datasets/VictorButoi/flexray-data) | X-ray | 2026 | 🟡 PNG, NumPy, other | — | ✅ | radiograph | OPEN | 4,232 real image/mask pairs across 7 datasets; 138,063 FluXray synthetic DRRs (~18.8 GB); 100 MURA annotation masks (images not included) |
 | [KUB-StoneX](https://figshare.com/articles/dataset/_b_KUB-StoneX_b_Annotated_Kidney-Ureter-Bladder_X-ray_Dataset_with_Expert_Stone_Segmentations_and_Radiomic_Features/32049369) | X-ray | 2026 | 🟡 unspecified | — | ✅ | radiograph | OPEN | 2,570 AP KUB radiographs / 1,703 patients; 19.3 GB zip |
 | [Merlin Plus](https://github.com/MrGiovanni/MerlinPlus) | CT | 2026 | 🟡 none | ✅ | ✅ | portal-venous, arterial, non-contrast | OPEN | 1,193 radiologist-created tumor masks (9 organs) + 44-class AI organ masks for the 25,494 Merlin CT scans (18,317 patients); 3,830 patients with 2+ scans; no images included |
@@ -878,12 +904,14 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [VoComni](https://huggingface.co/datasets/Luffy503/VoComni) | CT | 2024 | 🟢 NIfTI | — | ✅ | — | OPEN | 20,000 CT volumes; ~1.7TB |
 | [fastMRI Prostate](https://fastmri.med.nyu.edu/) | MRI | 2024 | 🟡 HDF5 | — | — | T2w, DWI, kspace-raw | DUA | — |
 | [CC-Tumor-Heterogeneity](https://www.cancerimagingarchive.net/collection/cc-tumor-heterogeneity/) | MRI, PET, CT | 2023 | 🟢 DICOM | — | ✅ | T1w, T2w, DCE, DWI … | OPEN | 23 patients / 171 studies / 821 series / 131,556 images (28.39 GB) |
+| [CHAIMELEON](https://chaimeleon.eu/) | CT, MRI, X-ray, PET | 2023 | 🟢 DICOM, NIfTI | — | — | mammography, T2w, DWI | REQUEST | 31 overlapping collections; the April 2024 snapshots hold 1,254 lung, 1,238 breast, 909 prostate, 775 colon and 360 rectum cancer patients |
 | [DAP Atlas](https://github.com/alexanderjaus/AtlasDataset) | CT | 2023 | 🟡 none | — | ✅ | contrast-unspecified | OPEN | 533 whole-body CT scans (from AutoPET), 142 anatomical structures |
 | [ExACT](https://www.cancerimagingarchive.net/collection/exact/) | MRI | 2023 | 🟢 DICOM | — | — | T2w, T1w, DWI | DUA | 30 subjects / 30 studies / 179 series / 6,400 images; 1.64 GB |
 | [Prostate-Anatomical-Edge-Cases](https://www.cancerimagingarchive.net/collection/prostate-anatomical-edge-cases/) | CT | 2023 | 🟢 DICOM | — | ✅ | contrast-unspecified | OPEN | 131 patients / 131 CT + 131 RTSTRUCT series (262), 23,490 images; 17.06 GB |
 | [SA-Med2D-20M](https://huggingface.co/datasets/OpenGVLab/SA-Med2D-20M) | CT, MRI, X-ray | 2023 | 🟡 PNG | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | ~16M images / 20M masks (16M version publicly released), 353 GB |
 | [SAROS](https://github.com/UMEssen/SAROS-dataset) | CT | 2023 | 🟡 none | — | ✅ | contrast-unspecified | OPEN | 882 subjects, 900 whole-body CT series, ~13,000 sparsely annotated axial slices |
 | [SynthRAD2023](https://synthrad2023.grand-challenge.org/) | MRI, CT | 2023 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, CBCT … | OPEN | 540 paired MRI-CT and 540 CBCT-CT sets (>500 patients per task) from three centers |
+| [UMD](https://figshare.com/articles/dataset/UMD_zip/23541312) | MRI | 2023 | 🟢 DICOM, NIfTI | — | ✅ | T2w | OPEN | 300 patients, 6,845 slices; one 4.76 GB zip |
 | [μ-RegPro](https://zenodo.org/records/8004388) | MRI | 2023 | 🟡 unspecified | — | — | — | OPEN | More than a hundred paired prostate MR and TRUS images (train.zip 104.4 MB, val.zip 12.1 MB) |
 | [AMOS22](https://amos22.grand-challenge.org/) | CT, MRI | 2022 | 🟢 NIfTI | — | ✅ | contrast-unspecified, T1w | OPEN | 500 CT + 100 MRI scans; 24.23 GB for the labelled set on Zenodo |
 | [Cross-institution Male Pelvic Structures](https://zenodo.org/records/7013610) | MRI | 2022 | 🟡 unspecified | — | ✅ | T2w | OPEN | 589 T2-weighted MR images / 589 patients; 7 institution subsets; data.zip 3.1 GB |
@@ -924,15 +952,17 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [PROMISE12](https://promise12.grand-challenge.org/) | MRI | 2012 | 🟢 MHA | — | ✅ | T2w | REGISTRATION | 50 train + 30 test T2W MRI |
 | [MrOS](https://mrosonline.ucsf.edu/) | CT, DXA, X-ray | 2000 | 🟢 DICOM | — | — | whole-body, regional, non-contrast, radiograph | DUA | 5,994 men (aged 65+) |
 | [SOF](https://sofonline.ucsf.edu/) | DXA, CT, X-ray | 1986 | 🟢 DICOM | — | — | whole-body, regional, radiograph, non-contrast | DUA | 9,704 older women (plus ~662 Black women in a later supplement) |
+| [EuCanImage](https://eucanimage.eu/) | MRI, CT, X-ray | — | 🟢 DICOM | — | — | mammography | REQUEST | 23 collections; per-collection counts add up to 19,876 subjects, 19,879 studies and 113,047 series |
 | [UCSF-ProstateMR](https://registry.opendata.aws/ucsf-prostatemr/) | MRI | — | 🟡 unspecified | — | ✅ | T2w, DWI | REQUEST | 973 prostate MRI exams |
 
-### 🦴 Musculoskeletal  <sub>(93)</sub>
+### 🦴 Musculoskeletal  <sub>(98)</sub>
 
 | Dataset | Modality | Year | Format | Text | Seg | Protocols | Access | Size |
 | --- | --- | --- | --- | :-: | :-: | :-: | --- | --- |
 | [CTSpinoPelvic1K](https://huggingface.co/datasets/OpenSpineConsortium/CTSpinoPelvic1K) | CT | 2026 | 🟡 NIfTI | — | ✅ | contrast-unspecified | OPEN | 802 CT/label pairs (abdominopelvic CT colonography volumes); ~195 GB |
 | [Dynamic Volumetric MRI Validation (Thigh)](https://doi.org/10.5281/zenodo.21194933) | MRI | 2026 | 🟢 raw-data, HDF5, NIfTI | — | ✅ | kspace-raw, T1w | OPEN | 9 healthy volunteers; per subject 1 validation scan (9 pressure levels), 1 hybrid scan and 4 dynamic k-space scans, plus anatomical and Dixon images; ~27 GB |
 | [Elbow CT 201](https://zenodo.org/records/20305534) | CT | 2026 | 🟢 NIfTI | — | ✅ | contrast-unspecified | OPEN | 201 elbow CT scans from 201 individuals; 15.47 GB (40 zip archives) |
+| [FUH Lumbar Axial MRI](https://data.mendeley.com/datasets/wjxkrkxhb8) | MRI | 2026 | 🟢 DICOM, PNG | — | ✅ | T2w | OPEN | 500 patients / 500 axial examinations; one 2.87 GB zip |
 | [Femur Compression Fracture CT (Jaén)](https://zenodo.org/records/25608988) | CT | 2026 | 🟢 DICOM | — | — | non-contrast | OPEN | 8 ex-vivo femurs; 8 CT DICOM series (7,240 images) + 8 pre-fracture PLY surface meshes |
 | [FleXray Data](https://huggingface.co/datasets/VictorButoi/flexray-data) | X-ray | 2026 | 🟡 PNG, NumPy, other | — | ✅ | radiograph | OPEN | 4,232 real image/mask pairs across 7 datasets; 138,063 FluXray synthetic DRRs (~18.8 GB); 100 MURA annotation masks (images not included) |
 | [GritWorks Rheumatology Case Pack](https://huggingface.co/datasets/Gritworks/rheumatology-clinical-case-pack) | X-ray | 2026 | 🟡 PNG | ✅ | — | radiograph | OPEN | 30 X-rays (1024x1024 PNG) from 10 patients; 36 visits, 16 lab reports (99 pages), 19 radiology reports, 590 lab results, 99 vital-sign readings and 10 clinician-approved case write-ups |
@@ -952,16 +982,19 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [CSpineSeg](https://doi.org/10.60701/H6K0-A61V) | MRI | 2025 | 🟢 DICOM, NIfTI | — | ✅ | T2w | DUA | 1,255 sagittal T2-weighted cervical spine MRI exams / 1,232 patients; 491 exams (481 patients) manually segmented |
 | [HFValid](https://amsacta.unibo.it/id/eprint/8431/) | CT | 2025 | 🟡 NRRD | — | ✅ | contrast-unspecified | OPEN | 101 calibrated CT scans of whole femurs from 101 women over 55; 3 GB |
 | [KMAR-50K](https://data.mendeley.com/datasets/xw7mrg7ntg) | MRI | 2025 | 🟢 NIfTI | — | — | PD, T1w, T2w | OPEN | 1,190 patients; 1,444 paired MRI sequences (motion-artifact vs rescanned ground truth); 62,506 slices |
+| [LSS MRI AISSLab](https://data.mendeley.com/datasets/rgb77xm3jf) | MRI | 2025 | 🟢 DICOM, PNG | — | ✅ | T2w | OPEN | 500 patients / 500 examinations, 8,500 sagittal slices, 2,979 foraminal boxes (469 patients); 2.04 GB zip |
 | [MedVision](https://huggingface.co/datasets/YongchengYAO/MedVision) | CT, MRI, PET, X-ray | 2025 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | 29K 3D images / 11.2M 2D slices (~1TB complete) |
 | [PlaTiF](https://zenodo.org/records/18007397) | X-ray, CT | 2025 | 🟡 MAT | — | ✅ | radiograph, contrast-unspecified | OPEN | 186 patients, 421 AP knee radiographs plus a coronal CT section per patient; 6.05 GB |
 | [RAM-W600](https://huggingface.co/datasets/TokyoTechMagicYang/RAM-W600) | X-ray | 2025 | 🟡 other | — | ✅ | radiograph | OPEN | 1,048 wrist conventional radiographs from 388 patients across 6 medical centers (618 with instance segmentation masks, 800 with SvdH bone erosion scores) |
 | [RadImageNet-VQA](https://huggingface.co/datasets/raidium/RadImageNet-VQA) | CT, MRI | 2025 | 🟡 other | ✅ | — | contrast-unspecified, T1w, T2w | REGISTRATION | ~77 GB; 750K images with ~7.5M generated samples (750K captions + 6.75M QA pairs) |
+| [ScopeMRI](https://data.midrc.org/discovery/B0F4-W8N8) | MRI | 2025 | 🟢 DICOM | — | — | T1w, T2w, PD | DUA | 546 patients, 586 shoulder MRIs (335 standard, 251 arthrograms); four DICOM zips, 51.9 GB |
 | [Spine Generic (Multi-Subject)](https://github.com/spine-generic/data-multi-subject) | MRI | 2025 | 🟡 NIfTI | — | ✅ | T1w, T2w, DWI, relaxometry-map | OPEN | ~260+ subjects, ~26 GB, 40+ sites |
 | [TotalSegmentator-MRI](https://zenodo.org/records/14710732) | MRI | 2025 | 🟢 NIfTI | — | ✅ | ✅ | OPEN | 616 MRI images (~5.1 GB compressed archive) |
 | [CBCT Knee Phantom (Planmeca Viso G7)](https://zenodo.org/records/12722386) | CT | 2024 | 🟡 MAT | — | — | CBCT, projection-raw | OPEN | 1 phantom scan, 500 flat-field-corrected projections (single 513.3 MB .mat file) |
 | [GMAI-MMBench](https://huggingface.co/datasets/OpenGVLab/GMAI-MMBench) | CT, MRI, X-ray, PET | 2024 | 🟡 other | ✅ | — | — | REGISTRATION | ~26K cases (25,726 QA) from 284 datasets across 38 modalities |
 | [Healthy-Total-Body-CTs](https://www.cancerimagingarchive.net/collection/healthy-total-body-cts/) | CT | 2024 | 🟢 DICOM | — | ✅ | non-contrast, low-dose | REQUEST | 30 healthy adult subjects; 59.03 GB; 111,778 images across 135 series |
 | [IMed-361M](https://huggingface.co/datasets/General-Medical-AI/IMed-361M) | CT, MRI, X-ray, PET | 2024 | 🟡 PNG, NumPy | — | ✅ | contrast-unspecified, CTA, T1w, T1w-CE … | REGISTRATION | 287 GB; ~6.4M image-mask pairs with 361 million masks |
+| [MMCSD](https://www.synapse.org/Synapse:syn63903115) | MRI, CT | 2024 | 🟡 NIfTI | — | — | T1w, T2w, contrast-unspecified | REGISTRATION | 250 patients, 5 series each (1,250 NIfTI files, about 7.3 GB) |
 | [MedPix-2.0](https://huggingface.co/datasets/architojha/medpix-2.0-dataset) | CT, MRI, X-ray | 2024 | 🟡 JPEG | ✅ | — | T1w, T2w, contrast-unspecified, radiograph | OPEN | 2,050 image-text case items |
 | [MedTrinity-25M](https://huggingface.co/datasets/UCSC-VLAA/MedTrinity-25M) | CT, MRI, X-ray | 2024 | 🟡 JPEG, PNG | ✅ | — | contrast-unspecified, radiograph | REGISTRATION | ~25M images (18M accessible image-text pairs) across 10 modalities |
 | [PENGWIN](https://pengwin.grand-challenge.org/) | CT, X-ray | 2024 | 🟢 MHA, TIFF | — | ✅ | contrast-unspecified, radiograph | OPEN | 150 patient CT scans plus synthetically generated 2D X-ray images; Task 1 CT training data 7.61 GB on Zenodo |
@@ -987,6 +1020,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [SKM-TEA](https://aimi.stanford.edu/datasets/skm-tea-knee-mri) | MRI | 2021 | 🟢 raw-data, DICOM, HDF5 | — | ✅ | kspace-raw, relaxometry-map | REGISTRATION | 155 qDESS knee scans (~1.6 TB) |
 | [VinDr-BodyPartXR](https://vindr.ai/datasets/bodypartxr) | X-ray | 2021 | 🟢 DICOM | — | — | radiograph | DUA | 16,093 X-ray images |
 | [VinDr-SpineXR](https://physionet.org/content/vindr-spinexr/) | X-ray | 2021 | 🟢 DICOM | — | — | radiograph | DUA | 10,466 spine X-ray images from 5,000 studies |
+| [WORC](https://xnat.health-ri.nl/data/projects/worc) | MRI, CT | 2021 | 🟢 NIfTI | — | ✅ | T1w, T2w, portal-venous, contrast-unspecified | OPEN | 930 patients, 930 scans (504 MRI, 426 CT) |
 | [CTPelvic1K](https://github.com/MIRACLE-Center/CTPelvic1K) | CT | 2020 | 🟢 NIfTI, DICOM | — | ✅ | contrast-unspecified | OPEN | 1,184 CT volumes (~320K slices), ~17 GB |
 | [RibFrac](https://ribfrac.grand-challenge.org/) | CT | 2020 | 🟢 NIfTI | — | ✅ | contrast-unspecified | REGISTRATION | 660 CT scans (~5,000 fractures); 420 train, 80 val, 160 test; 77.83 GB across four Zenodo records |
 | [CPTAC-SAR](https://www.cancerimagingarchive.net/collection/cptac-sar/) | CT, MRI, PET | 2019 | 🟢 DICOM | — | — | contrast-unspecified, T1w, other | OPEN | Radiology: 24 subjects, 33 studies, 265 series, 29,595 images (15.2 GB); plus 300 whole-slide pathology images from 88 subjects (72 GB) |
@@ -1024,7 +1058,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [SOF](https://sofonline.ucsf.edu/) | DXA, CT, X-ray | 1986 | 🟢 DICOM | — | — | whole-body, regional, radiograph, non-contrast | DUA | 9,704 older women (plus ~662 Black women in a later supplement) |
 | [OAI](https://nda.nih.gov/oai/) | MRI, X-ray | — | 🟢 DICOM | — | — | T2w, PD, relaxometry-map, radiograph | DUA | 4,796 participants, longitudinal bilateral knee MRI and X-ray |
 
-### 🎀 Breast  <sub>(55)</sub>
+### 🎀 Breast  <sub>(59)</sub>
 
 | Dataset | Modality | Year | Format | Text | Seg | Protocols | Access | Size |
 | --- | --- | --- | --- | :-: | :-: | :-: | --- | --- |
@@ -1033,6 +1067,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [MAMA-MIAAI](https://physionet.org/content/mama-miaai-herewegoagain/1.0.0/) | MRI | 2026 | 🟢 NIfTI | — | ✅ | T1w, DCE | OPEN | 1,506 cases (7,868 bias-field-corrected DCE-MRI images); 1,506 automated + 94 manual whole-breast masks |
 | [MedRCube](https://huggingface.co/datasets/Flmc/MedRCube) | X-ray, CT, MRI | 2026 | 🟡 other | ✅ | — | radiograph, contrast-unspecified | OPEN | 7,626 multiple-choice VQA samples from 36 source datasets |
 | [RadM-Bench](https://huggingface.co/datasets/Elizabeth123/RadM-Bench) | CT, MRI, X-ray | 2026 | 🟡 PNG, JPEG, other | ✅ | — | contrast-unspecified, radiograph | OPEN | 720 cases (360 RadEdu Eurorad teaching cases + 360 RealClin Chinese routine clinical cases; 80 per subspecialty) |
+| [Breast MRI FGT (Tehran)](https://zenodo.org/records/14921217) | MRI | 2025 | 🟢 NIfTI, PNG | — | — | T1w | OPEN | 654 patients / 654 scans (3D NIfTI + three 2D PNG slices each); 20.8 GB |
 | [Breast Micro-Calcifications Sequential Mammograms](https://zenodo.org/records/14859694) | X-ray | 2025 | 🟢 DICOM | — | ✅ | mammography | OPEN | 100 pairs of temporally sequential mammograms (prior and recent, CC and MLO views); ~2.8 GB |
 | [BreastDCEDL](https://doi.org/10.5281/zenodo.15627232) | MRI | 2025 | 🟡 NIfTI | — | ✅ | DCE, T1w, T1w-CE | OPEN | 2,070 patients (Duke 916, I-SPY1 172, I-SPY2 982); Zenodo latest version ~26.9 GB (tumor-centred MinCrop for all cohorts + full I-SPY1); full I-SPY2 54 GB on TCIA |
 | [MAMA-MIA](https://www.ub.edu/mama-mia/) | MRI | 2025 | 🟡 NIfTI | — | ✅ | DCE, T1w, T1w-CE | DUA | 1,506 annotated training scans plus 574 external validation cases (multi-institutional) |
@@ -1048,7 +1083,9 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [CMB-BRCA](https://www.cancerimagingarchive.net/collection/cmb-brca/) | CT, MRI, PET, X-ray | 2024 | 🟢 DICOM, other | — | — | T1w, contrast-unspecified, mammography, other | OPEN | 203.94 GB total (78.94 GB radiology, 125 GB pathology); 101 subjects |
 | [IMed-361M](https://huggingface.co/datasets/General-Medical-AI/IMed-361M) | CT, MRI, X-ray, PET | 2024 | 🟡 PNG, NumPy | — | ✅ | contrast-unspecified, CTA, T1w, T1w-CE … | REGISTRATION | 287 GB; ~6.4M image-mask pairs with 361 million masks |
 | [fastMRI Breast](https://fastmri.med.nyu.edu/) | MRI | 2024 | 🟢 HDF5, DICOM | — | — | DCE, kspace-raw | DUA | 300 clinical exams |
+| [AUC23 Breast MRI Subtype](https://zenodo.org/records/7956360) | MRI | 2023 | 🟢 MHA | — | — | DCE, T1w-CE | OPEN | 737 patients; one 35.5 GB zip |
 | [BreastDM](https://github.com/smallboy-code/Breast-cancer-dataset) | MRI | 2023 | 🟡 PNG, JPEG, DICOM | — | ✅ | DCE, T1w, T1w-CE | OPEN | 232 cases (147 malignant, 85 benign) |
+| [CHAIMELEON](https://chaimeleon.eu/) | CT, MRI, X-ray, PET | 2023 | 🟢 DICOM, NIfTI | — | — | mammography, T2w, DWI | REQUEST | 31 overlapping collections; the April 2024 snapshots hold 1,254 lung, 1,238 breast, 909 prostate, 775 colon and 360 rectum cancer patients |
 | [DMID](https://figshare.com/articles/dataset/_b_Digital_mammography_Dataset_for_Breast_Cancer_Diagnosis_Research_DMID_b_DMID_rar/24522883) | X-ray | 2023 | 🟢 DICOM, TIFF | ✅ | ✅ | mammography | OPEN | 510 mammograms (DICOM + TIFF); ~11.7 GB |
 | [EA1141](https://www.cancerimagingarchive.net/collection/ea1141/) | MRI, X-ray, CT | 2023 | 🟢 DICOM | — | — | T1w, T1w-CE, DBT, mammography … | OPEN | 500 subjects / 1,976 studies / 14,343 series / 855,640 images; 2.82 TB |
 | [EMBED](https://registry.opendata.aws/emory-breast-imaging-dataset-embed/) | X-ray | 2023 | 🟢 DICOM | — | — | mammography, DBT | DUA | EMBED Open Data on AWS: 480,606 DICOM (metadata table: 2D 364,564 + C-view 115,759) / 72,770 exams / 23,253 patients, 2.66 TB; ROIs on ~10,500 images. The paper's full EMBED (~3.4M images, ~110,000 patients) is not in this bucket |
@@ -1083,6 +1120,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [OPTIMAM (OMI-DB)](https://medphys.royalsurrey.nhs.uk/omidb/) | X-ray | 2008 | 🟢 DICOM | — | — | mammography, DBT | REQUEST | ~750,000 cases (2D full-field digital mammography and 3D tomosynthesis) |
 | [mini-MIAS](https://www.mammoimage.org/databases/) | X-ray | 1994 | 🟡 other | — | — | mammography | OPEN | 322 images (~2.3 GB original; ~100 MB distributed) |
 | [3D-MammographyDataset](https://huggingface.co/datasets/iMerit/3D-MammographyDataset) | X-ray | — | 🟢 DICOM | — | — | DBT | DUA | ~650 MB, fewer than 1,000 cases |
+| [EuCanImage](https://eucanimage.eu/) | MRI, CT, X-ray | — | 🟢 DICOM | — | — | mammography | REQUEST | 23 collections; per-collection counts add up to 19,876 subjects, 19,879 studies and 113,047 series |
 
 ### 👤 Head & Neck  <sub>(62)</sub>
 
@@ -1175,7 +1213,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [CTooth](https://github.com/liangjiubujiu/CTooth) | CT | 2022 | 🟢 NIfTI | — | ✅ | CBCT | REQUEST | 22 annotated CBCT volumes (CTooth+ adds 146 unlabeled) |
 | [Tufts Dental Database](https://tdd.ece.tufts.edu/) | X-ray | 2022 | 🟡 JPEG, TIFF | ✅ | ✅ | panoramic | REQUEST | 1,000 panoramic X-rays |
 
-### 🌐 Whole-Body  <sub>(60)</sub>
+### 🌐 Whole-Body  <sub>(59)</sub>
 
 | Dataset | Modality | Year | Format | Text | Seg | Protocols | Access | Size |
 | --- | --- | --- | --- | :-: | :-: | :-: | --- | --- |
@@ -1189,8 +1227,7 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [VietPET-RoI](https://huggingface.co/datasets/b00l26/VietPET-RoI) | PET, CT | 2026 | 🟡 NumPy | ✅ | — | FDG, contrast-unspecified | OPEN | 200 patients / 600 CT-PET region pairs / 1,960 ROIs; ~135 GiB |
 | [Visible Human 3D Bone Models](https://huggingface.co/datasets/BoneHub/visible-human-3d-models) | CT | 2026 | 🟡 NIfTI | — | ✅ | non-contrast | OPEN | 2 whole-body CT volumes (Visible Human Male and Female); 142 (male) and 143 (female) individually labeled bones |
 | [Bone_metastases_pet_ct_for_BlueprINT](https://huggingface.co/datasets/FangDai/Bone_metastases_pet_ct_for_BlueprINT) | PET, CT | 2025 | 🟡 PNG | — | — | other, contrast-unspecified | OPEN | 1,642 image samples |
-| [CADS](https://huggingface.co/datasets/mrmrx/CADS-dataset) | CT | 2025 | 🟢 NIfTI | — | ✅ | non-contrast, contrast-unspecified, low-dose | REGISTRATION | 22,022 CT volumes; 167 anatomical structures; ~1.92 TB |
-| [CADS-dataset](https://huggingface.co/datasets/mrmrx/CADS-dataset) | CT | 2025 | 🟢 NIfTI | — | ✅ | non-contrast, contrast-unspecified, low-dose, arterial … | REGISTRATION | 22,022 CT volumes with segmentation masks (10K<n<100K files) |
+| [CADS](https://huggingface.co/datasets/mrmrx/CADS-dataset) | CT | 2025 | 🟢 NIfTI | — | ✅ | non-contrast, contrast-unspecified, low-dose, arterial … | REGISTRATION | 22,022 CT volumes; 167 anatomical structures; ~1.92 TB |
 | [Deep-PSMA](https://deep-psma.grand-challenge.org/) | PET, CT | 2025 | 🟢 NIfTI | — | ✅ | PSMA, FDG, non-contrast | OPEN | 100 training patients (~24.1 GB, NIfTI, on Zenodo); challenge also includes 10 preliminary validation and 40 test cases; single center (Peter MacCallum Cancer Centre) |
 | [ENHANCE.PET 1.6k](https://registry.opendata.aws/enhance-pet-1-6k/) | PET, CT | 2025 | 🟢 NIfTI | — | ✅ | FDG, contrast-unspecified | OPEN | 1,597 whole-/total-body FDG-PET/CT studies; ~250 GB |
 | [MedVision](https://huggingface.co/datasets/YongchengYAO/MedVision) | CT, MRI, PET, X-ray | 2025 | 🟡 NIfTI | — | ✅ | T1w, T1w-CE, T2w, FLAIR … | OPEN | 29K 3D images / 11.2M 2D slices (~1TB complete) |
@@ -1275,10 +1312,11 @@ Jump to: [Neuro (Brain & Spine)](#neuro-brain-spine) · [Chest & Thorax](#chest-
 | [RIDER PHANTOM PET-CT](https://www.cancerimagingarchive.net/collection/rider-phantom-pet-ct/) | PET, CT | 2011 | 🟢 DICOM | — | — | other, non-contrast | OPEN | 20 phantom scans / 20 studies / 60 series / 2,231 images (~724 MB); CT: 40 series, 0.7 GB (IDC v25 index) |
 | [C-arm CBCT Spherical Fiducial Phantoms](https://zenodo.org/records/4445444) | CT | 2009 | 🟢 DICOM | — | — | CBCT, projection-raw | OPEN | 2 phantom C-arm CBCT studies (projection cine loops + 3D reconstructions); ~835 MB |
 
-### 🗄️ Data Repositories & Portals  <sub>(15)</sub>
+### 🗄️ Data Repositories & Portals  <sub>(16)</sub>
 
 | Dataset | Modality | Year | Format | Text | Seg | Protocols | Access | Size |
 | --- | --- | --- | --- | :-: | :-: | :-: | --- | --- |
+| [EUCAIM](https://catalogue.eucaim.cancerimage.eu/) | CT, MRI, PET, X-ray | 2023 | 🟢 DICOM, Various | — | — | — | REQUEST | 138 collections in the public catalogue; collection counts add up to about 158,800 subjects and 391,600 studies, with overlap between collections (2026-12-26) |
 | [Stanford AIMI](https://aimi.stanford.edu/shared-datasets) | Multiple | 2021 | 🟢 Various | ✅ | ✅ | — | REGISTRATION | 30+ curated medical imaging datasets |
 | [BIMCV](https://bimcv.cipf.es/bimcv-projects/) | X-ray, CT | 2020 | 🟢 DICOM, PNG, NIfTI | ✅ | — | — | REGISTRATION | PadChest ~160,000 CXR images from ~67,000 patients; BIMCV-COVID19+ tens of thousands of CXR/CT studies |
 | [IDC](https://portal.imaging.datacommons.cancer.gov/) | Multiple | 2020 | 🟢 Various | — | ✅ | — | OPEN | 85+ TB across many collections |

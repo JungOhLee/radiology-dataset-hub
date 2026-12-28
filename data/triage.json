@@ -6046,20 +6046,18 @@
     {
       "name": "A multiparametric liver MRI dataset with multiple tumor and liver segmentations of pre-treatment hep",
       "url": "https://doi.org/10.1038/s41597-026-08506-3",
-      "decision": "deferred",
-      "reason": "The Scientific Data descriptor shows OpenSwissHCC (132 multiparametric liver DCE-MRI scans with HCC and liver segmentations) is in scope and not in the catalog, but the fetched page gives no data repository, access terms, data licence or file format.",
-      "date": "2026-11-15",
-      "by": "claude-opus-5-5 (monthly auto-triage)",
-      "until": "2027-02-13"
+      "decision": "added",
+      "reason": "catalog id openswisshcc (data repository found 2026-12-26)",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
     },
     {
       "name": "A Multiple Sclerosis MRI Dataset with Tri-Mask Annotations for Lesion Segmentation",
       "url": "https://doi.org/10.1038/s41597-026-07184-5",
-      "decision": "deferred",
-      "reason": "The Scientific Data descriptor for MS3SEG (100 Iranian MS patients, T1/T2/FLAIR MRI, tri-mask annotations, CC-BY-4.0) is in scope and not in the catalog, but the fetched text was truncated before the data-records section, so the repository host and URL are unknown.",
-      "date": "2026-11-15",
-      "by": "claude-opus-5-5 (monthly auto-triage)",
-      "until": "2027-02-13"
+      "decision": "added",
+      "reason": "catalog id ms3seg (data repository found 2026-12-26)",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
     },
     {
       "name": "A MultiRater MultiOrgan Abdominal CT Dataset for Calibration Analysis and Uncertainty Modeling in Se",
@@ -9331,11 +9329,10 @@
     {
       "name": "Medical Spine Sagittal MRI Dataset for Segmentation and Foraminal Stenosis detection",
       "url": "https://doi.org/10.1038/s41597-026-07138-x",
-      "decision": "deferred",
-      "reason": "The Scientific Data descriptor (500-patient sagittal lumbar T2 MRI with foraminal stenosis boxes and segmentation masks) is in scope and not in the catalog, but the truncated evidence omits the data repository, licence and access terms.",
-      "date": "2026-11-15",
-      "by": "claude-opus-5-5 (monthly auto-triage)",
-      "until": "2027-02-13"
+      "decision": "added",
+      "reason": "catalog id aisslab-lss-sagittal-mri (data repository found 2026-12-26)",
+      "date": "2026-12-26",
+      "by": "claude-opus-5-5 (monthly auto-triage)"
     },
     {
       "name": "medical-imaging",
@@ -13649,11 +13646,10 @@
     {
       "name": "A Paired Head CT-MRI Dataset for Cross-Modality Image Synthesis",
       "url": "https://doi.org/10.1038/s41597-026-08901-w",
-      "decision": "deferred",
-      "reason": "The Scientific Data paper page failed to load (HTTP 503), so there is no evidence on the data repository, size, access or labels; the paired head CT-MRI set is possibly in scope and does not match any catalog entry.",
+      "decision": "added",
+      "reason": "catalog id paired-head-ct-mri (data repository found 2026-12-26)",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)",
-      "until": "2027-03-26"
+      "by": "claude-opus-5-5 (monthly auto-triage)"
     },
     {
       "name": "afv-v2-fibers",
@@ -14297,11 +14293,10 @@
     {
       "name": "Medical Lumbar Spine Axial MRI Dataset for Anatomical Segmentation, Detection, and Stenosis Severity",
       "url": "https://doi.org/10.1038/s41597-026-09105-y",
-      "decision": "deferred",
-      "reason": "The Scientific Data paper page returned HTTP 503, so no evidence was available on the data repository, access, licence or contents of this lumbar spine axial MRI dataset, which appears in scope.",
+      "decision": "added",
+      "reason": "catalog id fuh-lumbar-axial-mri (data repository found 2026-12-26)",
       "date": "2026-12-26",
-      "by": "claude-opus-5-5 (monthly auto-triage)",
-      "until": "2027-03-26"
+      "by": "claude-opus-5-5 (monthly auto-triage)"
     },
     {
       "name": "medical-vlm-unlearning-corpus",
@@ -15113,6 +15108,45 @@
       "reason": "The page only loaded its title 'BRISC 2027' from the same Kaggle publisher as the catalogued BRISC2025, so it is unclear whether this is a re-release, a new version or new data.",
       "date": "2026-12-26",
       "by": "claude-opus-5-5 (monthly auto-triage)",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "CADS-dataset",
+      "url": "https://huggingface.co/datasets/mrmrx/CADS-dataset",
+      "decision": "added",
+      "reason": "catalog id cads (former duplicate entry cads-dataset merged into it)",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "PhenSPINE",
+      "url": "https://arxiv.org/abs/2607.19696",
+      "decision": "deferred",
+      "reason": "The arXiv paper (v1, 2026-07-22) describes 250 patients / 16,813 lumbar MRI images but gives no repository, download link, request route or data licence, and a web search found none; missing: access route and licence/terms.",
+      "date": "2026-12-26",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "HCC_WCH",
+      "url": "https://huggingface.co/datasets/Shuting2024/HCC_WCH",
+      "decision": "deferred",
+      "reason": "The Hugging Face page has one image zip (hepatobiliary phase MRI, 246 patients per the README) but states no licence or terms of use and calls it a private hospital dataset; missing: licence or terms.",
+      "date": "2026-12-26",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "AI4AR prostate mpMRI",
+      "url": "https://ai4ar.opi.org.pl/baza-obrazow-mpmri/",
+      "decision": "deferred",
+      "reason": "The page states CC BY 4.0 and 503 cases, but every download link returned HTTP 404 (\"NoSuchBucket\") on 2026-12-26 and no other official host was found; missing: a working access route.",
+      "date": "2026-12-26",
+      "until": "2027-03-26"
+    },
+    {
+      "name": "IVIM Hypovascular Liver Lesions",
+      "url": "https://zenodo.org/records/4408313",
+      "decision": "deferred",
+      "reason": "CC0 on Zenodo, 77 patients, raw 1.5 T IVIM liver MRI; held back until the de-identification of the DICOM files is checked, and patient counts and b-values differ between the record and the paper.",
+      "date": "2026-12-26",
       "until": "2027-03-26"
     }
   ]
